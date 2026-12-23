@@ -6,6 +6,7 @@
 - [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash 1.9.0＋官方 INT4 Q4_K＋DFlash2 首選（2026-12-20）
 - [Glimmer 1.5 在 16 GB 顯卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
+- [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
 - [UkisAI Swift-Qwen4-35B-A3B](../notes/swift-qwen4-35b-a3b.md) - 衍生權重、相容性與評測邊界
 - [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 紙面品質天花板但吃機、預覽版;48 GB Mac 讓位 Qwen4/Glimmer(2026-12-23)

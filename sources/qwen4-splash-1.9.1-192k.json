@@ -1,0 +1,50 @@
+[
+  {
+    "case": "combined",
+    "seconds": 345.199,
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 163840,
+      "completion_tokens": 32768,
+      "total_tokens": 196608,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "prefix_tokens": 0,
+        "state_source": null,
+        "lost_state": false,
+        "reuse_end": "nothing_matched",
+        "reuse_end_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "chars": 163833,
+    "sha256": "1c01d639e0df020143c982068c487b3303141ec3e4e80cba8bc576ccac050ac0",
+    "sample": "red blue green red blue green red blue green red blue green red blue green red blue green red blue g"
+  },
+  {
+    "case": "recall",
+    "seconds": 51.054,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 196544,
+      "completion_tokens": 20,
+      "total_tokens": 196564,
+      "prompt_tokens_details": {
+        "cached_tokens": 159744,
+        "prefix_tokens": 162048,
+        "state_source": "memory",
+        "lost_state": false,
+        "reuse_end": "kv_without_state",
+        "reuse_end_tokens": 2304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "chars": 20,
+    "sha256": "ab6c13949d64d27d1e9a53197da7e793776a47d7268c858f8a2cb83641c3a364",
+    "sample": "J7P4V9 M6Q2H8 T5R8C3"
+  }
+]
