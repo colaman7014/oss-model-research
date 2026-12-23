@@ -1,0 +1,10 @@
+# 模型索引（目錄式）
+
+一行一筆：模型／主題＋一句判定＋日期。閘門與分裂觸發沿用 [CURATE](../../muse-knowledge-base/CURATE.md)（目錄式上限 100 行）。
+
+- [Apple FM CLI（`fm`）usefulness 實測](../notes/apple-fm-cli-ab.md) — `fm` 是降級備援與影像快篩，Qwen4 仍是主力（2026-12-17）
+- [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash 1.9.0＋官方 INT4 Q4_K＋DFlash2 首選（2026-12-20）
+- [Glimmer 1.5 在 16 GB 顯卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
+- [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
+- [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
+- [UkisAI Swift-Qwen4-35B-A3B](../notes/swift-qwen4-35b-a3b.md) — 衍生權重、相容性與評測邊界
