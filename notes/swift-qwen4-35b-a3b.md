@@ -3,7 +3,7 @@ title: "UkisAI Swift-Qwen4-35B-A3B：權重、相容性與評測"
 type: evergreen-note
 status: active
 tags: [qwen4, post-train, gguf]
-related: [qwen4-fable-5-coding-distill.md]
+related: [qwen4-fable-5-coding-distill.md, mistral-5-nano.md]
 ---
 
 # UkisAI Swift-Qwen4-35B-A3B：權重、相容性與評測
