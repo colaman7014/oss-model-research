@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-23",
+  "scope": "GGUF headers and six first-row samples only; independent scalar decoding, no engine execution or full-file verification",
+  "official": {
+    "source": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/916bf4e6737f6e99751310a7d4c569f21da516aa/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "bytes": 15686273440,
+    "header_bytes_before_alignment": 13123977,
+    "architecture": "muse-glimmer",
+    "types": {
+      "0": 313,
+      "12": 418
+    }
+  },
+  "hybrid": {
+    "source": "https://huggingface.co/HCHs/Muse-Glimmer-1.5-30B-INT4-FFN-1.58bit-Hybrid-GGUF/blob/713d102135d4cdb972793fca476748eb6130ddbf/Muse-Glimmer-1.5-30B-INT4-FFN-1.58bit-hybrid.gguf",
+    "bytes": 11649811616,
+    "header_bytes_before_alignment": 13126816,
+    "architecture": "muse-glimmer",
+    "types": {
+      "0": 313,
+      "3": 314,
+      "144": 104
+    }
+  },
+  "hybrid_lfs_sha256": "cbeec178e90ba184948bb5090c6a13a466bb112eceee0df19eef5faa4cc8dd7b",
+  "matching_tensor_names_and_shapes": 731,
+  "splash_revision": "4250b8664936b2cfb21d556bea517c9dfe1961a8",
+  "input_block": "256 trits (51 bytes LE base 3) + FP16 scale",
+  "output_blocks": "2 x (same FP16 scale + 128 two-bit codes in input order), decoded as d * (code - 1)",
+  "samples": [
+    {
+      "tensor": "blk.0.ffn_gate.weight",
+      "offset_bytes": 1747440800,
+      "length_bytes": 1378,
+      "range_sha256": "17aaf47d082de03377f992e006550db26e7ce94db7b37b33886cf77073996e95",
+      "code_counts": [
+        1480,
+        3731,
+        1445
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    },
+    {
+      "tensor": "blk.0.ffn_up.weight",
+      "offset_bytes": 1774956704,
+      "length_bytes": 1378,
+      "range_sha256": "f87361752f96485b84278072d3418e6e5eea6a408f45dc1cb020b84909a9d1c3",
+      "code_counts": [
+        2235,
+        2337,
+        2084
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    },
+    {
+      "tensor": "blk.25.ffn_gate.weight",
+      "offset_bytes": 6533796000,
+      "length_bytes": 1378,
+      "range_sha256": "5eccffcae59a7e39d7b18bab5d35a3811501e7b879df80bcd05f07a93c39dc12",
+      "code_counts": [
+        2105,
+        2586,
+        1965
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    },
+    {
+      "tensor": "blk.25.ffn_up.weight",
+      "offset_bytes": 6561311904,
+      "length_bytes": 1378,
+      "range_sha256": "8aa446eb500cabac278e9b518b7fcb1cff5443cd4223123a6ed40aeb45a5e512",
+      "code_counts": [
+        1986,
+        2611,
+        2059
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    },
+    {
+      "tensor": "blk.51.ffn_gate.weight",
+      "offset_bytes": 11511605408,
+      "length_bytes": 1378,
+      "range_sha256": "afbbc6324d890f5753fe799f5bae3c860854032044d2077dc20faf960fae6d5c",
+      "code_counts": [
+        1974,
+        2738,
+        1944
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    },
+    {
+      "tensor": "blk.51.ffn_up.weight",
+      "offset_bytes": 11539121312,
+      "length_bytes": 1378,
+      "range_sha256": "6a2faa61d0f4adadc292020324d64532d97478329b5147a72498608af340694f",
+      "code_counts": [
+        1994,
+        2695,
+        1967
+      ],
+      "pq2_bytes": 1768,
+      "unequal_decoded_weights": 0
+    }
+  ]
+}

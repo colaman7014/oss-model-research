@@ -5,6 +5,8 @@
 - [Apple FM CLI（`fm`）usefulness 實測](../notes/apple-fm-cli-ab.md) — `fm` 是降級備援與影像快篩，Qwen4 仍是主力（2026-12-17）
 - [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash 1.9.0＋官方 INT4 Q4_K＋DFlash2 首選（2026-12-20）
 - [Glimmer 1.5 在 16 GB 顯卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
+- [Loyal Puli 30B 與本機 Glimmer 1.5](../notes/loyal-puli-30b.md) — 純文字權重省 55.6%；基底標示與校驗清單待釐清，保留官方 Q4_K（2026-12-23）
+- [Glimmer 1.5 能否改三值量化？](../notes/muse-glimmer-1.5-ternary.md) — 轉換器可無損改封裝並在 Splash 執行；同題 68/68 掉到 35/68，保留 Q4_K（2026-12-23）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Nemotron-Labs Dory2.0-4B](../notes/nemotron-dory2-4b.md) — 循環 4 次對 Qwen3.6-35B-A3B 為 6 勝 7 敗；僅英文、llama.cpp 未合併，先追蹤（2026-12-23）
