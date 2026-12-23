@@ -1,0 +1,184 @@
+Bots quickstart — Orca Docs 
+
+Orca Bots Docs Changelog Enterprise 
+
+131.8k Plugins 
+
+Download 
+
+Search docs ⌘ K 
+
+Start Here 
+What is Orca? Install Your first 3-agent session Migrate from Conductor 
+The Orca Model 
+
+Worktrees Tabs, panes & split layouts Agents & sessions Session restore Quick Open & Jump Palette 
+Working with Agents 
+
+Supported agents Claude Code in Orca How to use GLM-5.2 in Orca ADE Codex in Orca Cursor CLI in Orca Hot-swap Codex accounts Chat UI (native chat) Agent session history Agent hibernation Usage & rate-limit tracking Agent hooks & memory 
+Reviewing & Shipping Code 
+
+Diff viewer Annotate AI Diff Attribution Commit & push from Orca Hosted reviews, issues & Actions Linear items drawer Jira items drawer 
+Editing in Orca 
+
+Monaco editor & autosave Rich markdown editor HTML, Mermaid, PDF & image viewers File explorer & external drag-drop 
+Browser & Design Mode 
+
+Per-worktree browser Design Mode Browser-use profiles 
+Bots 
+Bots quickstart Bot connectors Import a bot Bot security 
+Terminal 
+Terminal 
+Remote & SSH 
+Ways to run Orca SSH worktrees Remote Orca Servers 
+CLI & Automation 
+
+Orca CLI & Skills 
+
+Orca CLI overview Orca CLI reference Orchestration Scheduled automations Computer use Worktree checkpoints Orca skills registry & MCP 
+Mobile 
+Mobile companion Install Orca Mobile on Android 
+Notifications & Inbox 
+Notifications & Inbox Agents feed 
+Recipes 
+
+Race three agents on the same task Review an AI diff line-by-line Jump between 10 worktrees Fix a UI bug with Design Mode Work on a remote machine over SSH 
+Settings Reference 
+Settings reference 
+Privacy & Telemetry 
+Privacy & Telemetry 
+Troubleshooting & FAQ 
+Troubleshooting & FAQ Troubleshooting GitHub errors 
+
+Search docs ⌘ K 
+Bots quickstart 
+
+Create a bot, give it a job, put it on a schedule, and decide who can ask it. 
+
+A bot is a teammate that lives in Orca. It has a name, a purpose, a memory and automations. It runs on your own Claude Code or Codex sign-in, or another supported agent. Each bot lives in a folder on one computer. 
+
+Before you start 
+
+Orca on your computer, on the latest version. 
+
+Claude Code, Codex or another supported agent, installed and signed in on that computer. The bot runs on it, so its work counts against that plan. 
+
+To reach the bot from Slack, GitHub or Linear: sign in to Orca. Chat, schedules and Google work without it. 
+
+Create a bot 
+
+In the sidebar, find the Bots section, select + ( New bot or group ), then New bot . 
+
+Give it a name and a picture. 
+
+Under Purpose , describe its job in a sentence. This is optional; you can also tell it in its first chat. 
+
+Check the line under the name: it shows which computer the bot runs on and which agent it uses. Select Change to pick another. A bot stays on the computer you pick. 
+
+Select Create bot . Nothing is created until you do. 
+
+Don't see Bots? 
+Bots are on by default. If the sidebar has no Bots section, turn on Settings → Bots → Enable bots . Turning bots off hides them and stops new messages and automation runs. Their folders, memory and chats stay where they are. 
+
+Give it a first job 
+
+A bot you start from scratch greets you and asks what to work on first. It doesn't look around before you answer. Answer with one real task, for example: 
+
+"Every morning, summarize what changed in acme/web and what needs my review." 
+
+"When CI fails on a pull request, tell me if it's flaky or real." 
+
+The bot then looks at what that task needs, does one small piece of it right away and shows you the result. Then it writes down what it's for, so every later chat starts from the same place. It keeps what it learns in its memory, so you can start a new chat for each job without repeating yourself. 
+
+For code changes, the bot hands the work to a worker: a Claude Code or Codex session in its own new workspace (a git worktree), so its changes stay out of your checkout. Workers show up under the bot in the sidebar, and their pull requests come back to the bot. 
+
+Templates come with a purpose and, for some, abilities and schedules. A template's schedules start turned off, and its automations and connectors are set up in the bot's first chat, once you pick the repo or channel. 
+
+Talk to it 
+
+Select the bot in the sidebar to open its chat and ask it anything. In any Orca chat, type 
+@ to mention a bot and bring it into the conversation. 
+
+When the bot needs you, for a decision, a sign-in or an approval, it says so and the request waits under Needs you until you answer. 
+
+Put it on a schedule 
+
+Ask the bot in chat to do something on a schedule ("every weekday at 9") or when something happens ("when a pull request is opened in acme/web"). It sets up the automation and tells you where it runs and where the results go. The schedule shows in the bot's panel, where you can pause or resume it. 
+
+Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bot can start on depend on the connectors you've added. See Connectors and Scheduled automations . 
+
+The computer has to be on 
+A bot works while the computer it lives on is awake and online. The Keep computer awake setting in Orca prevents idle sleep while agents work; on a Mac, closing the lid still sleeps it. Requests from Slack, GitHub and Linear wait up to a day for the computer to come back. For a bot that should always be on, run it on a server you've paired with Orca. 
+
+Reach it from Slack, GitHub and Linear 
+
+Add a connector from the bot's Connectors tab. Then people ask it where they already work: 
+
+Slack: 
+@scout in a channel, or a direct message. Each bot is its own Slack app. 
+
+GitHub: a mention on an issue or pull request, as the bot's How to ask line shows. 
+
+Linear: 
+@Orca scout on an issue, or the label 
+bot:scout . 
+
+Slack needs a one-time App Configuration Token per workspace. Your workspace may also need an admin to approve the bot's app. Connectors walks through it. 
+
+Decide who can ask 
+
+By default, only you can ask your bot. To let teammates ask it from Slack, Linear or GitHub, add them under Who can ask . Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, Orca normally replies with a note to ask you: privately on Slack, publicly on GitHub and Linear. You decide in Orca. 
+
+Before you add anyone, read Security . Consider switching the bot to Ask for approval , if its agent supports it. 
+
+Bring over a bot you already have 
+
+If you run a bot in another bot app, select + in the Bots section, then Import from another app… . Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in Orca. See Import a bot . 
+
+Next steps 
+
+Connectors : reach your bot from Slack, GitHub and Linear, and let it work in Google. 
+
+Import a bot : bring over a bot you already have in another app. 
+
+Security : what a bot can reach, who can ask it, and where its data stays. 
+
+← Previous 
+Browser-use profiles 
+Next → 
+Bot connectors 
+
+Orca 
+The agent development environment. Free and open source for macOS, Windows, and Linux. 
+
+Product 
+
+Download 
+
+Changelog 
+
+Plugins 
+
+Enterprise 
+
+Docs 
+
+Community 
+
+GitHub 
+
+Discord 
+
+X 
+
+Company 
+
+Stably 
+
+Privacy 
+
+Terms 
+
+© 2026 Stably AI. All rights reserved. 
+
+Backed by Y Combinator. Built in San Francisco.

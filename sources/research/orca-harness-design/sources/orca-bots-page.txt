@@ -1,0 +1,399 @@
+Orca Bots: bots inside your agent IDE 
+
+Orca Bots Docs Changelog Enterprise 
+
+131.8k Plugins 
+
+Download 
+
+Bots inside your agent IDE. 
+
+Open source. Bring your own everything: your Claude Code or Codex, your machines, your tools. Ask from Slack or your phone. When it needs you, it’s one tab away. 
+
+Download for Mac Also for Intel · Windows · Linux Read the docs 
+
+Open App Store 
+Open Google Play Android APK Download Android APK 
+Also on macOS, Windows & Linux 
+Read the docs 
+
+Connects to Slack, Linear, GitHub, Gmail, Google Calendar, Sentry, Vercel, Notion, Webhooks . 
+
+Orca 
+Search 
+Tasks 
+Automations 
+
+Bots 
+
+Scout 
+1 needs you 2 
+
+Home Chat 2m 
+
+safari-pay-click 6m 
+webkit-repro-test 2m 41s 
+
+#eng · checkout on Safari? 18m 
+
+CI Watch 2h 
+e2e/cart.spec is flaky, not a real failure. 
+
+Review buddy 
+2 working 2 
+
+Release notes 1d 
+Notes for 4.12 are in #eng. 
+
+Standup 5h 
+Posted today’s standup to #eng. 
+
+Docs helper 3d 
+Opened acme/docs#212 for the new API keys. 
+
+Projects 
+
+Scout 
+#eng · checkout on Safari? 
+
+Scheduled · Morning bug digest · 9:00 AM 
+Three new bugs overnight, none urgent. I moved ENG-479 to the payments team and closed ENG-470 as a duplicate of the cart badge bug. 
+
+Linear · Triage new bugs · Issue created · ENG-482 
+Worked for 48s 
+New bug from support: the Pay button does nothing on the first tap in Safari. 14 reports since yesterday’s deploy, all Safari 18 on iOS and macOS. I reproduced it on WebKit, so it’s ours, not the payment provider. 
+
+Added and moved Pay button ignores first tap on Safari to In progress 
+Started safari-pay-click 
+Started webkit-repro-test 
+Worked for 6m 12s 
+Found it. 
+PayButton starts the payment on 
+pointerdown , and Safari drops that event while the sticky cart footer overlaps the button. The fix listens for 
+click instead. WebKit tests pass, 38 of 38 , and the new repro test fails without it. 
+
+Linked acme/web#1287 to Pay button ignores first tap on Safari 
+Added Sticky cart footer covers Pay on small screens 
+Asked you about Pay button ignores first tap on Safari 
+
+Ask anything, @ to mention bots or files, / for commands 
+Claude Opus 5.5 Med 
+Maya’s MacBook Pro Scout · Folder 
+
+Home 1 Connectors Chats Files 
+
+Scout 
+1 needs you · 2 working 
+
+Needs you 
+
+# 41 Pay button ignores first tap on Safari 2m 
+
+In progress 
+
+# 40 Search shows stale results after editing a product 18m 
+# 39 Coupon field accepts expired codes 41m 
+# 37 Dark mode flashes white on first load 2h 
+
+Planned 
+
+# 43 Sticky cart footer covers Pay on small screens 1m 
+# 36 Order emails show times in UTC 1d 
+
+Closed 
+
+# 38 Address form loses the ZIP code on Back 3h 
+# 35 Cart badge shows 0 after sign-in 1d Show 12 more 
+
+Automations 
+
+Triage new bugs New Linear bug 
+Morning bug digest Weekdays 9:00 AM 
+
+38% 12% maya-mbp 2 hosts 
+
+Orca 
+Home 1 
+
+Scout 
+1 needs you · 2 working 
+
+Needs you 
+
+# 41 Pay button ignores first tap on Safari 2m 
+
+In progress 
+
+# 40 Search shows stale results after editing a product 18m 
+# 39 Coupon field accepts expired codes 41m 
+# 37 Dark mode flashes white on first load 2h 
+
+Planned 
+
+# 43 Sticky cart footer covers Pay on small screens 1m 
+# 36 Order emails show times in UTC 1d 
+
+Closed 
+
+# 38 Address form loses the ZIP code on Back 3h 
+# 35 Cart badge shows 0 after sign-in 1d Show 12 more 
+
+Automations 
+
+Triage new bugs New Linear bug 
+Morning bug digest Weekdays 9:00 AM 
+
+Bring your own everything. 
+
+Nothing new to buy, learn or move. Your bot uses what you already have. 
+
+Your agent 
+
+Claude Code, Codex, or another agent you already use. Pick one per bot. 
+
+Your sub 
+
+It runs on the subscription you already pay for. No new model bill, no markup. 
+
+Your machines 
+
+Your Mac, a Linux box you pair, or your own cloud. Slack, GitHub and Linear reach it through Orca Cloud, so nothing needs an open port. 
+
+Your tools 
+
+Your MCP servers, skills, and Google and Composio apps. Step in, and Orca’s hundreds of plugins come with you. 
+
+Your memory 
+
+Soul and memory are plain Markdown files you can read and edit. Bring yours over from OpenClaw or Hermes. 
+
+Your code 
+
+MIT, open source. Read it, fork it, run it anywhere. No lock-in. 
+
+It works where your team works. 
+
+Hand it work from the tools you already live in. It acts in the rest through MCP and Composio. 
+
+Hand it work 
+
+Slack 
+
+Its own Slack app. Mention it in a channel or DM it. 
+
+Linear 
+
+Mention @Orca and its name on an issue, or add its label. 
+
+GitHub 
+
+Mention it on an issue or PR. A failed check or a review request can start it too. 
+
+Gmail 
+
+Start a run on new email. The sign-in stays on your computer. 
+
+Google Calendar 
+
+Start a run before a meeting begins. 
+
+Webhooks 
+
+Any tool or script can start it with one web request. 
+
+Let it act 
+
+Drive 
+
+Docs 
+
+Sheets 
+
+Notion 
+
+Sentry 
+
+Vercel 
+
+Datadog 
+
+PostHog 
+
+Supabase 
+
+Stripe 
+
+Atlassian 
+
+HubSpot 
+
+Google Drive, Docs and Sheets connect straight from your computer. Add MCP servers, or reach the long tail through Composio with your own key. 
+
+Start anywhere. Finish in the IDE. 
+
+Most bots end in a chat thread. An Orca bot hands you the worktree. 
+
+#eng 9:14 AM 
+@Scout checkout breaks on Safari 
+
+Linear 9:02 AM 
+ENG-482 labeled bot:scout 
+
+GitHub 8:47 AM 
+CI failed on main 
+
+Schedule Weekdays 
+Weekdays at 9:00 AM 
+
+Ask from anywhere 
+
+Mention it in Slack, label it in Linear, tag it on GitHub, message it from your phone, or put it on a schedule. 
+
+Scout 
+
+Home chat 
+
+Fix Safari Pay tap 6m 
+Claude Code · safari-pay-click 
+
+WebKit repro test 2m 41s 
+Codex · webkit-repro-test 
+
+Check Chrome and Firefox 1m 58s 
+Claude Code · other-browsers 
+
+It works like you do 
+
+It starts Claude Code or Codex workers, each in its own Git worktree on your machine, and reports back where you asked. 
+
+# eng Thread 
+
+M 
+
+Maya 9:14 AM 
+
+@ Scout Checkout breaks on Safari, can you look? 
+
+Scout APP 9:31 AM 
+
+Fixed in a worktree, tests pass on WebKit. Opened acme/web#1287. 
+Open in a tab 
+Editor Terminal Browser Computer use PR review 
+
+Step in when it matters 
+
+Open the thread in a tab: editor, terminal, browser, computer use and PR review, right where the bot left off. 
+
+Your bots, in your pocket. 
+
+The Orca app on iOS and Android shows what needs you. Approve a step, answer a question, or start a new job from anywhere. The bot carries on. 
+
+Needs you, in one list 
+
+One-tap answers and approvals 
+
+Every bot, chat and worker 
+
+App Store Google Play 
+
+8:12 
+
+Needs you 
+
+Scout 2m 
+Ship the Safari fix behind a flag, or to everyone? 
+
+Behind a flag To everyone 
+
+CI Watch 14m 
+e2e/cart.spec failed twice. It’s real. Start a fix worker? 
+
+Start worker Not now 
+
+Up next 
+
+Release notes 
+
+Fri 4:00 PM 
+
+Triage new bugs 
+
+Tomorrow 9:00 AM 
+
+Start with one job. 
+
+Pick one of 24 templates, or describe the job in plain words. It reports first and acts once you say so. 
+
+Bug investigation 
+
+Reproduces the bug in a new workspace, finds where it starts, and proposes a fix. It writes the fix once you agree. 
+
+Pull request review 
+
+Lists risky changes and missing tests, with file and line. It comments on GitHub only when you say it can. 
+
+CI failures 
+
+Explains the failure, says whether it’s flaky or real, and keeps a list of the flaky ones. 
+
+Meeting prep 
+
+Pulls the issues, pull requests and docs the meeting is about into one note. 
+
+Questions 
+
+Is it really free? What does it cost to run? 
+
+Where does my bot run, and what happens if my laptop sleeps? 
+
+What can a bot touch, and how do permissions work? 
+
+Can my teammates talk to my bot in Slack, Linear or GitHub? 
+
+Can I migrate an existing bot from OpenClaw or Hermes? 
+
+Give your first bot a job. 
+
+Open source (MIT). macOS, Windows, Linux, iOS and Android. 
+
+Download for Mac Also for Intel · Windows · Linux Read the docs 
+
+Open App Store 
+Open Google Play Android APK Download Android APK 
+Also on macOS, Windows & Linux 
+Read the docs 
+
+Orca 
+The agent development environment. Free and open source for macOS, Windows, and Linux. 
+
+Product 
+
+Download 
+
+Changelog 
+
+Plugins 
+
+Enterprise 
+
+Docs 
+
+Community 
+
+GitHub 
+
+Discord 
+
+X 
+
+Company 
+
+Stably 
+
+Privacy 
+
+Terms 
+
+© 2026 Stably AI. All rights reserved. 
+
+Backed by Y Combinator. Built in San Francisco.

@@ -8,6 +8,7 @@
 - `mocs/model-index.md` — 模型索引（目錄式）：一行一筆模型筆記＋判定
 - `notes/` — 常青筆記：每個模型或主題一篇（發布者、日期、授權、關鍵數據、來源連結）
 - `sources/` — 原始素材：論文連結、release notes、benchmark 數據、截圖
+- `sources/research/` — 2026-11-22 至 12-08 的舊研究報告，自 `~/repos/tmp/research/` 移入；是當時的紀錄，未補 frontmatter，現況以 `notes/` 為準
 - `scripts/verify.py` — 驗證清單：連結解析、frontmatter、索引階層（與 muse-knowledge-base 同一支）
 
 ## 慣例
