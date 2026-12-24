@@ -4,7 +4,7 @@ date: 2026-12-20
 type: evergreen-note
 status: active
 tags: [muse, splash, dflash2, inference, apple-silicon]
-related: [muse-glimmer-16gb.md, mistral-5-nano.md, ../../muse-knowledge-base/notes/neuralsplice-m4-pro.md]
+related: [muse-glimmer-16gb.md, muse-glimmer-1.5-gsq-rco.md, mistral-5-nano.md, ../../muse-knowledge-base/notes/neuralsplice-m4-pro.md]
 ---
 
 # Muse Glimmer 1.5 30B：Apple Silicon 推論引擎怎麼選

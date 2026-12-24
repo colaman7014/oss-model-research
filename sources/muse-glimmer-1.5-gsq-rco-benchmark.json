@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-24",
+  "machine": "Apple M4 Pro, 16-core GPU, 48 GiB",
+  "engine": "Splash 1.9.1, 128K context, 1 request, INT8 KV, Meta INT4 mmproj, BF16 DFlash2 assistant, Neural Engine on",
+  "method": "basic set temperature 0, low unless noted, unique cache_salt; hard_low and sampled_longform use default sampling with seeds 1-3. Rows overlapping a loaded Qwen4 were discarded and rerun.",
+  "candidate": {
+    "repo": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+    "revision": "910b6e20c9764098ef08b708df2e2be98a3c8394",
+    "file": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf",
+    "bytes": 12627774976,
+    "sha256": "744d7b43e7b256047920671588dc3e6ad6fb23b99f5cc68e512cfc856c620762"
+  },
+  "decode_step_ms": {
+    "q4": {
+      "2": 75.4,
+      "8": 106.0,
+      "16": 183.5
+    },
+    "iq3": {
+      "2": 129.1,
+      "8": 169.6,
+      "16": 248.0
+    }
+  },
+  "header_check_weight_bytes": {
+    "IQ2_XS": 11045912576,
+    "IQ2_S": 12026036224,
+    "IQ3_XXS": 13079478272,
+    "IQ3_S": 14106148864,
+    "INT4-Q4_K": 15683878912
+  },
+  "arms": {
+    "q4": {
+      "objective": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "generated": {
+        "passed": 40,
+        "total": 40,
+        "failed": []
+      },
+      "tools": {
+        "passed": 13,
+        "total": 13,
+        "failed": []
+      },
+      "code": {
+        "passed": 3,
+        "total": 3,
+        "failed": []
+      },
+      "xhigh": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "zh_tps": [
+        22.7,
+        27.9,
+        24.7,
+        23.3,
+        28.8,
+        25.0,
+        23.2,
+        27.7,
+        24.6
+      ],
+      "zh_tps_median": 24.7,
+      "prefill_16k": [
+        {
+          "tps": 343.9,
+          "seconds": 52.0,
+          "passed": true,
+          "engine_gib": 19.5
+        },
+        {
+          "tps": 347.2,
+          "seconds": 51.4,
+          "passed": true,
+          "engine_gib": 19.5
+        },
+        {
+          "tps": 347.2,
+          "seconds": 51.6,
+          "passed": true,
+          "engine_gib": 19.5
+        }
+      ],
+      "generated_median_seconds": 5.93,
+      "peak_gib": 22.51,
+      "hard_low": [
+        {
+          "task": "expr",
+          "seed": 1,
+          "ok": true,
+          "cases": "1532/1532",
+          "seconds": 39.9,
+          "out": 1396
+        },
+        {
+          "task": "jobs",
+          "seed": 1,
+          "ok": true,
+          "cases": "501/501",
+          "seconds": 89.8,
+          "out": 2647
+        },
+        {
+          "task": "cache",
+          "seed": 1,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 27.0,
+          "out": 1064
+        },
+        {
+          "task": "csv",
+          "seed": 1,
+          "ok": true,
+          "cases": "2649/2649",
+          "seconds": 38.4,
+          "out": 1534
+        },
+        {
+          "task": "diff",
+          "seed": 1,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 26.6,
+          "out": 1057
+        },
+        {
+          "task": "expr",
+          "seed": 2,
+          "ok": true,
+          "cases": "1532/1532",
+          "seconds": 43.8,
+          "out": 1550
+        },
+        {
+          "task": "jobs",
+          "seed": 2,
+          "ok": false,
+          "cases": "365/501",
+          "seconds": 80.6,
+          "out": 2556
+        },
+        {
+          "task": "cache",
+          "seed": 2,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 30.8,
+          "out": 1140
+        },
+        {
+          "task": "csv",
+          "seed": 2,
+          "ok": true,
+          "cases": "2649/2649",
+          "seconds": 33.0,
+          "out": 1336
+        },
+        {
+          "task": "diff",
+          "seed": 2,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 20.6,
+          "out": 898
+        },
+        {
+          "task": "expr",
+          "seed": 3,
+          "ok": true,
+          "cases": "1532/1532",
+          "seconds": 39.7,
+          "out": 1412
+        },
+        {
+          "task": "jobs",
+          "seed": 3,
+          "ok": false,
+          "cases": "434/501",
+          "seconds": 51.8,
+          "out": 1690
+        },
+        {
+          "task": "cache",
+          "seed": 3,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 27.5,
+          "out": 1013
+        },
+        {
+          "task": "csv",
+          "seed": 3,
+          "ok": true,
+          "cases": "2649/2649",
+          "seconds": 38.7,
+          "out": 1518
+        },
+        {
+          "task": "diff",
+          "seed": 3,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 22.5,
+          "out": 951
+        }
+      ],
+      "hard_low_mean_seconds": 40.7,
+      "hard_low_extra_seed4": [],
+      "sampled_longform": [
+        {
+          "task": "long-a",
+          "seed": 1,
+          "chars": 2131,
+          "unique_12gram": 1.0,
+          "finish": "stop",
+          "tps": 18.3
+        },
+        {
+          "task": "long-b",
+          "seed": 1,
+          "chars": 1762,
+          "unique_12gram": 0.999,
+          "finish": "stop",
+          "tps": 19.8
+        },
+        {
+          "task": "long-c",
+          "seed": 1,
+          "chars": 4491,
+          "unique_12gram": 0.981,
+          "finish": "stop",
+          "tps": 21.8
+        },
+        {
+          "task": "long-a",
+          "seed": 2,
+          "chars": 4426,
+          "unique_12gram": 0.999,
+          "finish": "stop",
+          "tps": 18.4
+        },
+        {
+          "task": "long-b",
+          "seed": 2,
+          "chars": 2191,
+          "unique_12gram": 1.0,
+          "finish": "stop",
+          "tps": 17.6
+        },
+        {
+          "task": "long-c",
+          "seed": 2,
+          "chars": 4159,
+          "unique_12gram": 0.974,
+          "finish": "stop",
+          "tps": 23.4
+        },
+        {
+          "task": "long-a",
+          "seed": 3,
+          "chars": 1404,
+          "unique_12gram": 1.0,
+          "finish": "stop",
+          "tps": 17.4
+        },
+        {
+          "task": "long-b",
+          "seed": 3,
+          "chars": 3866,
+          "unique_12gram": 0.932,
+          "finish": "stop",
+          "tps": 19.2
+        },
+        {
+          "task": "long-c",
+          "seed": 3,
+          "chars": 5832,
+          "unique_12gram": 0.99,
+          "finish": "stop",
+          "tps": 20.8
+        }
+      ]
+    },
+    "iq3": {
+      "objective": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "generated": {
+        "passed": 39,
+        "total": 40,
+        "failed": [
+          "date3"
+        ]
+      },
+      "tools": {
+        "passed": 13,
+        "total": 13,
+        "failed": []
+      },
+      "code": {
+        "passed": 3,
+        "total": 3,
+        "failed": []
+      },
+      "xhigh": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "zh_tps": [
+        14.5,
+        17.2,
+        16.1,
+        14.1,
+        16.9,
+        16.6,
+        14.4,
+        17.3,
+        15.9
+      ],
+      "zh_tps_median": 16.1,
+      "prefill_16k": [
+        {
+          "tps": 339.6,
+          "seconds": 56.3,
+          "passed": true,
+          "engine_gib": 17.1
+        },
+        {
+          "tps": 340.1,
+          "seconds": 56.2,
+          "passed": true,
+          "engine_gib": 17.1
+        },
+        {
+          "tps": 340.1,
+          "seconds": 56.1,
+          "passed": true,
+          "engine_gib": 17.39
+        }
+      ],
+      "generated_median_seconds": 7.92,
+      "peak_gib": 19.7,
+      "hard_low": [
+        {
+          "task": "expr",
+          "seed": 1,
+          "ok": true,
+          "cases": "1532/1532",
+          "seconds": 77.0,
+          "out": 1636
+        },
+        {
+          "task": "jobs",
+          "seed": 1,
+          "ok": false,
+          "cases": "322/501",
+          "seconds": 108.8,
+          "out": 2078
+        },
+        {
+          "task": "cache",
+          "seed": 1,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 47.2,
+          "out": 1128
+        },
+        {
+          "task": "csv",
+          "seed": 1,
+          "ok": true,
+          "cases": "2649/2649",
+          "seconds": 49.1,
+          "out": 1128
+        },
+        {
+          "task": "diff",
+          "seed": 1,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 44.5,
+          "out": 1150
+        },
+        {
+          "task": "expr",
+          "seed": 2,
+          "ok": false,
+          "cases": "2/1532",
+          "seconds": 91.9,
+          "out": 2100
+        },
+        {
+          "task": "jobs",
+          "seed": 2,
+          "ok": false,
+          "cases": "229/501",
+          "seconds": 111.1,
+          "out": 2277
+        },
+        {
+          "task": "cache",
+          "seed": 2,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 44.5,
+          "out": 1118
+        },
+        {
+          "task": "csv",
+          "seed": 2,
+          "ok": false,
+          "cases": "2338/2649",
+          "seconds": 51.9,
+          "out": 1327
+        },
+        {
+          "task": "diff",
+          "seed": 2,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 34.4,
+          "out": 881
+        },
+        {
+          "task": "expr",
+          "seed": 3,
+          "ok": false,
+          "cases": "2/1532",
+          "seconds": 54.4,
+          "out": 1294
+        },
+        {
+          "task": "jobs",
+          "seed": 3,
+          "ok": false,
+          "cases": "318/501",
+          "seconds": 110.0,
+          "out": 2145
+        },
+        {
+          "task": "cache",
+          "seed": 3,
+          "ok": true,
+          "cases": "400/400",
+          "seconds": 43.9,
+          "out": 1054
+        },
+        {
+          "task": "csv",
+          "seed": 3,
+          "ok": true,
+          "cases": "2649/2649",
+          "seconds": 63.6,
+          "out": 1394
+        },
+        {
+          "task": "diff",
+          "seed": 3,
+          "ok": true,
+          "cases": "801/801",
+          "seconds": 45.5,
+          "out": 1144
+        }
+      ],
+      "hard_low_mean_seconds": 65.2,
+      "hard_low_extra_seed4": [
+        {
+          "task": "expr",
+          "ok": false
+        },
+        {
+          "task": "jobs",
+          "ok": true
+        }
+      ],
+      "sampled_longform": [
+        {
+          "task": "long-a",
+          "seed": 1,
+          "chars": 1958,
+          "unique_12gram": 0.986,
+          "finish": "stop",
+          "tps": 12.0
+        },
+        {
+          "task": "long-b",
+          "seed": 1,
+          "chars": 2247,
+          "unique_12gram": 0.569,
+          "finish": "stop",
+          "tps": 16.7
+        },
+        {
+          "task": "long-c",
+          "seed": 1,
+          "chars": 3347,
+          "unique_12gram": 0.96,
+          "finish": "stop",
+          "tps": 15.2
+        },
+        {
+          "task": "long-a",
+          "seed": 2,
+          "chars": 2081,
+          "unique_12gram": 0.994,
+          "finish": "stop",
+          "tps": 12.0
+        },
+        {
+          "task": "long-b",
+          "seed": 2,
+          "chars": 5674,
+          "unique_12gram": 0.191,
+          "finish": "length",
+          "tps": 28.4
+        },
+        {
+          "task": "long-c",
+          "seed": 2,
+          "chars": 4094,
+          "unique_12gram": 0.96,
+          "finish": "stop",
+          "tps": 14.4
+        },
+        {
+          "task": "long-a",
+          "seed": 3,
+          "chars": 2395,
+          "unique_12gram": 1.0,
+          "finish": "stop",
+          "tps": 12.0
+        },
+        {
+          "task": "long-b",
+          "seed": 3,
+          "chars": 2742,
+          "unique_12gram": 1.0,
+          "finish": "stop",
+          "tps": 11.0
+        },
+        {
+          "task": "long-c",
+          "seed": 3,
+          "chars": 3068,
+          "unique_12gram": 0.974,
+          "finish": "stop",
+          "tps": 14.5
+        }
+      ]
+    }
+  }
+}
