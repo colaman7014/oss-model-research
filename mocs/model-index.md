@@ -12,6 +12,7 @@
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）
+- [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 不採用；Qwen4 與 Glimmer 1.5 做的東京鐵塔、台北 101 都無法使用（2026-12-24）
 - [Nemotron-Labs Dory2.0-4B](../notes/nemotron-dory2-4b.md) — 循環 4 次對 Qwen3.6-35B-A3B 為 6 勝 7 敗；僅英文、llama.cpp 未合併，先追蹤（2026-12-23）
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
 - [舊研究報告封存](../sources/research/) — 2026-11-22 至 12-08 的 Qwen、Inkling、Strata、Orca Bots 等報告；歷史紀錄，不代表現況（2026-12-23 移入）
