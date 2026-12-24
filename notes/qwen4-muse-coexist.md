@@ -59,7 +59,7 @@ launchctl bootout "gui/$(id -u)/local.splash-qwen4-uncensored"
 
 | 做法 | 判斷 |
 |---|---|
-| 沿用現役切換前端 | 兩邊都全速，但不能同時回答，每次切換約 7.5 秒。Qwen4 速度最重要時選這個；[omp 以 Qwen4 主控、Muse 當 subagent](../../muse-knowledge-base/notes/splash-qwen4-omp.md#qwen4-主控muse-當-subagent) 即走此路。 |
+| 沿用現役切換前端 | 兩邊都全速，但不能同時回答，每次切換約 7.5 秒。Qwen4 速度最重要時選這個；[omp 以 Qwen4 主控、Muse 當 subagent](https://github.com/colaman7014/muse-knowledge-base/blob/main/notes/splash-qwen4-omp.md#qwen4-主控muse-當-subagent) 即走此路。 |
 | 調高 `iogpu.wired_limit_mb` | 不建議。上限不是瓶頸，32 GiB 已在 37.4 GiB 內；調高只會壓縮其他程式的空間。 |
 | Muse 換 [Unsloth UD-IQ3_XXS](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) | 省 2.4 GiB，[與 BF16 首選 token 一致率 92.35%](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)。會犧牲偏好的那個模型，未測。 |
 | Muse 換 [GSQ-RCO IQ3_XXS](muse-glimmer-1.5-gsq-rco.md) | 不建議。省約 2.4 GiB，但繁中生成慢 35%，較難程式題 13/15 掉到 9/15。未測同時常駐。 |

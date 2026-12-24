@@ -85,7 +85,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-16gb.md]
 
 ## 與現行本機 Glimmer 比什麼？
 
-2026-12-23 唯讀查詢 `127.0.0.1:8081/v1/models` 與 `/status`，對照[雙服務啟動紀錄](../../muse-knowledge-base/notes/splash-qwen4-omp.md)、`~/repos/tmp/qwen4-eval/splash-dual.mjs` 及 HF 快取快照的檔案大小與連結目標。M4 Pro、16 核 GPU、48 GiB；服務 `ready=true`，當下 `weights.released=true`，不是正在解碼。未變更服務、下載完整 Puli 或執行其程式。
+2026-12-23 唯讀查詢 `127.0.0.1:8081/v1/models` 與 `/status`，對照[雙服務啟動紀錄](https://github.com/colaman7014/muse-knowledge-base/blob/main/notes/splash-qwen4-omp.md)、`~/repos/tmp/qwen4-eval/splash-dual.mjs` 及 HF 快取快照的檔案大小與連結目標。M4 Pro、16 核 GPU、48 GiB；服務 `ready=true`，當下 `weights.released=true`，不是正在解碼。未變更服務、下載完整 Puli 或執行其程式。
 
 | 項目 | 現役 `muse` | Puli 首版 |
 |---|---|---|

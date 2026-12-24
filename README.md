@@ -13,7 +13,7 @@
 
 ## 慣例
 
-- Markdown＋相對連結＋YAML frontmatter；Obsidian 相容（開為 vault 即可用 graph／backlinks）。
-- 四閘門與 frontmatter schema 沿用 [muse-knowledge-base 的 CURATE](../muse-knowledge-base/CURATE.md)；驗證跑 `python3 scripts/verify.py`。
+- Markdown＋相對連結＋YAML frontmatter；跨 repo 的正文連結用 GitHub 完整網址，`related` 仍用相對路徑；Obsidian 相容（開為 vault 即可用 graph／backlinks）。
+- 四閘門與 frontmatter schema 沿用 [muse-knowledge-base 的 CURATE](https://github.com/colaman7014/muse-knowledge-base/blob/main/CURATE.md)；驗證跑 `python3 scripts/verify.py`。
 - 每篇筆記標記：模型名、發布者、發布日期、授權、來源；有新來源就更新，不另開重複筆記。
-- 分工：本 repo 收研究面（發布、授權、benchmark、模型比較）；引擎與 runtime、Bot 知識留在 [muse-knowledge-base](../muse-knowledge-base/README.md)（MOC①）。
+- 分工：本 repo 收研究面（發布、授權、benchmark、模型比較）；引擎與 runtime、Bot 知識留在 [muse-knowledge-base](https://github.com/colaman7014/muse-knowledge-base/blob/main/README.md)（MOC①）。

@@ -64,7 +64,7 @@ python3 scripts/tq1_58_to_pq2_0.py SOURCE.gguf OUTPUT.gguf --sha256 HEX
 
 ## 現役 Splash 能直接跑嗎？
 
-**現成的 HCHs 三值 GGUF 不能直接載入，要先改封裝。** [現役服務](../../muse-knowledge-base/notes/splash-qwen4-omp.md)在 `127.0.0.1:8081`，32K、單請求、INT8 KV、含視覺與草稿。這次唯讀解析 HF 快取中的 [Meta `916bf4e` 主檔](https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/916bf4e6737f6e99751310a7d4c569f21da516aa)，並以 HTTP Range 讀取 [HCHs Hybrid `713d102`](https://huggingface.co/api/models/HCHs/Muse-Glimmer-1.5-30B-INT4-FFN-1.58bit-Hybrid-GGUF/tree/713d102135d4cdb972793fca476748eb6130ddbf) 文字版檔頭。未執行作者的程式。
+**現成的 HCHs 三值 GGUF 不能直接載入，要先改封裝。** [現役服務](https://github.com/colaman7014/muse-knowledge-base/blob/main/notes/splash-qwen4-omp.md)在 `127.0.0.1:8081`，32K、單請求、INT8 KV、含視覺與草稿。這次唯讀解析 HF 快取中的 [Meta `916bf4e` 主檔](https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/916bf4e6737f6e99751310a7d4c569f21da516aa)，並以 HTTP Range 讀取 [HCHs Hybrid `713d102`](https://huggingface.co/api/models/HCHs/Muse-Glimmer-1.5-30B-INT4-FFN-1.58bit-Hybrid-GGUF/tree/713d102135d4cdb972793fca476748eb6130ddbf) 文字版檔頭。未執行作者的程式。
 
 | 比對 GGUF v3 檔頭 | 本機 Meta INT4 | HCHs Hybrid |
 |---|---:|---:|

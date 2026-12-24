@@ -1,6 +1,6 @@
 # 模型索引（目錄式）
 
-一行一筆：模型／主題＋一句判定＋日期。閘門與分裂觸發沿用 [CURATE](../../muse-knowledge-base/CURATE.md)（目錄式上限 100 行）。
+一行一筆：模型／主題＋一句判定＋日期。閘門與分裂觸發沿用 [CURATE](https://github.com/colaman7014/muse-knowledge-base/blob/main/CURATE.md)（目錄式上限 100 行）。
 
 - [iPhone 17 Pro 本機模型](../notes/iphone-17-pro-local-models.md) — PocketPal＋Gemma 4 E2B 走捷徑，免 Xcode；繁中 12 題 7 對、Apple 內建 9 對，換的理由是自訂而非品質（2026-12-24）
 - [Apple FM CLI（`fm`）usefulness 實測](../notes/apple-fm-cli-ab.md) — `fm` 是降級備援與影像快篩，Qwen4 仍是主力（2026-12-17）

@@ -17,7 +17,7 @@ related: [muse-glimmer-1.5.md, ../../muse-knowledge-base/notes/splash-qwen4-omp.
 [JJchih/Qwen4-35B-A3B-Uncensored-zhTW-oQ4e](https://huggingface.co/JJchih/Qwen4-35B-A3B-Uncensored-zhTW-oQ4e/blob/84c42e3479ac9d812b433197b3a005f2da5df540/README.md)（[2026-12-07 版本](https://huggingface.co/api/models/JJchih/Qwen4-35B-A3B-Uncensored-zhTW-oQ4e/revision/84c42e3479ac9d812b433197b3a005f2da5df540)，Apache-2.0），搭配 [incoai DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2/tree/c5a9152602aa9af9165e518f1df3aa09688217fe)、INT8 KV。macOS 27.3.0，Homebrew [Splash 1.9.1](https://github.com/incoai/splash/releases/tag/1.9.1)，記憶體預算 32 GiB，最大並行 4，本次串行測試。
 
 - `~/.omp/agent/models.yml` 的 `providers.splash.models`，`id: qwen4`：`maxTokens` 從 8,192 調至 32,768，`contextWindow` 從 131,072 調至 196,608。原警告 `compaction: Response hit ... output limit (8192 tokens)` 指單次輸出上限；舊日誌多筆 `output 8,192`，部分 `thinking open at length`。思考也會消耗輸出額度。未變更摘要設定。
-- `~/repos/tmp/qwen4-eval/start-qwen4-splash.sh`：`--max-context 128K` 改成 `192K`。二進位入口 `/opt/homebrew/bin/splash`，工作目錄 `~/repos/tmp/qwen4-eval/`。[完整啟動參數、雙服務架構與重啟方式](../../muse-knowledge-base/notes/splash-qwen4-omp.md)。
+- `~/repos/tmp/qwen4-eval/start-qwen4-splash.sh`：`--max-context 128K` 改成 `192K`。二進位入口 `/opt/homebrew/bin/splash`，工作目錄 `~/repos/tmp/qwen4-eval/`。[完整啟動參數、雙服務架構與重啟方式](https://github.com/colaman7014/muse-knowledge-base/blob/main/notes/splash-qwen4-omp.md)。
 - `omp/19.8.10`：`omp models splash --json` 回報新值。下列短答連線檢查得到 `QWEN4_OK`。以下精確邊界用 Splash HTTP API 測，不是 omp 自然生成 32K 的測試。
 
 ```bash
