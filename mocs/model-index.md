@@ -9,7 +9,9 @@
 - [Loyal Puli 30B／1.5 與本機 Glimmer 1.5](../notes/loyal-puli-30b.md) — 1.5 版分數較高、權重省 55.7%，但尚無 Mac 版且七項仍輸原模型；保留官方 Q4_K（2026-12-24）
 - [Glimmer 1.5 能否改三值量化？](../notes/muse-glimmer-1.5-ternary.md) — 轉換器可無損改封裝並在 Splash 執行；同題 68/68 掉到 35/68，保留 Q4_K（2026-12-23）
 - [Glimmer 1.5 換 GSQ-RCO IQ3_XXS？](../notes/muse-glimmer-1.5-gsq-rco.md) — 省 2.4 GiB，但繁中慢 35%、較難程式題 13/15 掉到 9/15，保留 Q4_K（2026-12-24）
+- [Glimmer 1.5 換 oQ3h？](../notes/muse-glimmer-1.5-oq3h.md) — 省 2.25 GiB、更像原版，但作者自測加草稿後慢 33%，Splash 與 oMLX 正式版都不能載入；先追蹤（2026-12-24）
 - [nanoattention 跑 Glimmer 1.5？](../notes/nanoattention-glimmer-1.5.md) — 短題生成快約一成，但 16K 預填慢一倍以上且沒有 API 服務，保留 Splash（2026-12-24）
+- [Gemma 4 26B-A4B 在 Splash＋DFlash2](../notes/gemma-4-26b-splash.md) — 繁中 111 tok/s 略勝 Qwen4，但較難程式題 9/15、每題 112 秒，且需編譯未合併的 PR；不換（2026-12-24）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）

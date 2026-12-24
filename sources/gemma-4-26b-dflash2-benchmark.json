@@ -1,0 +1,615 @@
+{
+ "date": "2026-12-24",
+ "machine": "M4 Pro 16-core GPU, 48 GiB, macOS 27.3",
+ "engine": "incoai/splash PR #1163 at bef8273fa7cdeec1c751dde06524b3029923d685 (unmerged) + local 3-line draft embedding scale patch; 128K context, 1 request",
+ "weights": "Jundot/gemma-4-26B-A4B-it-oQ4e-mtp@de92aa8114df6a2c980ecdf2100dcfe958d5396e",
+ "draft": {
+  "source": "oneiron-dev/gemma-4-26B-A4B-it-DFlash2-GGUF",
+  "file": "gemma-4-26B-A4B-it-dflash2-Q4_0_D2.gguf",
+  "sha256": "30e74fdb96732c08a9f0cfb140f58a3cc54acfdf500bd353a70893cf0c0d5eab",
+  "converted_by": "scripts/dflash2_gguf_to_splash.py"
+ },
+ "method": "Same prompts, limits and graders as mistral-5-nano-q2.5-m4pro-benchmark.json, whose qwen and muse results from the same day are the comparison (not rerun). temperature 0 except hard (default sampling, seeds 1-3). Suites prefixed off- and hard-none ran with reasoning off; Gemma has no effort levels. strict = answer parsed as is; lenient = code fence or surrounding text removed. cut = output limit reached.",
+ "suites": {
+  "code": {
+   "strict": 0,
+   "lenient": 0,
+   "n": 3,
+   "cut": 3,
+   "mean_s": 27.1,
+   "mean_tokens": 4096,
+   "failed": [
+    "slot#1",
+    "batches#1",
+    "patch#1"
+   ]
+  },
+  "prefill": {
+   "strict": 0,
+   "lenient": 0,
+   "n": 3,
+   "cut": 3,
+   "mean_s": 59.5,
+   "mean_tokens": 1024,
+   "failed": [
+    "long16#1",
+    "long16#2",
+    "long16#3"
+   ]
+  },
+  "objective": {
+   "strict": 4,
+   "lenient": 6,
+   "n": 10,
+   "cut": 4,
+   "mean_s": 5.4,
+   "mean_tokens": 798,
+   "failed": [
+    "訂單#1",
+    "Python#1",
+    "SQL#1",
+    "排序#1"
+   ]
+  },
+  "generated": {
+   "strict": 16,
+   "lenient": 36,
+   "n": 40,
+   "cut": 4,
+   "mean_s": 5.7,
+   "mean_tokens": 906,
+   "failed": [
+    "order1#1",
+    "order8#1",
+    "order9#1",
+    "filter0#1"
+   ]
+  },
+  "tools": {
+   "strict": 13,
+   "lenient": 13,
+   "n": 13,
+   "cut": 0,
+   "mean_s": 2.4,
+   "mean_tokens": 200,
+   "failed": []
+  },
+  "off-objective": {
+   "strict": 2,
+   "lenient": 3,
+   "n": 10,
+   "cut": 1,
+   "mean_s": 1.3,
+   "mean_tokens": 132,
+   "failed": [
+    "mod#1",
+    "更正稿#1",
+    "證據#1",
+    "跨日排程#1",
+    "訂單#1",
+    "Python#1",
+    "排序#1"
+   ]
+  },
+  "off-generated": {
+   "strict": 0,
+   "lenient": 11,
+   "n": 40,
+   "cut": 0,
+   "mean_s": 0.4,
+   "mean_tokens": 32,
+   "failed": [
+    "order0#1",
+    "order1#1",
+    "order2#1",
+    "order3#1",
+    "order4#1",
+    "order5#1",
+    "order6#1",
+    "order7#1",
+    "order8#1",
+    "order9#1",
+    "date6#1",
+    "date7#1",
+    "date8#1",
+    "filter0#1",
+    "filter1#1",
+    "filter4#1",
+    "filter5#1",
+    "filter6#1",
+    "filter7#1",
+    "word0#1",
+    "word1#1",
+    "word2#1",
+    "word3#1",
+    "word4#1",
+    "word5#1",
+    "word6#1",
+    "word7#1",
+    "word8#1",
+    "word9#1"
+   ]
+  },
+  "off-tools": {
+   "strict": 13,
+   "lenient": 13,
+   "n": 13,
+   "cut": 0,
+   "mean_s": 1.1,
+   "mean_tokens": 48,
+   "failed": []
+  },
+  "off-code": {
+   "strict": 1,
+   "lenient": 1,
+   "n": 3,
+   "cut": 0,
+   "mean_s": 5.5,
+   "mean_tokens": 680,
+   "failed": [
+    "batches#1",
+    "patch#1"
+   ]
+  },
+  "hard-none": {
+   "strict": 4,
+   "lenient": 4,
+   "n": 15,
+   "cut": 0,
+   "mean_s": 30.3,
+   "mean_tokens": 3834,
+   "failed": [
+    "expr#1",
+    "jobs#1",
+    "csv#1",
+    "expr#2",
+    "cache#2",
+    "csv#2",
+    "diff#2",
+    "expr#3",
+    "cache#3",
+    "csv#3",
+    "diff#3"
+   ]
+  },
+  "hard-low": {
+   "strict": 9,
+   "lenient": 9,
+   "n": 15,
+   "cut": 0,
+   "mean_s": 112.0,
+   "mean_tokens": 13309,
+   "failed": [
+    "cache#1",
+    "expr#2",
+    "csv#2",
+    "expr#3",
+    "csv#3",
+    "diff#3"
+   ]
+  },
+  "xhigh": {
+   "strict": 0,
+   "lenient": 0,
+   "n": 2,
+   "cut": 2,
+   "mean_s": 39.7,
+   "mean_tokens": 7168,
+   "failed": [
+    "排序#1",
+    "batches#1"
+   ]
+  },
+  "off-prefill": {
+   "strict": 0,
+   "lenient": 0,
+   "n": 1,
+   "cut": 0,
+   "mean_s": 52.2,
+   "mean_tokens": 78,
+   "failed": [
+    "long16#1"
+   ]
+  }
+ },
+ "draft_modes": {
+  "dflash2": {
+   "zh_tps": 111.3,
+   "zh_runs": 9,
+   "code_tps": 147.3,
+   "first_s": 0.15,
+   "tokens_per_cycle": 5.66
+  },
+  "mtp": {
+   "zh_tps": 111.2,
+   "zh_runs": 9,
+   "code_tps": 116.8,
+   "first_s": 0.15,
+   "tokens_per_cycle": 4.32
+  },
+  "plain": {
+   "zh_tps": 57.5,
+   "zh_runs": 3,
+   "code_tps": 101.4,
+   "first_s": 0.17,
+   "tokens_per_cycle": 2.0
+  }
+ },
+ "softcap_order": "before vs after the selector edge: 5.75 vs 5.66 tokens per cycle on the same 7 prompts, within noise",
+ "prefill": [
+  {
+   "mode": "on",
+   "prompt": 31605,
+   "first_s": 51.5,
+   "s": 59.6,
+   "ok": false,
+   "finish": "length"
+  },
+  {
+   "mode": "on",
+   "prompt": 31605,
+   "first_s": 51.5,
+   "s": 59.6,
+   "ok": false,
+   "finish": "length"
+  },
+  {
+   "mode": "on",
+   "prompt": 31605,
+   "first_s": 51.5,
+   "s": 59.3,
+   "ok": false,
+   "finish": "length"
+  },
+  {
+   "mode": "off",
+   "prompt": 31602,
+   "first_s": 51.4,
+   "s": 52.2,
+   "ok": false,
+   "finish": "stop"
+  }
+ ],
+ "sampled": [
+  {
+   "key": "long-a",
+   "seed": "1",
+   "s": 30.7,
+   "chars": 2065,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-b",
+   "seed": "1",
+   "s": 46.0,
+   "chars": 2858,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-c",
+   "seed": "1",
+   "s": 36.5,
+   "chars": 4017,
+   "uniq": 0.966
+  },
+  {
+   "key": "long-a",
+   "seed": "2",
+   "s": 35.4,
+   "chars": 2441,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-b",
+   "seed": "2",
+   "s": 49.5,
+   "chars": 3205,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-c",
+   "seed": "2",
+   "s": 36.5,
+   "chars": 3975,
+   "uniq": 0.967
+  },
+  {
+   "key": "long-a",
+   "seed": "3",
+   "s": 28.5,
+   "chars": 1947,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-b",
+   "seed": "3",
+   "s": 52.5,
+   "chars": 3300,
+   "uniq": 1.0
+  },
+  {
+   "key": "long-c",
+   "seed": "3",
+   "s": 36.4,
+   "chars": 3976,
+   "uniq": 0.964
+  }
+ ],
+ "memory_gib": {
+  "loaded": 17.4,
+  "peak": 33.5,
+  "pressure": "normal throughout"
+ },
+ "hard_runs": [
+  {
+   "reasoning": "off",
+   "seed": 1,
+   "task": "expr",
+   "ok": false,
+   "cases": "1509/1532",
+   "seconds": 16.4,
+   "tokens": 1933
+  },
+  {
+   "reasoning": "off",
+   "seed": 1,
+   "task": "jobs",
+   "ok": false,
+   "cases": "208/501",
+   "seconds": 31.0,
+   "tokens": 3179
+  },
+  {
+   "reasoning": "off",
+   "seed": 1,
+   "task": "cache",
+   "ok": true,
+   "cases": "400/400",
+   "seconds": 5.7,
+   "tokens": 799
+  },
+  {
+   "reasoning": "off",
+   "seed": 1,
+   "task": "csv",
+   "ok": false,
+   "cases": "372/2649",
+   "seconds": 8.3,
+   "tokens": 971
+  },
+  {
+   "reasoning": "off",
+   "seed": 1,
+   "task": "diff",
+   "ok": true,
+   "cases": "801/801",
+   "seconds": 37.4,
+   "tokens": 5219
+  },
+  {
+   "reasoning": "off",
+   "seed": 2,
+   "task": "expr",
+   "ok": false,
+   "cases": "1261/1532",
+   "seconds": 20.6,
+   "tokens": 2383
+  },
+  {
+   "reasoning": "off",
+   "seed": 2,
+   "task": "jobs",
+   "ok": true,
+   "cases": "501/501",
+   "seconds": 70.9,
+   "tokens": 7570
+  },
+  {
+   "reasoning": "off",
+   "seed": 2,
+   "task": "cache",
+   "ok": false,
+   "cases": "0/1",
+   "seconds": 6.0,
+   "tokens": 890
+  },
+  {
+   "reasoning": "off",
+   "seed": 2,
+   "task": "csv",
+   "ok": false,
+   "cases": "0/1",
+   "seconds": 89.0,
+   "tokens": 12557
+  },
+  {
+   "reasoning": "off",
+   "seed": 2,
+   "task": "diff",
+   "ok": false,
+   "cases": "0/1",
+   "seconds": 35.3,
+   "tokens": 4221
+  },
+  {
+   "reasoning": "off",
+   "seed": 3,
+   "task": "expr",
+   "ok": false,
+   "cases": "1531/1532",
+   "seconds": 14.8,
+   "tokens": 1530
+  },
+  {
+   "reasoning": "off",
+   "seed": 3,
+   "task": "jobs",
+   "ok": true,
+   "cases": "501/501",
+   "seconds": 16.1,
+   "tokens": 1761
+  },
+  {
+   "reasoning": "off",
+   "seed": 3,
+   "task": "cache",
+   "ok": false,
+   "cases": "140/400",
+   "seconds": 6.1,
+   "tokens": 863
+  },
+  {
+   "reasoning": "off",
+   "seed": 3,
+   "task": "csv",
+   "ok": false,
+   "cases": "0/1",
+   "seconds": 56.9,
+   "tokens": 8541
+  },
+  {
+   "reasoning": "off",
+   "seed": 3,
+   "task": "diff",
+   "ok": false,
+   "cases": "15/801",
+   "seconds": 39.6,
+   "tokens": 5100
+  },
+  {
+   "reasoning": "on",
+   "seed": 1,
+   "task": "expr",
+   "ok": true,
+   "cases": "1532/1532",
+   "seconds": 172.3,
+   "tokens": 18577
+  },
+  {
+   "reasoning": "on",
+   "seed": 1,
+   "task": "jobs",
+   "ok": true,
+   "cases": "501/501",
+   "seconds": 120.7,
+   "tokens": 13271
+  },
+  {
+   "reasoning": "on",
+   "seed": 1,
+   "task": "cache",
+   "ok": false,
+   "cases": "0/1",
+   "seconds": 83.8,
+   "tokens": 9559
+  },
+  {
+   "reasoning": "on",
+   "seed": 1,
+   "task": "csv",
+   "ok": true,
+   "cases": "2649/2649",
+   "seconds": 152.5,
+   "tokens": 18318
+  },
+  {
+   "reasoning": "on",
+   "seed": 1,
+   "task": "diff",
+   "ok": true,
+   "cases": "801/801",
+   "seconds": 117.4,
+   "tokens": 15086
+  },
+  {
+   "reasoning": "on",
+   "seed": 2,
+   "task": "expr",
+   "ok": false,
+   "cases": "1261/1532",
+   "seconds": 93.4,
+   "tokens": 10668
+  },
+  {
+   "reasoning": "on",
+   "seed": 2,
+   "task": "jobs",
+   "ok": true,
+   "cases": "501/501",
+   "seconds": 116.5,
+   "tokens": 13428
+  },
+  {
+   "reasoning": "on",
+   "seed": 2,
+   "task": "cache",
+   "ok": true,
+   "cases": "400/400",
+   "seconds": 73.5,
+   "tokens": 9165
+  },
+  {
+   "reasoning": "on",
+   "seed": 2,
+   "task": "csv",
+   "ok": false,
+   "cases": "1019/2649",
+   "seconds": 165.4,
+   "tokens": 20155
+  },
+  {
+   "reasoning": "on",
+   "seed": 2,
+   "task": "diff",
+   "ok": true,
+   "cases": "801/801",
+   "seconds": 97.5,
+   "tokens": 11775
+  },
+  {
+   "reasoning": "on",
+   "seed": 3,
+   "task": "expr",
+   "ok": false,
+   "cases": "902/1532",
+   "seconds": 104.8,
+   "tokens": 11623
+  },
+  {
+   "reasoning": "on",
+   "seed": 3,
+   "task": "jobs",
+   "ok": true,
+   "cases": "501/501",
+   "seconds": 94.7,
+   "tokens": 10849
+  },
+  {
+   "reasoning": "on",
+   "seed": 3,
+   "task": "cache",
+   "ok": true,
+   "cases": "400/400",
+   "seconds": 74.7,
+   "tokens": 9286
+  },
+  {
+   "reasoning": "on",
+   "seed": 3,
+   "task": "csv",
+   "ok": false,
+   "cases": "2648/2649",
+   "seconds": 109.0,
+   "tokens": 14634
+  },
+  {
+   "reasoning": "on",
+   "seed": 3,
+   "task": "diff",
+   "ok": false,
+   "cases": "15/801",
+   "seconds": 103.3,
+   "tokens": 13247
+  }
+ ]
+}
