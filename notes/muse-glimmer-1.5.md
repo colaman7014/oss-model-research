@@ -4,7 +4,7 @@ date: 2026-12-20
 type: evergreen-note
 status: active
 tags: [muse, splash, dflash2, inference, apple-silicon]
-related: [muse-glimmer-16gb.md, muse-glimmer-1.5-gsq-rco.md, mistral-5-nano.md, ../../muse-knowledge-base/notes/neuralsplice-m4-pro.md]
+related: [muse-glimmer-16gb.md, nanoattention-glimmer-1.5.md, muse-glimmer-1.5-gsq-rco.md, mistral-5-nano.md, ../../muse-knowledge-base/notes/neuralsplice-m4-pro.md]
 ---
 
 # Muse Glimmer 1.5 30B：Apple Silicon 推論引擎怎麼選
@@ -212,6 +212,7 @@ curl -fsS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8080/v1/m
 | **llama.cpp** | [穩定版 v1.2.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0)早於 1.5 視覺支援。[b13489](https://github.com/ggml-org/llama.cpp/releases/tag/b13489)加入圖片與影片，[b13509](https://github.com/ggml-org/llama.cpp/releases/tag/b13509)修正影片抽幀。建議選 b13509 或含該修正的後續版本；兩個 b 版均為預發布版，有 macOS arm64 套件。 |
 | **Splash** | [正式版 1.9.0](https://github.com/incoai/splash/releases/tag/1.9.0)支援 DFlash2、圖片、影片、LoRA 與可調思考預算。GGUF 視覺需相符的雙幀投影檔，MLX 視覺需 BF16 視覺編碼器。 |
 | **MLX** | [MLX-LM 的 Glimmer 實作](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/muse_glimmer/__init__.py)只含語言模型。[社群 MLX 4-bit 轉檔](https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit/blob/1ede117ae1ba2dc0b9fa8bc840bf5bd809d6b607/README.md)可用 MLX-VLM 0.8.5 跑文字；該版忽略 `use_ij_pos_encoding`，非方形圖片的位置編碼會錯且不報錯，需另套修補，影片不支援。補上圖片、影片及 DFlash-2 的 [PR #3022](https://github.com/Neywa-Labs/mlx-vlm/pull/3022)仍未合併。 |
+| **nanoattention** | [v0.3.91](https://github.com/justrach/nanoattention/releases/tag/v0.3.91) 的 `nano-glimmer` 只有命令列、文字、溫度 0；短題比 Splash 快約一成，16K 預填慢一倍以上，見[實測](nanoattention-glimmer-1.5.md)。 |
 
 ## 推論設定
 
