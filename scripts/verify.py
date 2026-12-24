@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """CURATE.md 驗證清單：連結解析、frontmatter、索引階層與觸發點。"""
 import re, sys, pathlib
+from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TYPES = {"evergreen-note", "method-note", "reference-data", "moc", "home", "curation"}
 STATUSES = {"active", "superseded"}
 fails = []
+github_main = re.compile(
+    r"https://github\.com/colaman7014/(muse-knowledge-base|oss-model-research)"
+    r"/(blob|tree)/main/([^?]+)(?:\?.*)?"
+)
 
 def frontmatter(text):
     if not text.startswith("---\n"):
@@ -33,10 +38,17 @@ for md in sorted(ROOT.rglob("*.md")):
     body = text[text.find("\n---\n", 4) + 5:] if fm else text
     for m in re.finditer(r"\]\(([^)\s]+)\)", body):
         link = m.group(1).split("#")[0]
-        if not link or link.startswith(("http://", "https://", "mailto:")):
-            continue
-        if not (md.parent / link).exists():
-            fails.append(f"{rel}: 連結 {link} 不存在")
+        if match := github_main.fullmatch(link):
+            repo, kind, path = match.groups()
+            root = ROOT.parent / repo
+            target = (root / unquote(path)).resolve()
+            if root.resolve() not in target.parents:
+                fails.append(f"{rel}: 連結 {link} 超出 repo 範圍")
+            elif not (target.is_file() if kind == "blob" else target.is_dir()):
+                fails.append(f"{rel}: 連結 {link} 在本機找不到對應檔案或目錄")
+        elif link and not link.startswith(("http://", "https://", "mailto:")):
+            if not (md.parent / link).exists():
+                fails.append(f"{rel}: 連結 {link} 不存在")
 
 index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
 content_lines = [l for l in index.splitlines() if l.strip()]
