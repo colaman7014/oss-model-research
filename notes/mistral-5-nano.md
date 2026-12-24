@@ -1,15 +1,44 @@
 ---
-title: "Mistral 5 Nano 95B:社群三路比較與 48 GB Mac 的定位"
-date: 2026-12-23
+title: "Mistral 5 Nano 95B:本機實測、社群三路比較與 48 GB Mac 的定位"
+date: 2026-12-24
 type: evergreen-note
 status: active
 tags: [mistral, nemochonk, moe, apple-silicon, comparison]
 related: [muse-glimmer-1.5.md, swift-qwen4-35b-a3b.md]
 ---
 
-# Mistral 5 Nano 95B(NemoChonk-Nano-95B-A7B-Preview):社群三路比較與 48 GB Mac 的定位
+# Mistral 5 Nano 95B(NemoChonk-Nano-95B-A7B-Preview):本機實測、社群三路比較與 48 GB Mac 的定位
 
-Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數、每 token 約 6.7B 啟用的 MoE,1M context,輸入文字＋圖片(模型卡無影片),reasoning 只有 low／high／max、預設 high、**不能關**。授權是 Mistral 5 Ecosystem Open-Weight(MIT 衍生):模型代管或年營收超過 10 億美元要另簽協議——是 Glimmer 1.5 與 Qwen4-35B-A3B(皆 Apache-2.0)之外唯一有附加條款的。以下全部是社群與原厂數據,**不是本機(M4 Pro 48 GiB)實測**;本機現役組合見 [Muse Glimmer 1.5](muse-glimmer-1.5.md) 與 [Swift-Qwen4](swift-qwen4-35b-a3b.md)。
+**不取代 Qwen4 或 Muse。** 2.6-bit 版在本機跑得動,較難程式題 11/11 全對,但同題總時間是 Muse 的 4.7 倍,而且要獨占整台機器。值得留作「難題慢慢想」的選項,不適合日常。
+
+Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數、每 token 約 6.7B 啟用的 MoE,1M context,輸入文字＋圖片(模型卡無影片),reasoning 只有 low／high／max、預設 high、**不能關**。授權是 Mistral 5 Ecosystem Open-Weight(MIT 衍生):模型代管或年營收超過 10 億美元要另簽協議——是 Glimmer 1.5 與 Qwen4-35B-A3B(皆 Apache-2.0)之外唯一有附加條款的。除下一節外都是社群與原廠數據;本機現役組合見 [Muse Glimmer 1.5](muse-glimmer-1.5.md) 與 [Swift-Qwen4](swift-qwen4-35b-a3b.md)。
+
+## 本機實測:Q2.5 對現役 Qwen4 與 Muse
+
+2026-12-24,M4 Pro 16 核 GPU、48 GiB。Mistral 用 [OXIL 0.2.7](https://github.com/zach0028/oxil/releases/tag/v0.2.7) 跑 [Q2.5-FITQ-MTP](https://huggingface.co/oxil-engine/NemoChonk-Nano-95B-A7B-OXIL-Q2.5-FITQ-MTP)(專家平均 2.60 bit,34.94 GiB),TQ4 KV、內建 MTP、單請求。Qwen4(zhTW oQ4e)與 Muse(INT4 Q4_K)是現役 Splash 1.9.1 服務。三者用同一批題目與評分程式;Muse 沿用[當天早上的成績](muse-glimmer-1.5-gsq-rco.md#本機實測)。[彙整數據](../sources/mistral-5-nano-q2.5-m4pro-benchmark.json)。
+
+| 品質(`low`) | Mistral 5 | Qwen4 | Muse |
+|---|---:|---:|---:|
+| 較難程式題,三者同題同種子 | **11/11** | 7/11 | 10/11 |
+| 客觀題,嚴格／放寬格式 | 7／7(共 10) | 5／6 | **10／10** |
+| 40 題計算與篩選,嚴格／放寬格式 | 39／39 | 32／39 | **40／40** |
+| 工具呼叫 | 13/13 | 13/13 | 13/13 |
+| 基本程式題 | 3/3 | 2/3 | 3/3 |
+
+| 效能 | Mistral 5 | Qwen4 | Muse |
+|---|---:|---:|---:|
+| 較難程式題 11 題總時間 | 2,213 秒 | 729 秒 | **470 秒** |
+| 同上,每題平均輸出 tokens | 7,438 | 7,533 | **1,508** |
+| 繁中生成(九次中位數) | 33.3 tok/s | **98.9** | 24.7 |
+| 首 token(同上) | 0.46 秒 | **0.15** | 1.84 |
+| 同一份 1,165 列流水帳,總時間 | 51.2 秒 | **40.3** | 51.6 |
+
+- **會做難題,但 `low` 也想很久。** 單題最長 506 秒、18,649 tokens。CSV 題 Qwen4 三次全錯,Mistral 兩次全對。
+- **三個客觀題失分:** 繁中校對留下簡體「默认文件」、Python 題誤判共用串列、排序題答案不全。
+- **記憶體剛好塞下。** 載入約 20 秒,整機鎖定記憶體最高 36.9 GiB,沒有新增 swap,壓力正常。Qwen4 與 Muse 都必須先釋放權重,不能同時常駐。舊版 0.2.1 在 48 GB M5 Pro 上[曾大量 swap 後失敗](https://github.com/zach0028/oxil/issues/37),本次未遇到。
+- **範圍限制:** 使用者中途喊停,較難程式題只跑 11/15,每題 2–3 次;`high`／`max`、長上下文、視覺與抽樣長文都沒測。對手約 4-bit,所以這比的是「這台機器該用誰」,不是模型本身高下。
+
+權重、引擎與測試程式已刪除。重跑需重新下載權重 `72b3b897` 版;OXIL 發行檔另需 MLX 0.33.0,放在執行檔上層的 `lib/` 即可。
 
 ## 權重包:48 GB Mac 放得下的是哪一個
 
@@ -66,12 +95,11 @@ Qwen4 的 token 軸是它的暗價:同批工作輸出量是 Glimmer 的約 3 倍
 - **預覽版**:Mistral 自稱後續會改;分数與行為都可能移。
 - **thinking 不能關**:最簡問題也先想一段;aiview 300 題裡 Nano 有 32 題想到耗盡輸出額度。
 - **MTP 附屬模型看引擎**:aiview 的 llama.cpp 版上 Nano 帶 MTP 反而 72→26 tok/s;該文成績是不帶 MTP 跑的。oMLX 預設 `reasoning_effort: low` 不傳 `max` 會偷懶。
-- **本機沒有 Nano 實測錨點**:社群最近的 M4 Pro／M1 Max 數據是 30–40 tok/s(M1 Max 64GB)與 M5 Pro 64GB Q3 59 tps(OXIL 貼文);對照 OXIL 在 M4 Pro 48GB 的 Qwen4 144 tps,本機 Nano 大致落在两者之間偏低、明確慢於現役 Qwen4。
 - 繁中混簡體是 Qwen4 **官方量化**的毛病(55/60 題);本機現役的 `JJchih/…-zhTW-oQ4e` 就是補這一塊,三路表裡不代表本機配置。
 
 ## 判定
 
-社群共識不是「誰贏」,是分工:**Nano = 纸面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(写碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。想試從 OXIL FITQ Q2.5 或 64 GB 機層的 oQ4e 開始;不換掉現役任何一個。
+社群共識不是「誰贏」,是分工:**Nano = 纸面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(写碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。本機實測支持這個分工:難題品質成立,代價是時間與整台機器的記憶體。不換掉現役任何一個。Splash 支援 Mistral 5([#1310](https://github.com/incoai/splash/issues/1310))後再重測。
 
 ## 來源
 

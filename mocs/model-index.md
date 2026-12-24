@@ -18,4 +18,4 @@
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
 - [舊研究報告封存](../sources/research/) — 2026-11-22 至 12-08 的 Qwen、Inkling、Strata、Orca Bots 等報告；歷史紀錄，不代表現況（2026-12-23 移入）
 - [UkisAI Swift-Qwen4-35B-A3B](../notes/swift-qwen4-35b-a3b.md) - 衍生權重、相容性與評測邊界
-- [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 紙面品質天花板但吃機、預覽版;48 GB Mac 讓位 Qwen4/Glimmer(2026-12-23)
+- [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 本機 2.6-bit 實測:較難程式題 11/11,但時間是 Muse 的 4.7 倍且獨占記憶體;不取代 Qwen4／Glimmer(2026-12-24)
