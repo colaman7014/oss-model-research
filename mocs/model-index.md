@@ -17,6 +17,7 @@
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）
 - [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 不採用；Qwen4 與 Glimmer 1.5 做的東京鐵塔、台北 101 都無法使用（2026-12-24）
 - [LiteCa 與 MiniMax-H3](../notes/liteca-minimax-h3.md) — 快取省 98% 屬實，但比既有快取法只快約 6–9%；需 CUDA，本機用不上（2026-12-24）
+- [Neutrino-2 26B](../notes/neutrino-2.md) — 4.8 GB 屬實，精度與速度全是自測；GPQA 掉 6.8 分且綁自家 runtime，暫時不換（2026-12-25）
 - [Nemotron-Labs Dory2.0-4B](../notes/nemotron-dory2-4b.md) — 循環 4 次對 Qwen3.6-35B-A3B 為 6 勝 7 敗；僅英文、llama.cpp 未合併，先追蹤（2026-12-23）
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
 - [舊研究報告封存](../sources/research/) — 2026-11-22 至 12-08 的 Qwen、Inkling、Strata、Orca Bots 等報告；歷史紀錄，不代表現況（2026-12-23 移入）
