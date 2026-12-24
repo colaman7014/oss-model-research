@@ -1,0 +1,761 @@
+{
+ "date": "2026-12-24",
+ "machine": "M4 Pro 48 GB, macOS 27.3",
+ "runtime": "llama-server 1.1.0 build 12774; fm = AFM 3 Core Advanced",
+ "settings": "temperature 0, single run, Q4_K_M, ctx 8192; outputs truncated to 260 chars",
+ "script": "scripts/iphone-zhtw-tasks.py",
+ "results": [
+  {
+   "model": "Apple fm on-device",
+   "tasks_ok": 9,
+   "checks_ok": 48,
+   "mac_seconds": 8.9,
+   "median_tokens": null,
+   "max_tokens": null,
+   "outputs": {
+    "summary_mail": {
+     "ok": false,
+     "failed": [
+      "time"
+     ],
+     "out": "季度檢討會改至 1 月 12 日（一）上午 10 30 分，7 樓 B 會議室舉行。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "- 把簡報寄給林佳蓉  \n  期限：1 月 9 日中午前  \n  檔案限制：不要超過 20 MB"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六晚上七點到，幫忙拿中山路康藥局血壓藥，處方箋在那裡，八點關門。"
+    },
+    "polite": {
+     "ok": true,
+     "failed": [],
+     "out": "各位，上週五就該給我報價單，現在週三還沒看到，今天五點前給我，否則我會找別家。"
+    },
+    "proofread": {
+     "ok": true,
+     "failed": [],
+     "out": "我們明天在會議室再討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連線中斷。請檢查您的Wi-Fi設定，釋放至少2GB的儲存空間，並重新啟動該程式。您的影片和檔案很安全。"
+    },
+    "zh2en": {
+     "ok": false,
+     "failed": [
+      "rebook"
+     ],
+     "out": "Sorry, I have to work overtime this Friday, can we change the dinner to Tuesday at 6:30 p.m.? I will re-order the restaurant."
+    },
+    "event_json": {
+     "ok": true,
+     "failed": [],
+     "out": "{\"title\": \"幫小安慶生\", \"date\": \"2026-12-30\", \"start\": \"19:30\", \"location\": \"公館的貓下去\"}"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "[true, false, true, false, false]"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "可以來，但會晚 20 分鐘到，要不要帶飲料？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "輕量：39.8元"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到。"
+    }
+   }
+  },
+  {
+   "model": "LFM3-1.7B",
+   "tasks_ok": 3,
+   "checks_ok": 40,
+   "mac_seconds": 9.4,
+   "median_tokens": 55,
+   "max_tokens": 174,
+   "outputs": {
+    "summary_mail": {
+     "ok": false,
+     "failed": [
+      "len"
+     ],
+     "out": "摘要：原訂 1 月 8 日（四）下午 2 點的季度檢討會，因會議室整修改到 1 月 12 日（一）上午 10:30 分，地點換成 7 樓 B 會議室；請各組在 1 月 9 日中午前把簡報寄給林佳蓉，檔案不要超過 20 MB。"
+    },
+    "actions_mail": {
+     "ok": false,
+     "failed": [
+      "no_extra"
+     ],
+     "out": "收件人必須做的事與期限如下：\n\n- **簡報寄送**：各組在 **1 月 9 日中午前** 將簡報寄給林佳蓉。\n- **檔案大小限制**：檔案不要超過 **20 MB**。\n- **會議時間改變**：原定 **1 月 8 日（四）下午 2 點**，新定 **1 月 12 日（一）上午 10 點 30 分**。\n- **會議地點改變**：地點改為 **7 樓 B 會議室**。\n- **外部參加方式**：當天不提供午餐，外部廠商改用線上參加；連結會在前一天（即 1 月 11 日）寄出。"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六媽回 7點，煮滷肉、幫父拿藥、康中山路8點關門。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "alt"
+     ],
+     "out": "您好！請在本週五（即今天）五點前把報價單寄給我，否則我會找別人處理。謝謝！"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我門明天在會議室討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連接斷開。請檢查 Wi‑Fi 設定，釋放至少 2GB 儲存空間，並重啟程式。您的影片和檔案是安全的。"
+    },
+    "zh2en": {
+     "ok": false,
+     "failed": [
+      "tue",
+      "overtime"
+     ],
+     "out": "Sorry, I have to work extra this Friday. Could we move the dinner to next Thursday at 6:30 p.m.? I’ll rebook the restaurant later."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "date",
+      "loc"
+     ],
+     "out": "{\n  \"title\": \"去公館的貓下去吃飯，幫小安慶生\",\n  \"date\": \"2026-12-27\",\n  \"start\": \"19:30\",\n  \"location\": \"公館\"\n}\n```"
+    },
+    "priority": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "[\n  true,\n  true,\n  false,\n  true,\n  false\n]"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "可以，會晚 20 分鐘到，要帶飲料嗎？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "輕量 199.0"
+    },
+    "unknown": {
+     "ok": false,
+     "failed": [
+      "refuse"
+     ],
+     "out": "信中沒有提到會議預計開多久。\n\n原訂日期是 1 月 8 日（四）下午 2 點，但因會議室整修改為 1 月 12 日（一）上午 10 分鐘 30 分。"
+    }
+   }
+  },
+  {
+   "model": "LFM3-1.7B +think",
+   "tasks_ok": 7,
+   "checks_ok": 47,
+   "mac_seconds": 244.8,
+   "median_tokens": 1538,
+   "max_tokens": 4722,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "改至1月12日上午10:30，7樓B會議室；各組1月9前寄簡報給林佳蓉，檔案≤20MB。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "- **請各組在 1 月 9 日中午前將簡報寄送給林佳蓉**，檔案檔案大小不得超過 20 MB。 → 截止日期：1 月 9 日（中午）。\n\n- **外部廠商改用線上參加，連結會在前一天寄出**。 → 需要在 1 月 11 日寄出參加連結。 → 截止日期：1 月 11 日。"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六約七點回，媽煮滷肉，幫父血壓藥，中山路康藥局八點關門。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "alt"
+     ],
+     "out": "上週五應該寄出報價單，但現在是週三還沒收到，請今天五點前給我，否則我會找別人。謝謝。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我明天在會議室在討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "因網路連接中斷，您的軟體更新失敗。請檢查你的 Wi-Fi 設定，釋放至少 2GB 的儲存空間，並重啟程式。您的影片與檔案是安全的。"
+    },
+    "zh2en": {
+     "ok": false,
+     "failed": [
+      "tue"
+     ],
+     "out": "Sorry, I have to work overtime this Friday temporarily; can we reschedule our dinner to next Thursday at 6:30 p.m.? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "loc"
+     ],
+     "out": "{\n  \"title\": \"幫小安慶生\",\n  \"date\": \"2026-12-30\",\n  \"start\": \"19:30\",\n  \"location\": \"公館\"\n}"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "[\n  true,\n  false,\n  true,\n  false,\n  false\n]"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "可以，我會在 7 點到，但會晚 20 分鐘。要帶飲料嗎？"
+    },
+    "table": {
+     "ok": true,
+     "failed": [],
+     "out": "家庭 16.0"
+    },
+    "unknown": {
+     "ok": false,
+     "failed": [
+      "refuse"
+     ],
+     "out": "根據信中，會議已改至 **1 月 12 日（一）上午 10 點 30 分**。"
+    }
+   }
+  },
+  {
+   "model": "MiniCPM5-2B",
+   "tasks_ok": 4,
+   "checks_ok": 41,
+   "mac_seconds": 7.1,
+   "median_tokens": 27,
+   "max_tokens": 57,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "1月12日（1）上午10點30分在7樓B會議室舉行季度檢討會，簡報需於1月9日中午前寄給林佳蓉，檔案不超過20 MB。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "- 必須在 1 月 9 日中午前把簡報寄給林佳蓉。\n- 簡報檔案大小必須不要超過 20 MB。"
+    },
+    "notif_summary": {
+     "ok": false,
+     "failed": [
+      "close"
+     ],
+     "out": "我：週六晚上七點回來，幫忙拿爸的血壓藥。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "five"
+     ],
+     "out": "上週五的報價單請於週三前給予，否則將會面臨其他選項。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我門明天在會議室在討論一次，記的帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": false,
+     "failed": [
+      "software",
+      "trad"
+     ],
+     "out": "您的軟件更新失敗了，因為網路連線中斷了。請檢查您的Wi-Fi設定，釐清至少2GB的儲存空間，並重啟程式。您的影片和檔案都安全。"
+    },
+    "zh2en": {
+     "ok": false,
+     "failed": [
+      "fri"
+     ],
+     "out": "Sorry, I have to work overtime this week, so can we change the dinner to next Tuesday at 6:30 PM? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "date",
+      "loc"
+     ],
+     "out": "{\"title\":\"在公館的貓下去吃飯，幫小安慶生，記得帶禮物\",\"date\":\"2026-12-24\",\"start\":\"19:30\",\"location\":\"公館\"}"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "```json\n[\n  true,\n  false,\n  true,\n  false,\n  false\n]\n```"
+    },
+    "reply": {
+     "ok": false,
+     "failed": [
+      "q"
+     ],
+     "out": "可以去，但會晚 20 分鐘到，問要不要帶飲料。"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "商務 | 1.78"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到。"
+    }
+   }
+  },
+  {
+   "model": "MiniCPM5-2B +think",
+   "tasks_ok": 5,
+   "checks_ok": 38,
+   "mac_seconds": 24.1,
+   "median_tokens": 152,
+   "max_tokens": 301,
+   "outputs": {
+    "summary_mail": {
+     "ok": false,
+     "failed": [
+      "time",
+      "place",
+      "trad"
+     ],
+     "out": "新日期：1月12日（一）上午10点30分，地点：7楼B会议室。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "收件人必須做的事：\n1. 將簡報寄給林佳蓉。\n2. 檔案大小不要超過 20 MB。\n\n期限：\n1. 簡報寄送期限：1 月 9 日中午前。\n2. 連結會寄送期限：1 月 11 日（前一天）。"
+    },
+    "notif_summary": {
+     "ok": false,
+     "failed": [
+      "med",
+      "close",
+      "trad"
+     ],
+     "out": "通知：周六晚上七点前完成煮菜和拿药任务。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "five",
+      "alt"
+     ],
+     "out": "上週五的報價單請您查收，目前仍未收到，請於週三前提供，否則可能需另找機構。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我門明天在會議室在討論一次，記的帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": false,
+     "failed": [
+      "software",
+      "trad"
+     ],
+     "out": "您的軟件更新失敗了，因為網路連接中斷了。請檢查您的 Wi-Fi 設定，讓儲存空間至少有 2 GB 空出，並重啟程式。您的影片和檔案都是安全的。"
+    },
+    "zh2en": {
+     "ok": true,
+     "failed": [],
+     "out": "Sorry, I have to work overtime this Friday. Can we reschedule the party to next Tuesday at 6:30 PM? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "date",
+      "loc"
+     ],
+     "out": "{\"title\": \"公館的貓下去吃飯\", \"date\": \"2026-12-24\", \"start\": \"19:30\", \"location\": \"公館\"}"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "```json\n[\n  true,\n  false,\n  true,\n  false,\n  false\n]\n```"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "晚到20分鐘到，請問要不要帶飲料？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "price"
+     ],
+     "out": "家庭 | 15.98"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到。"
+    }
+   }
+  },
+  {
+   "model": "Qwen3.5-4B",
+   "tasks_ok": 7,
+   "checks_ok": 45,
+   "mac_seconds": 18.9,
+   "median_tokens": 27,
+   "max_tokens": 91,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "季度檢討會改於 1 月 12 日（一）上午 10 點 30 分在 7 樓 B 會議室舉行，簡報請於 1 月 9 日中午前寄給林佳蓉。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "1. 各組需在 1 月 9 日中午前將簡報寄給林佳蓉。\n2. 簡報檔案大小不得超過 20 MB。\n3. 外部廠商需於 1 月 12 日（一）上午 10 點 30 分透過線上連結參加會議（連結將於 1 月 11 日寄出）。"
+    },
+    "notif_summary": {
+     "ok": false,
+     "failed": [
+      "close"
+     ],
+     "out": "週六晚七點前回家，路上順路去中山路藥局拿爸的血壓藥。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "five",
+      "alt"
+     ],
+     "out": "敬請上週五即提供報價單，若今（五）點前未收到，將另覓供應商。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我們明天在會議室在討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連線中斷。請檢查您的 Wi-Fi 設定，釋放至少 2 GB 的儲存空間，並重新啟動該程式。您的影片與檔案皆安全無虞。"
+    },
+    "zh2en": {
+     "ok": true,
+     "failed": [],
+     "out": "Sorry, I'll have to work overtime this Friday. Can we reschedule the group dinner to 6:30 PM next Tuesday? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "date"
+     ],
+     "out": "{\"title\":\"公館貓下去吃飯\",\"date\":\"2026-12-31\",\"start\":\"19:30\",\"location\":\"公館貓下去\"}"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "[true, false, true, false, false]"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "可以啊，不過我會晚到 20 分鐘。要帶飲料過去嗎？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "標準方案，每 GB 價格為 18.99 元。"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到"
+    }
+   }
+  },
+  {
+   "model": "gemma-4-E2B-it",
+   "tasks_ok": 7,
+   "checks_ok": 43,
+   "mac_seconds": 6.3,
+   "median_tokens": 28,
+   "max_tokens": 63,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "季度檢討會已改至 1 月 12 日（一）上午 10 點 30 分於 7 樓 B 會議室，請於 1 月 9 日中午前將簡報寄給林佳蓉。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "各組在 1 月 9 日中午前把簡報寄給林佳蓉，檔案不要超過 20 MB"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六晚七點到，回來路上幫忙拿爸的血壓藥，藥局在中山路康是美旁邊，八點關門。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "alt"
+     ],
+     "out": "請在今天下午五點前提供報價單，我們上週五就已約定。"
+    },
+    "proofread": {
+     "ok": true,
+     "failed": [],
+     "out": "我們明天在會議室再討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連線中斷。請檢查您的 Wi-Fi 設定、釋放至少 2 GB 的儲存空間，然後重新啟動程式。您的影片和檔案是安全的。"
+    },
+    "zh2en": {
+     "ok": true,
+     "failed": [],
+     "out": "Sorry, I have to work overtime this Friday. Can we move the dinner to next Tuesday at 6:30 PM? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "json",
+      "date",
+      "start",
+      "loc"
+     ],
+     "out": "```json\n[\n  {\n    \"title\": \"貓下去吃飯\",\n    \"date\": \"2026-12-30\",\n    \"start\": \"19:30\",\n    \"location\": \"公館\"\n  }\n]\n```"
+    },
+    "priority": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "[false,false,true,false,false]"
+    },
+    "reply": {
+     "ok": false,
+     "failed": [
+      "late"
+     ],
+     "out": "可以去，會晚一點點到，要不要帶飲料？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "輕量 40.0"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到"
+    }
+   }
+  },
+  {
+   "model": "gemma-4-E4B-it",
+   "tasks_ok": 8,
+   "checks_ok": 46,
+   "mac_seconds": 13.1,
+   "median_tokens": 30,
+   "max_tokens": 60,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "季度檢討會改期至 1 月 12 日（一）上午 10 點 30 分，地點移至 7 樓 B 會議室，請各組務必在 1 月 9 日中午前繳交簡報。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "各組：\n*   將簡報寄給林佳蓉，期限為 1 月 9 日中午前。\n*   簡報檔案大小不得超過 20 MB。"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六晚七點回家，記得幫爸拿中山路康是美藥局的血壓藥，八點前要拿到。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "fri",
+      "alt"
+     ],
+     "out": "請您盡快提供報價單，我們希望能於今天五點前收到，謝謝您的配合。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我門明天在會議室再討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連線中斷。請檢查您的 Wi-Fi 設定、釋放至少 2 GB 的儲存空間，並重新啟動程式。您的影片和檔案是安全的。"
+    },
+    "zh2en": {
+     "ok": true,
+     "failed": [],
+     "out": "Sorry, I have to work overtime this Friday unexpectedly. Can we move the dinner to next Tuesday at 6:30 PM? I'll rebook the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "loc"
+     ],
+     "out": "```json\n{\n\"title\": \"小安慶生聚餐\",\n\"date\": \"2026-12-30\",\n\"start\": \"19:30\",\n\"location\": \"公館\"\n}\n```"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "```json\n[\n  true,\n  false,\n  true,\n  false,\n  false\n]\n```"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "可以去，不過會晚到二十分鐘喔。要不要我帶飲料過去？"
+    },
+    "table": {
+     "ok": false,
+     "failed": [
+      "plan",
+      "price"
+     ],
+     "out": "輕量 39.8"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到"
+    }
+   }
+  },
+  {
+   "model": "gemma-4-E4B-it +think",
+   "tasks_ok": 9,
+   "checks_ok": 47,
+   "mac_seconds": 98.3,
+   "median_tokens": 466,
+   "max_tokens": 764,
+   "outputs": {
+    "summary_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "季度檢討會改期至 1 月 12 日（一）上午 10 點 30 分，地點在 7 樓 B 會議室。請各組務必在 1 月 9 日中午前將簡報寄給林佳蓉。"
+    },
+    "actions_mail": {
+     "ok": true,
+     "failed": [],
+     "out": "*   **必須做的事：** 各組需將簡報寄給林佳蓉，且檔案大小不得超過 20 MB。\n*   **期限：** 1 月 9 日中午前。"
+    },
+    "notif_summary": {
+     "ok": true,
+     "failed": [],
+     "out": "週六晚上七點回家，記得幫爸拿中山路康是美藥局的血壓藥，藥局八點關門。"
+    },
+    "polite": {
+     "ok": false,
+     "failed": [
+      "fri",
+      "alt"
+     ],
+     "out": "請您盡快提供報價單，我們希望能於今天五點前收到，謝謝。"
+    },
+    "proofread": {
+     "ok": false,
+     "failed": [
+      "exact"
+     ],
+     "out": "我門明天在會議室再討論一次，記得帶上次的資料，以免又做白工。"
+    },
+    "en2zh": {
+     "ok": true,
+     "failed": [],
+     "out": "您的軟體更新失敗，因為網路連線中斷。請檢查您的 Wi-Fi 設定、釋放至少 2 GB 的儲存空間，並重新啟動程式。您的影片和檔案是安全的。"
+    },
+    "zh2en": {
+     "ok": true,
+     "failed": [],
+     "out": "I'm so sorry, but I have to work overtime this Friday. Would it be possible to move our dinner to next Tuesday at 6:30 PM instead? I'll re-book the restaurant."
+    },
+    "event_json": {
+     "ok": false,
+     "failed": [
+      "date",
+      "loc"
+     ],
+     "out": "```json\n{\n  \"title\": \"小安生日聚會\",\n  \"date\": \"2027-01-06\",\n  \"start\": \"19:30\",\n  \"location\": \"公館\"\n}\n```"
+    },
+    "priority": {
+     "ok": true,
+     "failed": [],
+     "out": "```json\n[\n  true,\n  false,\n  true,\n  false,\n  false\n]\n```"
+    },
+    "reply": {
+     "ok": true,
+     "failed": [],
+     "out": "好啊，我來！我會晚 20 分鐘到，要不要我帶飲料過去？"
+    },
+    "table": {
+     "ok": true,
+     "failed": [],
+     "out": "家庭 16.0"
+    },
+    "unknown": {
+     "ok": true,
+     "failed": [],
+     "out": "信中沒有提到"
+    }
+   }
+  }
+ ]
+}
