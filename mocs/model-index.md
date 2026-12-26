@@ -12,6 +12,7 @@
 - [Glimmer 1.5 換 oQ3h？](../notes/muse-glimmer-1.5-oq3h.md) — 省 2.25 GiB、更像原版，但作者自測加草稿後慢 33%，Splash 與 oMLX 正式版都不能載入；先追蹤（2026-12-24）
 - [nanoattention 跑 Glimmer 1.5？](../notes/nanoattention-glimmer-1.5.md) — 短題生成快約一成，但 16K 預填慢一倍以上且沒有 API 服務，保留 Splash（2026-12-24）
 - [Gemma 4 26B-A4B 在 Splash＋DFlash2](../notes/gemma-4-26b-splash.md) — 繁中 111 tok/s 略勝 Qwen4，但較難程式題 9/15、每題 112 秒，且需編譯未合併的 PR；不換（2026-12-24）
+- [Gemma 4 E2B 跑在 Neural Engine](../notes/gemma-4-e2b-ane.md) — 讀 16K 是 GPU 版 3.1 倍、摘要耗電約 1/12，但程式 0/5；只適合背景摘要與分類，不取代 Qwen4／Muse（2026-12-26）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
 - [Qwen4 × Splash 1.9.2：九組權重與草稿實測](../notes/qwen4-splash192-drafts.md) — 216 筆請求，兼顧台灣繁中與速度，保留 JJchih oQ4e ＋ IncoAI（2026-12-26）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
