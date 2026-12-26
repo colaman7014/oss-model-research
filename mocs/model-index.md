@@ -5,6 +5,7 @@
 - [iPhone 17 Pro 本機模型](../notes/iphone-17-pro-local-models.md) — PocketPal＋Gemma 4 E2B 走捷徑，免 Xcode；繁中 12 題 7 對、Apple 內建 9 對，換的理由是自訂而非品質（2026-12-24）
 - [Apple FM CLI（`fm`）usefulness 實測](../notes/apple-fm-cli-ab.md) — `fm` 是降級備援與影像快篩，Qwen4 仍是主力（2026-12-17）
 - [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash＋官方 INT4 Q4_K＋DFlash2 首選；subagent 預設 `low`、難題 `high`，192K 可用但首讀約 17 分鐘（2026-12-23）
+- [Glimmer 1.5 Hermes Agent LoRA](../notes/muse-glimmer-1.5-hermes.md) — Splash 實測原版 18/18，0.625 倍省時 11.4% 但少過一題，1.0 倍兩題工具皆未呼叫；保留原版（2026-12-26）
 - [Glimmer 1.5 在 16 GB 顯卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
 - [Loyal Puli 30B／1.5 與本機 Glimmer 1.5](../notes/loyal-puli-30b.md) — 1.5 版分數較高、權重省 55.7%，但尚無 Mac 版且七項仍輸原模型；保留官方 Q4_K（2026-12-24）
 - [Glimmer 1.5 能否改三值量化？](../notes/muse-glimmer-1.5-ternary.md) — 轉換器可無損改封裝並在 Splash 執行；同題 68/68 掉到 35/68，保留 Q4_K（2026-12-23）
