@@ -13,6 +13,7 @@
 - [nanoattention 跑 Glimmer 1.5？](../notes/nanoattention-glimmer-1.5.md) — 短題生成快約一成，但 16K 預填慢一倍以上且沒有 API 服務，保留 Splash（2026-12-24）
 - [Gemma 4 26B-A4B 在 Splash＋DFlash2](../notes/gemma-4-26b-splash.md) — 繁中 111 tok/s 略勝 Qwen4，但較難程式題 9/15、每題 112 秒，且需編譯未合併的 PR；不換（2026-12-24）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
+- [Qwen4 × Splash 1.9.2：九組權重與草稿實測](../notes/qwen4-splash192-drafts.md) — 216 筆請求，兼顧台灣繁中與速度，保留 JJchih oQ4e ＋ IncoAI（2026-12-26）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）
 - [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 有條件可用；Qwen4 加藍圖規格、獨立檢查與外部審圖做出可用的東京鐵塔，台北 101 與 Glimmer 1.5 未重測（2026-12-26）
