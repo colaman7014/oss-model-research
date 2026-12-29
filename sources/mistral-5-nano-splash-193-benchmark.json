@@ -755,5 +755,373 @@
   }
  },
  "baseline": "mistral-5-nano-q2.5-m4pro-benchmark.json (OXIL 0.2.7 Q2.5-FITQ-MTP: zh 33.3 tok/s, hard-11 total 2213 s)",
- "release_reference": "Splash 1.9.3 notes, M5 Pro 48 GB 16-core: UD-IQ2_XXS coding 131 / prose 100 / reasoning 135 tok/s, peak 27.6 GiB; IQ3_XXS coding 139 tok/s @36.3 GiB — different protocol (pure-prompt averages, not thinking-inclusive medians), not directly comparable"
+ "release_reference": "Splash 1.9.3 notes, M5 Pro 48 GB 16-core: UD-IQ2_XXS coding 131 / prose 100 / reasoning 135 tok/s, peak 27.6 GiB; IQ3_XXS coding 139 tok/s @36.3 GiB — different protocol (pure-prompt averages, not thinking-inclusive medians), not directly comparable",
+ "iq3_hard_objective": {
+  "date": "2026-12-30",
+  "method": "Same prompts, limits, seeds and graders as the 2026-12-24 runs; effort low; vision tower enabled, 192K. Objective at temperature 0, one round. hard-low uses default sampling, seeds 1-2 complete; stopped by the user before seed 3 finished. Qwen4 and Muse numbers are the 2026-12-24 runs on Splash 1.9.1, same tasks and seeds.",
+  "objective_strict": {
+   "nano_iq3": "8/10",
+   "qwen4": "5/10",
+   "muse": "10/10"
+  },
+  "hard_low_matched_10": {
+   "nano_iq3": {
+    "ok": 10,
+    "total_s": 1789,
+    "mean_tokens": 8632
+   },
+   "qwen4": {
+    "ok": 6,
+    "total_s": 659,
+    "mean_tokens": 7453
+   },
+   "muse": {
+    "ok": 9,
+    "total_s": 430,
+    "mean_tokens": 1518
+   }
+  },
+  "rows": [
+   {
+    "suite": "objective",
+    "key": "json",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 3.7,
+    "tokens": 64,
+    "tps": 37.22271294493697,
+    "peak_gib": 31.6,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "{\"qty\":5,\"total\":97}"
+   },
+   {
+    "suite": "objective",
+    "key": "mod",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 2.9,
+    "tokens": 138,
+    "tps": 53.3735803893778,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "115"
+   },
+   {
+    "suite": "objective",
+    "key": "更正稿",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 3.3,
+    "tokens": 133,
+    "tps": 52.90019296547661,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "{\"start\":\"6/3\",\"discount\":90,\"station\":false,\"end\":null}"
+   },
+   {
+    "suite": "objective",
+    "key": "證據",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 4.2,
+    "tokens": 183,
+    "tps": 51.09473272261091,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "[\"真\",\"假\",\"未知\",\"真\"]"
+   },
+   {
+    "suite": "objective",
+    "key": "繁中校對",
+    "seed": 1,
+    "passed": false,
+    "finish": "stop",
+    "seconds": 6.5,
+    "tokens": 358,
+    "tps": 60.19893979043686,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "軟體預設將資訊寫入 `默认文件.txt`，請用滑鼠開啟檔案。"
+   },
+   {
+    "suite": "objective",
+    "key": "跨日排程",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 4.6,
+    "tokens": 224,
+    "tps": 54.44044861859192,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "[\"2026-04-30 07:35\", \"2026-04-30 11:25\"]"
+   },
+   {
+    "suite": "objective",
+    "key": "訂單",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 8.9,
+    "tokens": 482,
+    "tps": 58.15848707648288,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "{\"ids\":[\"A\",\"C\",\"D\"],\"total\":159}"
+   },
+   {
+    "suite": "objective",
+    "key": "Python",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 7.5,
+    "tokens": 489,
+    "tps": 70.58747292218251,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "[[[0, 1, 3], [0, 1, 3], [0, 1, 3]], [[0, 1, 2], [0, 1, 3], [0, 1, 3]], [2, 3, 4]]"
+   },
+   {
+    "suite": "objective",
+    "key": "SQL",
+    "seed": 1,
+    "passed": true,
+    "finish": "stop",
+    "seconds": 4.9,
+    "tokens": 240,
+    "tps": 56.19088348761531,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": "[[1,2,1,10],[2,1,0,null],[3,1,1,0],[4,1,0,null]]"
+   },
+   {
+    "suite": "objective",
+    "key": "排序",
+    "seed": 1,
+    "passed": false,
+    "finish": "length",
+    "seconds": 19.6,
+    "tokens": 1024,
+    "tps": 53.40680606312903,
+    "peak_gib": 31.61,
+    "pressure": "warning",
+    "thermal": "nominal",
+    "swapout_gib": 0.0,
+    "answer": ""
+   },
+   {
+    "suite": "hard-low",
+    "key": "expr",
+    "seed": 1,
+    "passed": {
+     "ok": true,
+     "cases": "1532/1532",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 356.0,
+    "tokens": 16939,
+    "tps": 47.69873015690373,
+    "peak_gib": 31.69,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "class _Parser:\n    __slots__ = (\"s\", \"i\", \"n\")\n\n    def __init__(self, s):\n        self.s = s\n        self.i = 0\n        self.n = len(s)\n\n    def _skip(self):\n        while self.i < self.n and self.s[self.i].isspace():\n            self.i += 1\n\n    def parse(self):\n        self._skip()\n        if self.i == self.n:\n            raise ValueError(\"empty expression\")\n        node = self._expression()\n        self._skip()\n        if self.i != self.n:\n            raise ValueError(\"malformed expression\")\n        return node\n\n    def _expression(self):\n        node = self._term()\n        while True:\n            self._skip()\n            if self.i == self.n or self.s[self.i] not in \"+-\":\n                return node\n            op = self.s[self.i]\n            self.i += 1\n            node = (op, node, self._term())\n\n    def _term(self):\n        node = self._unary()\n        while True:\n            self._skip()\n            if self.i == self.n or self.s[self.i] not in \"*/\":\n                return node\n            op = self.s[self.i]\n            self.i += 1\n            node = (op, node, self._unary())\n\n    def _unary(self):\n        segments = []\n        negative = False\n\n        while True:\n            self._skip()\n            while self.i < self.n and self.s[self.i] == \"-\":\n                negative = not negative\n                self.i += 1\n                self._skip()\n\n            base = self._primary()\n            segments.append((negative, base))\n            self._skip()\n\n            if self.i == self.n or self.s[self.i] != \"^\":\n                break\n            self.i += 1\n            negative = False\n\n        negative, node = segments[-1]\n        if negative:\n            node = (\"neg\", node)\n\n        for index in range(len(segments) - 2, -1, -1):\n            negative, base = segments[index]\n            node = (\"^\", base, node)\n            if negative:\n                node = (\"neg\", node)\n\n        return node\n\n    def _primary(self):\n        self._skip()\n        if self.i == self.n:\n            raise ValueError(\"missing operand\")\n\n        char = self.s[self.i]\n        if char == \"(\":\n            self.i += 1\n            node = self._expression()\n            self._skip()\n            if self.i == self.n or self.s[self.i] != \")\":\n                raise ValueError(\"unclosed parenthesis\")\n            self.i += 1\n            return node\n\n        if \"0\" <= char <= \"9\":\n            return self._number()\n\n        raise ValueError(\"malformed expression\")\n\n    def _number(self):\n        value = 0\n        while self.i < self.n and \"0\" <= self.s[self.i] <= \"9\":\n            start = self.i\n            while (\n                self.i < self.n\n                and self.i - start < 9\n                and \"0\" <= self.s[self.i] <= \"9\"\n            ):\n                self.i += 1\n            chunk = self.s[start:self.i]\n            value = value * (10 ** len(chunk)) + int(chunk)\n        return value\n\n\ndef _calculate(node):\n    values = []\n    work = [(node, False)]\n\n    while work:\n        current, expanded = work.pop()\n\n        if isinstance(current, int):\n            values.append(current)\n            continue\n\n        if not expanded:\n            work.append((current, True))\n            if current[0] == \"neg\":\n                work.append((current[1], False))\n            else:\n                work.append((current[2], False))\n                work.append((current[1], False))\n            continue\n\n        if current[0] == \"neg\":\n            values.append(-values.pop())\n            continue\n\n        right = values.pop()\n        left = values.pop()\n        op = current[0]\n\n        if op == \"+\":\n            value = left + right\n        elif op == \"-\":\n            value = left - right\n        elif op == \"*\":\n            value = left * right\n        elif op == \"/\":\n            if right == 0:\n                raise ZeroDivisionError(\"division by zero\")\n            value = abs(left) // abs(right)\n            if (left < 0) != (right < 0):\n                value = -value\n        elif op == \"^\":\n            if right < 0:\n                raise ValueError(\"negative exponent\")\n            value = pow(left, right)\n        else:\n            raise ValueError(\"malformed expression\")\n\n        values.append(value)\n\n    return values[0]\n\n\ndef evaluate(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"expression must be a string\")\n    return _calculate(_Parser(s).parse())"
+   },
+   {
+    "suite": "hard-low",
+    "key": "jobs",
+    "seed": 1,
+    "passed": {
+     "ok": true,
+     "cases": "501/501",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 168.7,
+    "tokens": 7844,
+    "tps": 46.72039088674903,
+    "peak_gib": 31.69,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "from bisect import bisect_right\n\ndef best_jobs(jobs: list[tuple[int, int, int]]) -> list[int]:\n    zero_weight = 0\n    zero_indices: list[int] = []\n    intervals: list[tuple[int, int, int, int]] = []\n\n    for index, (start, end, weight) in enumerate(jobs):\n        if start == end:\n            zero_weight += weight\n            zero_indices.append(index)\n        else:\n            intervals.append((end, start, weight, index))\n\n    intervals.sort()\n    count = len(intervals)\n    ends = [interval[0] for interval in intervals]\n\n    max_weight = [0] * (count + 1)\n    selected: list[tuple[int, ...]] = [()] * (count + 1)\n    max_weight[0] = zero_weight\n    selected[0] = tuple(zero_indices)\n\n    for i, (_, start, weight, index) in enumerate(intervals):\n        compatible = bisect_right(ends, start, 0, i)\n        take_weight = weight + max_weight[compatible]\n        take_selected = tuple(sorted(selected[compatible] + (index,)))\n\n        if take_weight > max_weight[i] or (\n            take_weight == max_weight[i] and take_selected < selected[i]\n        ):\n            max_weight[i + 1] = take_weight\n            selected[i + 1] = take_selected\n        else:\n            max_weight[i + 1] = max_weight[i]\n            selected[i + 1] = selected[i]\n\n    return list(selected[count])"
+   },
+   {
+    "suite": "hard-low",
+    "key": "cache",
+    "seed": 1,
+    "passed": {
+     "ok": true,
+     "cases": "400/400",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 39.8,
+    "tokens": 2178,
+    "tps": 56.342586112797385,
+    "peak_gib": 31.69,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "from collections import OrderedDict\n\n\nclass Cache:\n    def __init__(self, capacity: int, clock):\n        self.capacity = capacity\n        self._clock = clock\n        self._entries = OrderedDict()\n        self._hits = 0\n        self._misses = 0\n        self._evictions = 0\n        self._expired = 0\n\n    def _purge_expired(self, now):\n        expired_keys = [\n            key\n            for key, (_, expiry) in self._entries.items()\n            if expiry is not None and now >= expiry\n        ]\n        for key in expired_keys:\n            del self._entries[key]\n            self._expired += 1\n\n    def put(self, key, value, ttl=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if ttl is not None and ttl <= 0:\n            self._entries.pop(key, None)\n            return\n\n        if self.capacity <= 0:\n            return\n\n        expiry = None if ttl is None else now + ttl\n\n        if key in self._entries:\n            self._entries[key] = (value, expiry)\n            self._entries.move_to_end(key)\n            return\n\n        if len(self._entries) >= self.capacity:\n            self._entries.popitem(last=False)\n            self._evictions += 1\n\n        self._entries[key] = (value, expiry)\n\n    def get(self, key, default=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if key not in self._entries:\n            self._misses += 1\n            return default\n\n        self._hits += 1\n        self._entries.move_to_end(key)\n        return self._entries[key][0]\n\n    def peek(self, key, default=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if key not in self._entries:\n            return default\n        return self._entries[key][0]\n\n    def __len__(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return len(self._entries)\n\n    def keys(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return list(self._entries.keys())\n\n    def stats(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return {\n            \"hits\": self._hits,\n            \"misses\": self._misses,\n            \"evictions\": self._evictions,\n            \"expired\": self._expired,\n        }"
+   },
+   {
+    "suite": "hard-low",
+    "key": "csv",
+    "seed": 1,
+    "passed": {
+     "ok": true,
+     "cases": "2649/2649",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 338.2,
+    "tokens": 15626,
+    "tps": 46.33912147069796,
+    "peak_gib": 31.69,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "def parse(text: str, sep: str = \",\") -> list[list[str]]:\n    if not isinstance(sep, str) or len(sep) != 1 or sep in ('\"', \"\\r\", \"\\n\"):\n        raise ValueError(\"sep must be one character, not a quote, CR or LF\")\n    if text == \"\":\n        return []\n\n    n = len(text)\n    i = 0\n    line = 1\n    column = 1\n    rows = []\n    row = []\n    field = []\n    state = \"start\"\n    opening_line = 1\n    opening_column = 1\n    record_open = True\n\n    def advance() -> None:\n        nonlocal i, line, column\n        if text[i] == \"\\r\":\n            if i + 1 < n and text[i + 1] == \"\\n\":\n                i += 2\n            else:\n                i += 1\n            line += 1\n            column = 1\n        elif text[i] == \"\\n\":\n            i += 1\n            line += 1\n            column = 1\n        else:\n            i += 1\n            column += 1\n\n    def end_field() -> None:\n        nonlocal field, state\n        row.append(\"\".join(field))\n        field = []\n        state = \"start\"\n\n    def end_record() -> None:\n        nonlocal row, field, state, record_open\n        end_field()\n        rows.append(row)\n        row = []\n        field = []\n        state = \"start\"\n        record_open = False\n\n    while i < n:\n        record_open = True\n        ch = text[i]\n\n        if state == \"quoted\":\n            if ch == '\"':\n                if i + 1 < n and text[i + 1] == '\"':\n                    field.append('\"')\n                    advance()\n                    advance()\n                else:\n                    state = \"after_quote\"\n                    advance()\n            elif ch == \"\\r\":\n                if i + 1 < n and text[i + 1] == \"\\n\":\n                    field.append(\"\\r\\n\")\n                else:\n                    field.append(\"\\r\")\n                advance()\n            elif ch == \"\\n\":\n                field.append(\"\\n\")\n                advance()\n            else:\n                field.append(ch)\n                advance()\n            continue\n\n        if state == \"after_quote\":\n            if ch == sep:\n                end_field()\n                advance()\n            elif ch == \"\\r\" or ch == \"\\n\":\n                end_record()\n                advance()\n            else:\n                raise ValueError(f\"line {line}, column {column}\")\n            continue\n\n        if ch == sep:\n            end_field()\n            advance()\n        elif ch == \"\\r\" or ch == \"\\n\":\n            end_record()\n            advance()\n        elif state == \"start\" and ch == '\"':\n            opening_line = line\n            opening_column = column\n            state = \"quoted\"\n            advance()\n        else:\n            if state == \"start\":\n                state = \"unquoted\"\n            field.append(ch)\n            advance()\n\n    if state == \"quoted\":\n        raise ValueError(f\"line {opening_line}, column {opening_column}\")\n    if record_open:\n        end_record()\n    return rows"
+   },
+   {
+    "suite": "hard-low",
+    "key": "diff",
+    "seed": 1,
+    "passed": {
+     "ok": true,
+     "cases": "801/801",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 63.8,
+    "tokens": 2850,
+    "tps": 45.48087847538006,
+    "peak_gib": 31.69,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "def _lcs_alignment(base: list[str], other: list[str]) -> list[tuple[int, int]]:\n    n = len(base)\n    m = len(other)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(n - 1, -1, -1):\n        row = dp[i]\n        next_row = dp[i + 1]\n        for j in range(m - 1, -1, -1):\n            if base[i] == other[j]:\n                row[j] = next_row[j + 1] + 1\n            else:\n                row[j] = max(next_row[j], row[j + 1])\n\n    matches = []\n    i = 0\n    j = 0\n    while i < n and j < m:\n        if base[i] == other[j] and dp[i][j] == dp[i + 1][j + 1] + 1:\n            matches.append((i, j))\n            i += 1\n            j += 1\n        elif dp[i + 1][j] == dp[i][j]:\n            i += 1\n        else:\n            j += 1\n\n    return matches\n\n\ndef merge3(base: list[str], a: list[str], b: list[str]) -> tuple[bool, list]:\n    alignment_a = _lcs_alignment(base, a)\n    alignment_b = _lcs_alignment(base, b)\n\n    matched_a = {base_index: other_index for base_index, other_index in alignment_a}\n    matched_b = {base_index: other_index for base_index, other_index in alignment_b}\n    stable = [\n        base_index\n        for base_index in range(len(base))\n        if base_index in matched_a and base_index in matched_b\n    ]\n\n    clean = True\n    merged = []\n    base_pos = 0\n    a_pos = 0\n    b_pos = 0\n\n    for stable_index in stable + [len(base)]:\n        if stable_index == len(base):\n            base_slice = base[base_pos:]\n            a_slice = a[a_pos:]\n            b_slice = b[b_pos:]\n        else:\n            next_a_pos = matched_a[stable_index]\n            next_b_pos = matched_b[stable_index]\n            base_slice = base[base_pos:stable_index]\n            a_slice = a[a_pos:next_a_pos]\n            b_slice = b[b_pos:next_b_pos]\n\n        if a_slice == b_slice:\n            merged.extend(a_slice)\n        elif a_slice == base_slice:\n            merged.extend(b_slice)\n        elif b_slice == base_slice:\n            merged.extend(a_slice)\n        else:\n            clean = False\n            merged.append((\"conflict\", base_slice, a_slice, b_slice))\n\n        if stable_index < len(base):\n            merged.append(base[stable_index])\n            base_pos = stable_index + 1\n            a_pos = matched_a[stable_index] + 1\n            b_pos = matched_b[stable_index] + 1\n\n    return clean, merged"
+   },
+   {
+    "suite": "hard-low",
+    "key": "expr",
+    "seed": 2,
+    "passed": {
+     "ok": true,
+     "cases": "1532/1532",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 377.8,
+    "tokens": 18543,
+    "tps": 49.19078192443412,
+    "peak_gib": 31.79,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "class _Parser:\n    __slots__ = (\"s\", \"n\", \"pos\")\n\n    def __init__(self, s):\n        self.s = s\n        self.n = len(s)\n        self.pos = 0\n\n    def _skip_spaces(self):\n        while self.pos < self.n and self.s[self.pos] == \" \":\n            self.pos += 1\n\n    def parse(self):\n        self._skip_spaces()\n        if self.pos == self.n:\n            raise ValueError(\"empty expression\")\n        node = self._expression()\n        self._skip_spaces()\n        if self.pos != self.n:\n            raise ValueError(\"unexpected token\")\n        return node\n\n    def _expression(self):\n        node = self._term()\n        while True:\n            self._skip_spaces()\n            if self.pos >= self.n or self.s[self.pos] not in \"+-\":\n                return node\n            op = self.s[self.pos]\n            self.pos += 1\n            rhs = self._term()\n            node = (op, node, rhs)\n\n    def _term(self):\n        node = self._unary()\n        while True:\n            self._skip_spaces()\n            if self.pos >= self.n or self.s[self.pos] not in \"*/\":\n                return node\n            op = self.s[self.pos]\n            self.pos += 1\n            rhs = self._unary()\n            node = (op, node, rhs)\n\n    def _unary(self):\n        self._skip_spaces()\n        negations = 0\n        while self.pos < self.n and self.s[self.pos] == \"-\":\n            negations += 1\n            self.pos += 1\n            self._skip_spaces()\n        node = self._power()\n        if negations % 2:\n            return (\"neg\", node)\n        return node\n\n    def _power(self):\n        base = self._primary()\n        self._skip_spaces()\n        if self.pos < self.n and self.s[self.pos] == \"^\":\n            self.pos += 1\n            exponent = self._unary()\n            return (\"^\", base, exponent)\n        return base\n\n    def _primary(self):\n        self._skip_spaces()\n        if self.pos >= self.n:\n            raise ValueError(\"expected a number or parenthesized expression\")\n\n        ch = self.s[self.pos]\n        if ch == \"(\":\n            self.pos += 1\n            node = self._expression()\n            self._skip_spaces()\n            if self.pos >= self.n or self.s[self.pos] != \")\":\n                raise ValueError(\"expected ')'\")\n            self.pos += 1\n            return node\n\n        if \"0\" <= ch <= \"9\":\n            value = 0\n            while self.pos < self.n:\n                ch = self.s[self.pos]\n                if not \"0\" <= ch <= \"9\":\n                    break\n                value = value * 10 + (ord(ch) - ord(\"0\"))\n                self.pos += 1\n            return value\n\n        raise ValueError(\"expected a number or parenthesized expression\")\n\n\ndef _calculate(node):\n    if isinstance(node, int):\n        return node\n\n    op = node[0]\n    if op == \"neg\":\n        return -_calculate(node[1])\n\n    left = _calculate(node[1])\n    right = _calculate(node[2])\n\n    if op == \"+\":\n        return left + right\n    if op == \"-\":\n        return left - right\n    if op == \"*\":\n        return left * right\n    if op == \"/\":\n        if right == 0:\n            raise ZeroDivisionError(\"division by zero\")\n        quotient = abs(left) // abs(right)\n        if (left < 0) != (right < 0):\n            return -quotient\n        return quotient\n    if op == \"^\":\n        if right < 0:\n            raise ValueError(\"exponent must be non-negative\")\n        return left ** right\n\n    raise ValueError(\"invalid expression\")\n\n\ndef evaluate(s: str) -> int:\n    if not isinstance(s, str):\n        raise ValueError(\"expression must be a string\")\n    return _calculate(_Parser(s).parse())"
+   },
+   {
+    "suite": "hard-low",
+    "key": "jobs",
+    "seed": 2,
+    "passed": {
+     "ok": true,
+     "cases": "501/501",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 161.8,
+    "tokens": 7749,
+    "tps": 48.106356722319454,
+    "peak_gib": 31.79,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "from bisect import bisect_right\n\n\ndef best_jobs(jobs: list[tuple[int, int, int]]) -> list[int]:\n    zero_indices = []\n    ordered = []\n\n    for index, (start, end, weight) in enumerate(jobs):\n        if start == end:\n            zero_indices.append(index)\n        else:\n            ordered.append((start, end, weight, index))\n\n    ordered.sort(key=lambda job: (job[1], job[0], job[3]))\n    m = len(ordered)\n\n    starts = [job[0] for job in ordered]\n    ends = [job[1] for job in ordered]\n    weights = [job[2] for job in ordered]\n\n    predecessors = [\n        bisect_right(ends, starts[pos], 0, pos) for pos in range(m)\n    ]\n\n    conflicts = [0] * m\n    for a in range(m):\n        for b in range(a + 1, m):\n            if starts[a] < ends[b] and starts[b] < ends[a]:\n                conflicts[a] |= 1 << b\n                conflicts[b] |= 1 << a\n\n    def best_weight(mask: int) -> int:\n        dp = [0] * (m + 1)\n        for pos in range(m):\n            value = dp[pos]\n            if mask & (1 << pos):\n                value = max(value, dp[predecessors[pos]] + weights[pos])\n            dp[pos + 1] = value\n        return dp[m]\n\n    full_mask = (1 << m) - 1\n    optimum = best_weight(full_mask)\n\n    accepted_mask = 0\n    accepted_weight = 0\n    accepted_conflicts = 0\n    excluded_mask = 0\n\n    candidate_positions = sorted(\n        range(m), key=lambda pos: ordered[pos][3]\n    )\n\n    for pos in candidate_positions:\n        bit = 1 << pos\n\n        if conflicts[pos] & accepted_mask:\n            excluded_mask |= bit\n            continue\n\n        pool = full_mask & ~(\n            excluded_mask\n            | accepted_mask\n            | bit\n            | accepted_conflicts\n            | conflicts[pos]\n        )\n\n        if accepted_weight + weights[pos] + best_weight(pool) == optimum:\n            accepted_mask |= bit\n            accepted_weight += weights[pos]\n            accepted_conflicts |= conflicts[pos]\n        else:\n            excluded_mask |= bit\n\n    accepted_indices = [\n        ordered[pos][3]\n        for pos in range(m)\n        if accepted_mask & (1 << pos)\n    ]\n    return sorted(zero_indices + accepted_indices)"
+   },
+   {
+    "suite": "hard-low",
+    "key": "cache",
+    "seed": 2,
+    "passed": {
+     "ok": true,
+     "cases": "400/400",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 58.2,
+    "tokens": 3144,
+    "tps": 54.943497963201004,
+    "peak_gib": 31.79,
+    "pressure": "normal",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "from collections import OrderedDict\n\n\nclass Cache:\n    def __init__(self, capacity: int, clock):\n        self.capacity = capacity\n        self._clock = clock\n        self._entries = OrderedDict()\n        self._hits = 0\n        self._misses = 0\n        self._evictions = 0\n        self._expired = 0\n\n    def _purge_expired(self, now):\n        for key, (_, expiry) in list(self._entries.items()):\n            if expiry is not None and now >= expiry:\n                del self._entries[key]\n                self._expired += 1\n\n    def put(self, key, value, ttl=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if ttl is not None and ttl <= 0:\n            self._entries.pop(key, None)\n            return\n\n        expiry = None if ttl is None else now + ttl\n\n        if key in self._entries:\n            self._entries[key] = (value, expiry)\n            self._entries.move_to_end(key)\n            return\n\n        if self.capacity <= 0:\n            return\n\n        while len(self._entries) + 1 > self.capacity:\n            self._entries.popitem(last=False)\n            self._evictions += 1\n\n        self._entries[key] = (value, expiry)\n\n    def get(self, key, default=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if key in self._entries:\n            value, _ = self._entries[key]\n            self._entries.move_to_end(key)\n            self._hits += 1\n            return value\n\n        self._misses += 1\n        return default\n\n    def peek(self, key, default=None):\n        now = self._clock()\n        self._purge_expired(now)\n\n        if key in self._entries:\n            return self._entries[key][0]\n        return default\n\n    def __len__(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return len(self._entries)\n\n    def keys(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return list(self._entries.keys())\n\n    def stats(self):\n        now = self._clock()\n        self._purge_expired(now)\n        return {\n            \"hits\": self._hits,\n            \"misses\": self._misses,\n            \"evictions\": self._evictions,\n            \"expired\": self._expired,\n        }"
+   },
+   {
+    "suite": "hard-low",
+    "key": "csv",
+    "seed": 2,
+    "passed": {
+     "ok": true,
+     "cases": "2649/2649",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 167.2,
+    "tokens": 8340,
+    "tps": 50.15494926200472,
+    "peak_gib": 31.79,
+    "pressure": "warning",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "def parse(text: str, sep: str = \",\") -> list[list[str]]:\n    if not isinstance(sep, str) or len(sep) != 1 or sep in ('\"', \"\\r\", \"\\n\"):\n        raise ValueError(\"sep must be one character and not a quote, CR or LF\")\n\n    n = len(text)\n    if n == 0:\n        return []\n\n    records = []\n    i = 0\n    line = 1\n    column = 1\n\n    def consume_record_end() -> None:\n        nonlocal i, line, column\n        if text[i] == \"\\r\" and i + 1 < n and text[i + 1] == \"\\n\":\n            i += 2\n        else:\n            i += 1\n        line += 1\n        column = 1\n\n    while i < n:\n        fields = []\n\n        while True:\n            if text[i] == '\"':\n                opening_line = line\n                opening_column = column\n                i += 1\n                column += 1\n                chars = []\n\n                while True:\n                    if i >= n:\n                        raise ValueError(\n                            f\"line {opening_line}, column {opening_column}\"\n                        )\n\n                    ch = text[i]\n                    if ch == '\"':\n                        if i + 1 < n and text[i + 1] == '\"':\n                            chars.append('\"')\n                            i += 2\n                            column += 2\n                        else:\n                            i += 1\n                            column += 1\n                            if i < n:\n                                following = text[i]\n                                if (\n                                    following != sep\n                                    and following not in \"\\r\\n\"\n                                ):\n                                    raise ValueError(\n                                        f\"line {line}, column {column}\"\n                                    )\n                            break\n                    elif ch == \"\\r\":\n                        if i + 1 < n and text[i + 1] == \"\\n\":\n                            chars.append(\"\\r\\n\")\n                            i += 2\n                        else:\n                            chars.append(\"\\r\")\n                            i += 1\n                        line += 1\n                        column = 1\n                    elif ch == \"\\n\":\n                        chars.append(\"\\n\")\n                        i += 1\n                        line += 1\n                        column = 1\n                    else:\n                        chars.append(ch)\n                        i += 1\n                        column += 1\n\n                fields.append(\"\".join(chars))\n            else:\n                chars = []\n                while (\n                    i < n\n                    and text[i] != sep\n                    and text[i] not in \"\\r\\n\"\n                ):\n                    chars.append(text[i])\n                    i += 1\n                    column += 1\n                fields.append(\"\".join(chars))\n\n            if i >= n:\n                records.append(fields)\n                return records\n\n            if text[i] == sep:\n                i += 1\n                column += 1\n                if i >= n:\n                    fields.append(\"\")\n                    records.append(fields)\n                    return records\n                continue\n\n            consume_record_end()\n            records.append(fields)\n            break\n\n    return records"
+   },
+   {
+    "suite": "hard-low",
+    "key": "diff",
+    "seed": 2,
+    "passed": {
+     "ok": true,
+     "cases": "801/801",
+     "bad": []
+    },
+    "finish": "stop",
+    "seconds": 57.2,
+    "tokens": 3106,
+    "tps": 55.374727199215314,
+    "peak_gib": 31.79,
+    "pressure": "normal",
+    "thermal": "fair",
+    "swapout_gib": 0.0,
+    "answer": "def _lcs_alignment(base: list[str], other: list[str]) -> list[tuple[int, int]]:\n    n = len(base)\n    m = len(other)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n\n    for i in range(n - 1, -1, -1):\n        row = dp[i]\n        below = dp[i + 1]\n        for j in range(m - 1, -1, -1):\n            best = below[j]\n            if row[j + 1] > best:\n                best = row[j + 1]\n            if base[i] == other[j]:\n                matched = below[j + 1] + 1\n                if matched > best:\n                    best = matched\n            row[j] = best\n\n    matches = []\n    i = 0\n    j = 0\n    while i < n and j < m:\n        current = dp[i][j]\n        if (\n            base[i] == other[j]\n            and dp[i + 1][j + 1] + 1 == current\n        ):\n            matches.append((i, j))\n            i += 1\n            j += 1\n        elif dp[i + 1][j] == current:\n            i += 1\n        else:\n            j += 1\n\n    return matches\n\n\ndef merge3(base: list[str], a: list[str], b: list[str]) -> tuple[bool, list]:\n    matches_a = _lcs_alignment(base, a)\n    matches_b = _lcs_alignment(base, b)\n    a_position = dict(matches_a)\n    b_position = dict(matches_b)\n\n    stable = [i for i, _ in matches_a if i in b_position]\n\n    merged = []\n    clean = True\n\n    def add_chunk(\n        base_slice: list[str], a_slice: list[str], b_slice: list[str]\n    ) -> None:\n        nonlocal clean\n        if a_slice == b_slice:\n            merged.extend(a_slice)\n        elif a_slice == base_slice:\n            merged.extend(b_slice)\n        elif b_slice == base_slice:\n            merged.extend(a_slice)\n        else:\n            clean = False\n            merged.append((\"conflict\", base_slice, a_slice, b_slice))\n\n    previous_base = -1\n    previous_a = -1\n    previous_b = -1\n\n    for index in stable:\n        add_chunk(\n            base[previous_base + 1:index],\n            a[previous_a + 1:a_position[index]],\n            b[previous_b + 1:b_position[index]],\n        )\n        merged.append(base[index])\n        previous_base = index\n        previous_a = a_position[index]\n        previous_b = b_position[index]\n\n    add_chunk(\n        base[previous_base + 1:],\n        a[previous_a + 1:],\n        b[previous_b + 1:],\n    )\n\n    return clean, merged"
+   }
+  ]
+ }
 }
