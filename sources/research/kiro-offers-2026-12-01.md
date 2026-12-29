@@ -3,7 +3,7 @@
 ## 結論：首次升個人 Pro；別為尚未確認的 10,000 點付費
 
 - **帳單地址受支援、從未升級的個人帳號**：選 **Pro**，結帳顯示今日應付 **US$0** 才送出。需有效信用卡，以 Google／GitHub 或 AWS Builder ID 登入即可。首次升級為「當月剩餘時間免費」，不是自開通日算 30 天。12/1 08:00（台灣時間）是 12 月帳期開始；當天 16:00 開通，按官方比例約 **989 當月 Pro credits + 500 trial credits**，尚未計 10,000 活動點。月額不結轉；500 點有效 12 個月，降回 Free 後未用完的試用點仍在，但只可用 Free 模型。來源：[定價](https://kiro.dev/pricing/)、[首升計費](https://kiro.dev/docs/billing/#first-time-upgrade-from-free)、[UTC 帳期](https://kiro.dev/docs/billing/related-questions/#when-does-kiro-bill-me)。
-- **只有台灣帳單地址**：[個人付費支援地區名單](https://kiro.dev/faq/#what-countries-or-regions-are-supported-for-paid-plans)未列台灣，[稅務文件](https://kiro.dev/docs/billing/managing-taxes/)卻列台灣 B2C 5%；稅率表不是付款地區白名單，不能保證能訂。台灣用戶曾在[官方 issue](https://github.com/kirodotdev/Kiro/issues/9329#issuecomment-4666150422)回報拒付，但不能據此推論所有帳號都會拒付。以官方結帳是否接受真實帳單地址為準，不能結帳就留 Free（50 點／月）或問[帳務支援](https://kiro.dev/docs/billing/contact-support/)，不買代充／共享帳號，也不填不實地址。企業走 AWS 帳單，不能當作個人 10K 的替代。
+- **只有台灣帳單地址**：[個人付費支援地區名單](https://kiro.dev/faq/#what-countries-or-regions-are-supported-for-paid-plans)未列台灣，[稅務文件](https://kiro.dev/docs/billing/managing-taxes/)卻列台灣 B2C 5%；稅率表不是付款地區白名單，不能保證能訂。台灣使用者曾在[官方 issue](https://github.com/kirodotdev/Kiro/issues/9329#issuecomment-4666150422)回報拒付，但不能據此推論所有帳號都會拒付。以官方結帳是否接受真實帳單地址為準，不能結帳就留 Free（50 點／月）或問[帳務支援](https://kiro.dev/docs/billing/contact-support/)，不買代充／共享帳號，也不填不實地址。企業走 AWS 帳單，不能當作個人 10K 的替代。
 - **已在 12/1 之前訂閱且仍有效**：不必升級，12/2 到[用量頁](https://app.kiro.dev/account/usage)確認活動點。曾訂過、現已降回 Free 者沒有第二次首升試用，別為未確認的 10,000 點重新付費。
 
 ## X 熱門說法查核
@@ -29,7 +29,7 @@
 
 - **台灣時間 12/1 尚在官方申請期**：申請截止 **12/1 12:00 PST＝台灣 12/2 04:00**；活動報名及作品提交獨立截止 **12/4 14:00 PST＝台灣 12/5 06:00**。收到碼要在官方所列 **12/4 PT** 前兌換（規則未給精確鐘點，不要等到交件後）；已兌換額度 **12/31 23:59 PST＝台灣 2027/1/1 15:59** 到期。表單公開原始頁面含提交表單及 12/1 中午 PT 的關閉排程；未送件，無法證實當下有剩餘名額或保證核准。來源：[辦法 §§1、3–4](https://kiroween.devpost.com/rules)、[Devpost 額度說明](https://kiroween.devpost.com/details/credit-info)、[官方表單](https://forms.gle/ykuadfNyNdWdbJfH9)。
 - **領取資格與成本**：已達居住地法定成年年齡且符合區域等規則（台灣不在明列排除地區；仍受地方法規及模型地區限制），個人或最多三人團隊；團隊每人各申請、每人一碼。不需購買：先報名 Devpost，再用同一電郵、Devpost 個人頁、自己的 Kiro user ID／AWS account ID、參賽類別和 2–3 句構想送表。審核標示 48 個工作小時，核准後另要過 Didit 的政府證件＋即時自拍，Devpost 額度說明說身分核驗後可再等最多 3 個工作日寄碼；最後一天申請不能指望即時拿到或能趕上交件。無須驗證即可不領點直接參賽。作品須在活動期新做、用 Kiro、交可運行成果、公開有開源授權及 `.kiro` 的 GitHub repo 和公開 YouTube demo 等。來源：[資源](https://kiroween.devpost.com/resources)、[額度說明](https://kiroween.devpost.com/details/credit-info)、[官方規則](https://kiroween.devpost.com/rules)。
-- **實用價值及 X 查證**：[官方 X](https://x.com/kirodotdev/status/2116222819407118651)公告比賽；[StudentOffersHQ](https://x.com/StudentOffersHQ/status/2116873871408120268)稱 4,000 點約 US$160，[爱出海](https://x.com/ai_chuhai/status/2116592539709141475)稱約 US$150／有 US$100K 獎金。按[官方標價](https://kiro.dev/pricing/)加購 US$0.04／點是 **US$160 的加購容量**，按 Pro 內含額度則約 US$80，不可兌現；表單明定僅能用來建造參賽作品，不是任意寫程式的儲值，也不能把獎池當折扣。模型有地區限制，不能靠 X 保證某款 Claude 在特定帳號可用。最佳學生作品、社群或部落格額外獎勵須得獎才有，不是註冊即領。來源：[表單](https://forms.gle/ykuadfNyNdWdbJfH9)、[辦法 §§4、8](https://kiroween.devpost.com/rules)。
+- **實用價值及 X 查證**：[官方 X](https://x.com/kirodotdev/status/2116222819407118651)公告比賽；[StudentOffersHQ](https://x.com/StudentOffersHQ/status/2116873871408120268)稱 4,000 點約 US$160，[`爱出海`](https://x.com/ai_chuhai/status/2116592539709141475)稱約 US$150／有 US$100K 獎金。按[官方標價](https://kiro.dev/pricing/)加購 US$0.04／點是 **US$160 的加購容量**，按 Pro 內含額度則約 US$80，不可兌現；表單明定僅能用來建造參賽作品，不是任意寫程式的儲值，也不能把獎池當折扣。模型有地區限制，不能靠 X 保證某款 Claude 在特定帳號可用。最佳學生作品、社群或部落格額外獎勵須得獎才有，不是註冊即領。來源：[表單](https://forms.gle/ykuadfNyNdWdbJfH9)、[辦法 §§4、8](https://kiroween.devpost.com/rules)。
 
 ## 其他組合：未查到可直接購買的通用加購優惠
 

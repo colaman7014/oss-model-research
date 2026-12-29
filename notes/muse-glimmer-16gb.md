@@ -1,5 +1,5 @@
 ---
-title: "Muse Glimmer 1.5 在 16 GB 顯卡上的兩個設定，哪些適合 M4 Pro？"
+title: "Muse Glimmer 1.5 在 16 GB 顯示卡上的兩個設定，哪些適合 M4 Pro？"
 date: 2026-12-21
 type: evergreen-note
 status: active
@@ -7,7 +7,7 @@ tags: [muse, gguf, quantization, 16gb-gpu, m4-pro]
 related: [muse-glimmer-1.5.md]
 ---
 
-# Muse Glimmer 1.5 在 16 GB 顯卡上的兩個設定，哪些適合 M4 Pro？
+# Muse Glimmer 1.5 在 16 GB 顯示卡上的兩個設定，哪些適合 M4 Pro？
 
 2026-12-21｜**留用現役官方 INT4 Q4_K；優先調整需要思考的工作，不照抄 0.75 GB。** 本次查核上游文件、檔案和本機既有紀錄，沒有更改服務、下載權重或重新跑推論。
 
@@ -26,7 +26,7 @@ related: [muse-glimmer-1.5.md]
 
 **IQ4_XS 的同視窗對照只有 8,192。** 預留 1.5 → 0.75 GB，回報用量 14.5 → 15.3 GB，解碼 18.4 → 約 38（2.07 倍），預填 1,207 → 約 2,120（1.76 倍）。不能拿 13.5 → 38 當成單一設定效果，也不能把 8K 的 38 和 64K 的 Qwen4 38.9 視為同條件平手。不同模型對同一份文字切出的 token 數也可能不同；[本機同一份流水帳](muse-glimmer-1.5.md#同文不同-token-數)曾是 Qwen4 31,611、Muse 16,354 tokens。
 
-### 16 GB 顯卡：先看有多少層放進 GPU
+### 16 GB 顯示卡：先看有多少層放進 GPU
 
 [AtomicChat 的 Muse Glimmer 1.5 30B Uncensored 同版檔案清單](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/tree/9459740219a2dfba627e0a18be32e1af26675589)列出以下主模型，不含視覺投影器或草稿模型。依[檔案位元組數](https://huggingface.co/api/models/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/tree/9459740219a2dfba627e0a18be32e1af26675589)換算：
 

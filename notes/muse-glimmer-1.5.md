@@ -176,7 +176,7 @@ splash serve --model meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K \
 | Muse GGUF 原版，DFlash-2 關／開 | 各 8/8 | 各 8/8 |
 | Muse GGUF 加 AtomicChat LoRA，DFlash-2 關／開 | 各 7/8 | 各 8/8 |
 
-- Qwen 在訂單題未排除已取消的 B，總額報 303，正解 159；Python 題誤判共用串列及閉包。SQL 結果正確但包了 Markdown；繁中校對將指定只轉繁體的「打开」改為「開啟」。公告更正、資料判讀、跨日排程、排序皆過。
+- Qwen 在訂單題未排除已取消的 B，總額報 303，正解 159；Python 題誤判共用串列及閉包。SQL 結果正確但包了 Markdown；繁中校對將指定只轉繁體的`打开`改為「開啟」。公告更正、資料判讀、跨日排程、排序皆過。
 - Muse LoRA 排序正確，但用 `DBEAC`、`AEDBC` 代替題目指定的中文字。單題不足以推論 LoRA 普遍降低指令遵循度。
 - b13509 搭配 Meta DFlash-2，上限 15。開關草稿後原版及 LoRA **各自九題的最終文字與輸出 token 數都相同**。伺服器確認原版採用 2693/6240、LoRA 採用 2648/6885 個草稿 tokens。結果僅適用於此次確定性解碼，不代表其他取樣設定必然一致。
 - 新聞改寫另評，不算進八題。六組皆符合兩行與字數限制，保留來源、試辦範圍、12 分鐘與 9 分鐘、缺乏對照路線，未宣稱增班造成改善。GGUF 四組多了「資料限制待釐清」，不如 MLX 和 Qwen 精簡。
@@ -262,7 +262,7 @@ curl -fsS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8080/v1/m
 
 - **取樣與推理強度：**[Meta 建議](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/916bf4e6737f6e99751310a7d4c569f21da516aa/README.md#best-practices) `temperature=1.0`、`top_p=0.95`、`top_k=64`。`reasoning_effort` 可選 `low`、`medium`、`high`、`xhigh`，預設 `xhigh`，寫程式或代理任務建議用後兩者。想減少思考用 `low`；[llama.cpp #35191](https://github.com/ggml-org/llama.cpp/pull/35191)指出傳 `none` 反而可能回到 `xhigh`。
 - **llama-server 起點：**建議單請求先設 `-np 1 -c 32768 --temp 1.0 --top-p 0.95 --top-k 64 --min-p 0`。32K 是起始配置，不是[模型的 1,048,576 tokens 上限](https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF)；`--min-p 0` 關掉[伺服器預設的額外篩選](https://github.com/ggml-org/llama.cpp/blob/b13509/tools/server/README.md)。
-- **按需加載：**依 [Meta 的 llama.cpp 範例](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/GETTING_STARTED.md#1-llamacpp-int4-gguf)，文字只需主檔；圖片或影片加同版 `--mmproj` 和 `--image-max-tokens 4096`，影片另需 `ffmpeg`、`ffprobe`。DFlash-2 是可選的推測解碼，另指定 `--model-draft` 及 `--spec-type draft-dflash --spec-draft-n-max 15`。先用預設 FP16 KV cache；官方範例的全域 Q4_1／滑動視窗 FP16 分層設定依賴尚未合併的 [PR #35154](https://github.com/ggml-org/llama.cpp/pull/35154)。
+- **按需載入：**依 [Meta 的 llama.cpp 範例](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/GETTING_STARTED.md#1-llamacpp-int4-gguf)，文字只需主檔；圖片或影片加同版 `--mmproj` 和 `--image-max-tokens 4096`，影片另需 `ffmpeg`、`ffprobe`。DFlash-2 是可選的推測解碼，另指定 `--model-draft` 及 `--spec-type draft-dflash --spec-draft-n-max 15`。先用預設 FP16 KV cache；官方範例的全域 Q4_1／滑動視窗 FP16 分層設定依賴尚未合併的 [PR #35154](https://github.com/ggml-org/llama.cpp/pull/35154)。
 
 ## 授權
 

@@ -48,7 +48,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-ternary.md, qwen4-muse-coexist.m
 | IQ2_S | 12.03 | 3.66 | 98.1% |
 | IQ2_XS | 11.05 | 4.64 | 95.9% |
 
-- **9.94 GB 不適用於 Mac。** 那是獨立顯卡的數字，不含放在系統記憶體的 2.69 GB BF16 詞表。統一記憶體照樣要付。
+- **9.94 GB 不適用於 Mac。** 那是獨立顯示卡的數字，不含放在系統記憶體的 2.69 GB BF16 詞表。統一記憶體照樣要付。
 - **視覺檔會抵銷節省。** Splash 直接用這個倉庫時會選 3.85 GB 的 BF16 視覺檔，現役的是 1.67 GB。
 - **99.7% 是[原廠自測](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/blob/910b6e20c9764098ef08b708df2e2be98a3c8394/README.md#results)。** 三項基準、`xhigh`、對照 BF16，沒有和官方 INT4 比。原廠也說 IQ3_S 低於 IQ3_XXS 屬於雜訊。
 

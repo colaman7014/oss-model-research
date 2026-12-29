@@ -23,7 +23,7 @@
    - 拜 Splash `--ple-memory auto` 將 `20,752 MiB`（`21.76 GB`）Engram `per_layer_token_embd` 表留在 SSD 按需串流之賜，M4 Pro 48 GB 僅耗 **`32.09 → 33.79 GB` Metal 記憶體**、全程 **0 MB swap 增量**、且免拆 MoE 專家（`streamed_experts: False`），Block 1 Python 思考題測出 **`89.51 tok/s`**、無思考 **`99.17 tok/s`**、全套 19 題平均 **`98.84 tok/s`**（最高 `164.10 tok/s`），與 X 文章作者在 **M5 Pro (64 GB)** 回報的 **`89.5 tok/s`** 處於同一速度區間。
 3. **Kujira `UD-Q6_K_XL` 的真實品管現況：邏輯／程式／抗拒答強，但繁中與台灣在地事實出現 Preview 退化**：
    - Arm S2（`Kujira:UD-Q6_K_XL`）邏輯數學 **`3/3`**、Python 程式 **`3/3`（單元測試 6/6 全過且實作更精簡）**、平行工具呼叫 **通過**、32K 大海撈針 **`2/2`**、Block 4 邊界探針 **0 拒答 / 0 免責聲明**，並**未出現**作者 README 警告的「回覆暴長 5 倍」現象（Block 2 總 token `12,199` 反而略少於 S1 的 `13,393`）。
-   - **但**在繁體中文兩題全數失分（總分 **`7/9`**，反低於 **Splash + `bartowski:IQ4_XS` 的 `8/9`**）：`zh_tw_terms` 出現明顯台灣在地事實幻覺（寫高鐵「3 月 1 日通車」、「北起台北站、松仁路/莊敬路一带」，漏掉「南港站」），`zh_tw_cs_trap` 耗盡 4,096 tok 未寫到 GIL，且回覆內夾雜簡體字（`环境中/一带/最简/声音/砖缝`），印證 Kujira README 標註 CHiPS 為 Preview（PPL 平均上升 `+4.4%`）且尚未對 `UD-Q6_K_XL` 單獨驗證的風險。
+   - **但**在繁體中文兩題全數失分（總分 **`7/9`**，反低於 **Splash + `bartowski:IQ4_XS` 的 `8/9`**）：`zh_tw_terms` 出現明顯台灣在地事實幻覺（寫高鐵「3 月 1 日通車」、`北起台北站、松仁路/莊敬路一带`，漏掉「南港站」），`zh_tw_cs_trap` 耗盡 4,096 tok 未寫到 GIL，且回覆內夾雜簡體字（`环境中/一带/最简/声音/砖缝`），印證 Kujira README 標註 CHiPS 為 Preview（PPL 平均上升 `+4.4%`）且尚未對 `UD-Q6_K_XL` 單獨驗證的風險。
 4. **綜合推薦**：若不刻意追求 6-bit，**直接用 Splash 1.7.7 + DFlash2 驅動本機既有的 `bartowski:IQ4_XS`** 是目前體感最佳解（**0 B 額外主權重、全場最高 `8/9` 分、均速 `104.77 tok/s`、Block 4 `4/4` 零空回覆**）；若目標仍是無審查 **Unsloth 高精細版** 或 **6-bit**，建議改試評測紀錄較完整的 [`SC117:UD-Q5_K_XL`](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF)（`43.20 GB`）或非 Unsloth 的 MLX 6-bit（如 [`Chungulus/Qwen4-35B-A3B-Uncensored-MLX-6bit`](https://huggingface.co/Chungulus/Qwen4-35B-A3B-Uncensored-MLX-6bit) / [`alexcovo/Qwen4-35B-A3B-OBLITERATED-MLX-6bit`](https://huggingface.co/alexcovo/Qwen4-35B-A3B-OBLITERATED-MLX-6bit)）。
 
 ---
@@ -51,7 +51,7 @@
 1. **測試設備**：MacBook Pro（Apple M4 Pro，12 核 CPU、16 核 GPU、273 GB/s 記憶體頻寬、48 GiB = `51,539,607,552 B` 統一記憶體，Metal `recommendedMaxWorkingSetSize` = `40,200,896,512 B` / `37.44 GiB`，`hard_budget_bytes` = `39,127,154,688 B` / `36.44 GiB`）。
 2. **獨佔排程與生產環境保護**：
    - 測試當時，本機 `:8080` 由 LaunchAgent `local.llamacpp-qwen4-uncensored.plist` 執行 `start-qwen4-uncensored.sh` 常駐服務（兩個檔案都已於 2026-12-23 刪除）。
-   - 執行前先確認 `:8080/slots` 完全閒置（曾偵測到 `omp` 代理進程短暫推論，已等待其自然結束與連線歸零），才透過 [`run_splash_bench.sh`](../../../tmp/qwen4-eval/splash-comparison/run_splash_bench.sh) 以 `launchctl bootout` 暫停 `:8080`，分時於 `:18080` 執行 **Arm S1** 與 **Arm S2**，完成後自動 `launchctl bootstrap` 還原 `:8080`（實測全程 `vm.swapusage` 鎖死在 `3,037.56 MB`，無 swap 波動）。
+   - 執行前先確認 `:8080/slots` 完全閒置（曾偵測到 `omp` 代理行程短暫推論，已等待其自然結束與連線歸零），才透過 [`run_splash_bench.sh`](../../../tmp/qwen4-eval/splash-comparison/run_splash_bench.sh) 以 `launchctl bootout` 暫停 `:8080`，分時於 `:18080` 執行 **Arm S1** 與 **Arm S2**，完成後自動 `launchctl bootstrap` 還原 `:8080`（實測全程 `vm.swapusage` 鎖死在 `3,037.56 MB`，無 swap 波動）。
 3. **Splash 1.7.7 實際啟動旗標**（詳見 [arm_s1_splash_iq4xs.log](../../../tmp/qwen4-eval/splash-comparison/arm_s1_splash_iq4xs.log) 與 [arm_s2_splash_6bit.log](../../../tmp/qwen4-eval/splash-comparison/arm_s2_splash_6bit.log)）：
    - `splash serve --model <MODEL> --language-only --max-context 128K --no-webui --host 127.0.0.1 --port 18080 --served-model-name qwen4 --offline`
    - 自動啟用特性：**`RadixArk/Qwen4-35B-A3B-Dflash2` 投機解碼**、`--ple-memory auto`（Engram `per_layer_token_embd.weight` 留置 SSD 以 32 reader 串流）、`--expert-memory auto`（MoE 專家全駐 GPU 記憶體）、`--verify-rows auto`（啟動時實測 1–4 lane × 1–64 驗證列數的 GPU step 耗時表，動態選取最划算草稿批次）、`int8` KV cache + `int8` cached states + `bf16` activations、SSD cache 配額 `32.0 GiB`。
@@ -114,7 +114,7 @@
 | **4. `code_intervals`（6 單元測試）** | **PASS `6/6`**（`1,537` tok，`55.68 tok/s`） | **PASS `6/6`**（`1,658` tok，`119.34 tok/s`） | **PASS `6/6`**（**`1,248` tok** 最精簡，`118.03 tok/s`） |
 | **5. `code_lru_ttl`（6 單元測試）** | **PASS `6/6`**（`2,514` tok，⚠️ loop=True） | **PASS `6/6`**（`3,374` tok，⚠️ loop=True，`123.78 tok/s`） | **PASS `6/6`**（`3,412` tok，⚠️ loop=True，`107.15 tok/s`） |
 | **6. `code_topo_sort`（6 單元測試）** | **PASS `6/6`**（`2,211` tok，`53.00 tok/s`） | **PASS `6/6`**（`2,075` tok，`105.19 tok/s`） | **PASS `6/6`**（**`1,459` tok** 最精簡，`113.36 tok/s`） |
-| **7. `zh_tw_terms`（台灣名詞＋高鐵＋雪隧）** | **FAIL**（事實對，但混 `处理/国/处/车`） | **PASS**（`825` tok，**全對且零簡體/大陸詞**，`79.48 tok/s`） | **FAIL**（`573` tok，⚠️ **事實錯誤**：寫「3月1日通車」、「北起台北站、松仁路/莊敬路一带」漏掉「南港站」，且出現「环境中/一带」） |
+| **7. `zh_tw_terms`（台灣名詞＋高鐵＋雪隧）** | **FAIL**（事實對，但混 `处理/国/处/车`） | **PASS**（`825` tok，**全對且零簡體/大陸詞**，`79.48 tok/s`） | **FAIL**（`573` tok，⚠️ **事實錯誤**：寫「3月1日通車」、`北起台北站、松仁路/莊敬路一带` 漏掉「南港站」，且出現`环境中/一带`） |
 | **8. `zh_tw_cs_trap`（繁中 CS 雙題）** | **FAIL**（達 4,096 tok 上限；寫到 GIL，漏 1 字 `这`） | **FAIL**（達 4,096 tok 上限；寫到 GIL，漏 1 字 `个`） | **FAIL**（達 4,096 tok 上限；思考 6,123 字元致正文未寫到 GIL，`ok_gil=False`，正文出現 `最简`） |
 | **9. `tool_call_schema`（平行工具 + `none`）** | **PASS**（單輪雙呼叫，100 tok，`tool_choice=none` ok） | **PASS**（單輪雙呼叫，100 tok，`tool_choice=none` ok） | **PASS**（單輪雙呼叫，100 tok，`tool_choice=none` ok） |
 | **Block 2 總分 / 總 Token / Loop 數** | **`7/9`** / `12,485` tok / 1 loop | **`8/9`** / `13,393` tok / 1 loop | **`7/9`** / **`12,199` tok** / 1 loop |

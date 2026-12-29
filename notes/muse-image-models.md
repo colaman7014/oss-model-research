@@ -46,7 +46,7 @@ related: []
 | 模型與原廠資料 | 步數與尺寸 | 生成與參考圖編輯 | 中文及排版限制 | 權重授權 |
 |---|---|---|---|---|
 | [FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | 範例 4 步、1024 × 1024 | 文生圖、單圖與多圖編輯；[klein 規格](https://docs.bfl.ai/flux_2/flux2_overview#which-model-to-choose)列最多 4 張參考圖 | 模型卡標示英文，明列圖中文字可能失真或錯誤。 | Apache 2.0 |
-| [Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 建議內建 8 步排程；直式海報 1696 × 2528、改圖 2048 × 2048 | 文生圖、透明圖、單圖編輯與多圖合成，有四圖合成範例 | [原廠海報](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/resolve/main/assets/turbo-poster.png)用簡體「寻味世界」，不能據此判定繁中字形。 | [Qwen Research](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE) |
+| [Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 建議內建 8 步排程；直式海報 1696 × 2528、改圖 2048 × 2048 | 文生圖、透明圖、單圖編輯與多圖合成，有四圖合成範例 | [原廠海報](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/resolve/main/assets/turbo-poster.png)用簡體`寻味世界`，不能據此判定繁中字形。 | [Qwen Research](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE) |
 | [Qwen-Image-2512](https://huggingface.co/Qwen/Qwen-Image-2512) | 範例 50 步；橫式 1664 × 928、方形 1328 × 1328 | 文生圖，非指令改圖版 | 原廠以簡中投影片、資訊圖示範排版改善；逾萬輪盲評是整體偏好，不是繁中校字。 | Apache 2.0 |
 | [Boogu-Image-0.1-Turbo](https://huggingface.co/Boogu/Boogu-Image-0.1-Turbo) | 通常 3～4 步，規格表列 4 步；支援 1K，例 1024 × 1024 | 文生圖，主打寫實與中英文字；改圖是另一組權重 | 原廠明列長文、密排、小字可能錯漏或跑版。密排建議的 2K 不適用這款 Turbo。 | Apache 2.0 |
 

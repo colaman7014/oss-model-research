@@ -37,7 +37,7 @@ related: [muse-image-models.md]
 - **2.61 倍出自[專案頁](https://samynhn.github.io/LiteCa/)的另一組設定**，同頁的逐模組快取是 2.36 倍。
 - **大部分節省來自只存殘差。** rank 0 已省 99%；LiteCa 自己的彙總與校正，在 TaylorSeer 上再把 PSNR 拉高約 0.4 dB，在 HiCache 上不到 0.2 dB。
 - **輸出會變。** PSNR 約 20 dB，表示畫面和完整計算明顯不同，不是無損加速。
-- **16 GB 顯卡不會因此跑得動 H3。** [H3 主模型 33B，文字編碼器是 Qwen3-VL-32B](https://huggingface.co/MiniMaxAI/MiniMax-H3)。論文圖 15 在 1344 × 768、124 影格下，用了 LiteCa 仍需約 69–73 GiB；既有快取法估計 106–182 GiB，單卡 96 GB 跑不了。這才是它最有用的場合。
+- **16 GB 顯示卡不會因此跑得動 H3。** [H3 主模型 33B，文字編碼器是 Qwen3-VL-32B](https://huggingface.co/MiniMaxAI/MiniMax-H3)。論文圖 15 在 1344 × 768、124 影格下，用了 LiteCa 仍需約 69–73 GiB；既有快取法估計 106–182 GiB，單卡 96 GB 跑不了。這才是它最有用的場合。
 
 ## 能不能用
 
@@ -49,4 +49,4 @@ related: [muse-image-models.md]
 
 ## 何時再看
 
-租用 CUDA 顯卡、以完整步數跑 H3 768p 時值得用。其餘情況等 ComfyUI 支援 H3 且 PR #6 合併。
+租用 CUDA 顯示卡、以完整步數跑 H3 768p 時值得用。其餘情況等 ComfyUI 支援 H3 且 PR #6 合併。

@@ -36,7 +36,7 @@ related: [muse-glimmer-1.5.md]
 
 ## 搭配使用：分工路由
 
-分界不是「簡單／困難」，是能力邊界。fm 實測強項：schema 格式（原生 schema、零重試）、數字照原樣、metadata 欄位（T2 的 author／handle／date／metrics 全對）。實測弱項：非中文來源翻譯、表格欄位對齊、kind 邊界與粒度（T1 的 C6 量測誤判 prediction、C9／C10 捆绑且重複）、＞4,096 tokens 輸入、密集長行。
+分界不是「簡單／困難」，是能力邊界。fm 實測強項：schema 格式（原生 schema、零重試）、數字照原樣、metadata 欄位（T2 的 author／handle／date／metrics 全對）。實測弱項：非中文來源翻譯、表格欄位對齊、kind 邊界與粒度（T1 的 C6 量測誤判 prediction、C9／C10 捆綁且重複）、＞4,096 tokens 輸入、密集長行。
 
 | Bot 操作 | 路由 | 依據 |
 |---|---|---|
@@ -44,14 +44,14 @@ related: [muse-glimmer-1.5.md]
 | 主張＋數字初稿（中文正文） | fm 初稿 → Qwen4 稽核 | 稽核層修 kind、粒度、重複 |
 | 含表格的抽取 | Qwen4 | fm 誤標欄位 |
 | 非中文來源譯繁中 | Qwen4 | fm 留原語言 |
-| kind 終審與粒度 | Qwen4 | fm 誤判 prediction、捆绑 |
+| kind 終審與粒度 | Qwen4 | fm 誤判 prediction、捆綁 |
 | 視覺 QA 判定與 alt text | Qwen4 | fm alt 錯字、乾淨卡標 6 項 |
 | 影像 QA 初篩（延遲敏感） | fm 初篩＋人工覆核 | 6.7s vs 10.5s，但精密度低 |
 | MEMORY 分診 | Qwen4 | fm 4K 溢出；分段漏密集行 |
 | 分段規劃（count-tokens） | fm | Utility |
 | 最終文案／caption | Qwen4 | 未測，依工作流預設 |
 
-實測管線（T1）：fm 初稿 23.7s → Qwen4 稽核 24.6s＝48.3s，產出 26 則主張，表格欄位全對、C6 量測改回 measurement、捆绑條目拆開、重複刪除，品質≥單獨任一側。**但總時是 Qwen4 單獨 16.5s 的三倍：搭配不是速度勝，是「fm 當生產者時的修復層」與離線拓撲。**
+實測管線（T1）：fm 初稿 23.7s → Qwen4 稽核 24.6s＝48.3s，產出 26 則主張，表格欄位全對、C6 量測改回 measurement、捆綁條目拆開、重複刪除，品質≥單獨任一側。**但總時是 Qwen4 單獨 16.5s 的三倍：搭配不是速度勝，是「fm 當生產者時的修復層」與離線拓撲。**
 
 離線／隱私模式：Splash 不在時 T1–T3 全交 fm，附抽查規則（表格欄位、翻譯、kind）；T4 分段≤約 2,000 tokens／段並人工補密集長行。
 

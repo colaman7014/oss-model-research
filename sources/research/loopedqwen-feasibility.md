@@ -39,10 +39,10 @@
      --prompt 'What is 17 × 12 − 39? Give the numeric result and one line of arithmetic.'
    ```
 
-3. **有效配對**：原 stock MLX vs wrapper `T=1, ω=0` 先用 greedy 核對 token identity；再用同底座、模板／思考設定、題目、種子、sample 參數和上限，比 `T=1`, `T=2`, `T=3`（`ω=0`），及同 `T=3` 的 `ω=0.15`。首輪直接用 6–12 個有可驗收答案的數學／程式／約束題，編程題只在受限 verifier 執行；記正確數、未答／觸頂、生成 tokens、首 token、解碼速度、wall time 及峰值／swap。`run_mlx.py` 的印出比率包括 prefill，只適合 smoke；正式比較需額外計時，不能當原廠 decode-only。驗證完恢復 IQ4_NL。80K 或 Hard-18 全格點留到小樣本確認可行。
+3. **有效配對**：原 stock MLX vs wrapper `T=1, ω=0` 先用 greedy 核對 token identity；再用同底座、模板／思考設定、題目、種子、sample 參數和上限，比 `T=1`, `T=2`, `T=3`（`ω=0`），及同 `T=3` 的 `ω=0.15`。首輪直接用 6–12 個有可驗收答案的數學／程式／約束題，程式題只在受限 verifier 執行；記正確數、未答／觸頂、生成 tokens、首 token、解碼速度、wall time 及峰值／swap。`run_mlx.py` 的印出比率包括 prefill，只適合 smoke；正式比較需額外計時，不能當原廠 decode-only。驗證完恢復 IQ4_NL。80K 或 Hard-18 全格點留到小樣本確認可行。
 4. **MTP 獨立測**：只有要驗證 speed claim 才加。用 `mlx-serve v26.11.4` + `liblooped_qwen38` v0.3.5、獨立 home／plugin 目錄與 loopback；以 [exporter][export] 的 `--base-model`、`--checkpoint`、`--mtp` 明確指定本地檔案，`--out` 與 base 不重疊。`plugin check` 後再同深度開／關 MTP，驗 greedy parity、draft 接受率和真實 wall time；別相信設定有寫就代表生效。舊 exporter 有 symlink 覆寫 base 設定風險，舊 plugin 有 Bonsai MTP 的錯誤路徑問題，釘 v3.1.2 並用新目錄。若目標是小記憶體上限才另測 Bonsai。[plugins][plugin] · [native host release][host]
 
-本次僅讀源碼、權重 manifest、跑分記錄、下載／依賴 dry-run、本機唯讀檢查；沒有下載完整權重、安裝第三方 runtime 或跑推論，現有 `:8080` 健康未動。
+本次僅讀原始碼、權重 manifest、跑分記錄、下載／依賴 dry-run、本機唯讀檢查；沒有下載完整權重、安裝第三方 runtime 或跑推論，現有 `:8080` 健康未動。
 
 [release]: https://github.com/jasontitus/loopedqwen/releases/tag/v3.1.2
 [weights]: https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B/tree/121768407da1c98dc883dc5b2390cfaa06d234a3

@@ -91,7 +91,7 @@
 
 | 方案 | 額外磁碟需求 | 128K 記憶體佔用（含 KV） | 能否 Metal 全常駐（≤ 37.44 GiB） | 速度（實測／推估） | 現況評語 |
 | --- | --- | --- | --- | --- | --- |
-| **1. `llama.cpp` + `OpenUncensored IQ4_XS`（當時現行，已停用）** | 當時 **0 GB**（已快取 32.23 GB；快取現已刪除） | RSS **~35.24 GB**（含 262K FP16 KV） | 可（已實測無 swap 惡化） | 實測 prefill **450 tok/s**、decode **41.9 tok/s** | **目前最穩**；可直接加載 `mmproj-BF16.gguf` 補視覺 |
+| **1. `llama.cpp` + `OpenUncensored IQ4_XS`（當時現行，已停用）** | 當時 **0 GB**（已快取 32.23 GB；快取現已刪除） | RSS **~35.24 GB**（含 262K FP16 KV） | 可（已實測無 swap 惡化） | 實測 prefill **450 tok/s**、decode **41.9 tok/s** | **目前最穩**；可直接載入 `mmproj-BF16.gguf` 補視覺 |
 | **2. `llama.cpp` + `Unsloth UD-IQ4_XS`** | **0 GB**（已快取 32.04 GB） | RSS **~22.59 GB**（PLE lazy mmap） | 可（餘裕極大） | 實測 prefill **426–462 tok/s**、decode **40.1–46.0 tok/s** | 原版高品質且省記憶體，適合長對話＋多工 |
 | **3. Strata + `UD-Q8_K_XL`** | **~102 GB**（62.3 GB 下載 + 39.6 GB 轉換） | Shard 1 單獨即 **37.75 GiB**（`trunk40` **38.8 GiB**） | **否**（超過 37.44 GiB，被迫串流） | 無法完成啟動（撞 `#7874`）；即使修好也會因 SSD 串流剩 ~10–15 tok/s | **不建議在本機嘗試** |
 | **4. Strata CLI + `UD-IQ4_XS` / `UD-Q4_K_XL`** | **~21–64 GB**（`UD-IQ4_XS` 可共用本機快取免重複下載） | `UD-IQ4_XS` 約 **22–23 GiB**；`UD-Q4_K_XL` 約 **26–27 GiB**（`int8` KV、PLE 放 SSD） | **可** | 推估 prefill **~650–900 tok/s**、decode **~60–85 tok/s**（開 MTP） | 需避開 `#7931`（先 `--drafting off` 或手動轉 `mtp-q2_0.gguf`），適合工程驗證對照 |

@@ -21,7 +21,7 @@ Flint 在 14/14 題上的牆鐘耗時都更短。DSFlash 只在 7/14 題生成�
 
 - **整個模型較大，但每 token 動用得較少。** [Flint][flint] 約 39.8B 總參數、2.5B active（含輸出頭）；每個 MoE 層從 256 個專家選 6 個，另有 shared expert。[Inkling 2 Mini][inkling] 26.4B，從 128 個選 8 個；24 層的中間 12 層按 [DSFlash 保留的架構][dsflash]執行三次，總共 48 次 layer application。原廠的 3.4B 是單趟，計入重複工作約 5.4B。它重複使用同一批權重，並非儲存 5.4B 組不同權重。[b12774 forward][loop] 確實建了重複 core 與跨 pass 訊息。這支持「每 token 的模型工作量較高」，active 參數比不等於 FLOPs、實際頻寬或速度比。
 - **`rec` 不是一般 MLX 預設模型路徑。** [v0.1.2 裝置 profile][device]單列 M4 Pro；[decoder][decoder]把注意力、路由及專家等組成 Flint 專用的 Metal fused forward。[逐 token 程式][engine]以 resident sampler 分批回傳結果；[取樣分支][sampling]中，這次 T=0 的測速走裝置內 greedy packet（最多八個 token，仍逐步自回歸，並非投機解碼），正式題 T=1/top-p 0.95/top-k 20 則走 filtered path，仍使用 fused forward，但不可把 greedy packet 的吞吐直接套到它。這是減少中間資料搬運與 CPU/GPU 同步的合理機制，未做本機 GPU profiling 量化各項收益。llama.cpp 那臂本身也使用 Metal offload 和 Flash Attention，並不是 CPU-only。
-- **量化格式和 kernels 一起影響帶寬。** [Flint MLX][int4]是 group-64 affine INT4，輸出頭也用 4-bit，embedding 為 INT8；[`QATModel`][qat]列出實際量化選擇。DSFlash 是另一種 Q4_K_M GGUF。完整 Flint 權重約 22.6 GB，反比 DSFlash GGUF 約 17.5 GB 大；此機能分時載入兩者。不能用總檔案大小或「都是 Q4」來預測只讀取活躍專家的解碼速度。本輪沒有能證明 swap 或哪個算子是主要瓶頸的資料。
+- **量化格式和 kernels 一起影響頻寬。** [Flint MLX][int4]是 group-64 affine INT4，輸出頭也用 4-bit，embedding 為 INT8；[`QATModel`][qat]列出實際量化選擇。DSFlash 是另一種 Q4_K_M GGUF。完整 Flint 權重約 22.6 GB，反比 DSFlash GGUF 約 17.5 GB 大；此機能分時載入兩者。不能用總檔案大小或「都是 Q4」來預測只讀取活躍專家的解碼速度。本輪沒有能證明 swap 或哪個算子是主要瓶頸的資料。
 - **有外部同模型對照支持引擎因素。** Recursive 的[官方圖][curve]用 Flint 在 M4 Pro 48 GB、1K 實際輸入比較 rec 131.2 vs llama.cpp 88.0 tok/s（約 1.49×）；[Kapitsa 公開對照][kapitsa]不同 M4 Pro／版本量到 126.56 vs 79.57（約 1.59×）。這些同模型比較仍有格式／版本差異，不能把 1.5× 從本機 4.70× 除出去當架構貢獻。Inkling 在另一個專用引擎的速度亦不能直接套用到此機上的 DSFlash。DSpark 的草稿、驗證都要花時間，接受率非淨加速；應以同 DSFlash Q4_K_M 的實測判斷這項配置。
 
 ## 品質：完成穩定性與模型能力不是一回事

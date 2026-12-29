@@ -34,7 +34,7 @@ Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數�
 | 同一份 1,165 列流水帳,總時間 | 51.2 秒 | **40.3** | 51.6 |
 
 - **會做難題,但 `low` 也想很久。** 單題最長 506 秒、18,649 tokens。CSV 題 Qwen4 三次全錯,Mistral 兩次全對。
-- **三個客觀題失分:** 繁中校對留下簡體「默认文件」、Python 題誤判共用串列、排序題答案不全。
+- **三個客觀題失分:** 繁中校對留下簡體`默认文件`、Python 題誤判共用串列、排序題答案不全。
 - **記憶體剛好塞下。** 載入約 20 秒,整機鎖定記憶體最高 36.9 GiB,沒有新增 swap,壓力正常。Qwen4 與 Muse 都必須先釋放權重,不能同時常駐。舊版 0.2.1 在 48 GB M5 Pro 上[曾大量 swap 後失敗](https://github.com/zach0028/oxil/issues/37),本次未遇到。
 - **範圍限制:** 使用者中途喊停,較難程式題只跑 11/15,每題 2–3 次;`high`／`max`、長上下文、視覺與抽樣長文都沒測。對手約 4-bit,所以這比的是「這台機器該用誰」,不是模型本身高下。
 
@@ -88,7 +88,7 @@ Qwen4 的 token 軸是它的暗價:同批工作輸出量是 Glimmer 的約 3 倍
 
 [al-engr(64 GB,chip decides)](https://al-engr.com/64gb-mac-local-inference.html) 彙整他人跑數:M4 Pro 上 Glimmer prefill 113–127、Nano 345–375、Qwen4 796–839 tok/s;decode 22–46／42–52／66–75。**M4 Pro(本機機層)日常代理選 Qwen4——代理大部分時間在讀,不是寫。** M5 Max 選 Glimmer;Nano「纸面最高、速度居中、吃掉整台 Mac、還是預覽版加授權條款」。
 
-單點回報方向一致:[TipOfTheSpear(M5 Max 650 題)](https://x.com/TipOfTheSpear/status/2134681373827109196) Glimmer tool-call 100% 對 97.5%、盲評寫作 8.74 對 7.33,但 Qwen4 總分 95.5 對 89.6,仍留 Qwen4 当 daily;[ChrisRackauckas](https://x.com/ChrisRackauckas/status/2134285612471779493) 說 Nano 在數值求解器 code review 上「absolutely smoked」Glimmer;[@redStapler_twit](https://x.com/redStapler_twit/status/2134288438631526744) 測 Glimmer 只用 Qwen4 約 30% 的 tokens、抓蟲強但 web／3D 弱。[mykola 的 RTX 5090 同引擎測](https://www.mykolaaleksandrov.dev/posts/2026/12/glimmer-nano-vs-qwen4-flash-next)更直接:速度排序就是「能不能整模型進卡」的排序(Qwen4 554、Glimmer 406、Nano 256 tok/s decode);Nano 800K context 冷打 112.5 s、prefix cache 命中後 4.15 s——快取比任何量化選擇都值。
+單點回報方向一致:[TipOfTheSpear(M5 Max 650 題)](https://x.com/TipOfTheSpear/status/2134681373827109196) Glimmer tool-call 100% 對 97.5%、盲評寫作 8.74 對 7.33,但 Qwen4 總分 95.5 對 89.6,仍留 Qwen4 當 daily;[ChrisRackauckas](https://x.com/ChrisRackauckas/status/2134285612471779493) 說 Nano 在數值求解器 code review 上「absolutely smoked」Glimmer;[@redStapler_twit](https://x.com/redStapler_twit/status/2134288438631526744) 測 Glimmer 只用 Qwen4 約 30% 的 tokens、抓蟲強但 web／3D 弱。[mykola 的 RTX 5090 同引擎測](https://www.mykolaaleksandrov.dev/posts/2026/12/glimmer-nano-vs-qwen4-flash-next)更直接:速度排序就是「能不能整模型進卡」的排序(Qwen4 554、Glimmer 406、Nano 256 tok/s decode);Nano 800K context 冷打 112.5 s、prefix cache 命中後 4.15 s——快取比任何量化選擇都值。
 
 ## 風險與不確定
 

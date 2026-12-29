@@ -67,7 +67,7 @@ Swift 是 UkisAI 發布的 Inkling 2 Mini **後訓練衍生權重**，不是 LoR
 | [一般 GGUF][gguftree] IQ4_NL／Q8_0／BF16 | 16.1／27.8／52.2 | 同架構不同權重配方，不能把 Q4_K_M 分數照搬；BF16 主檔已超過本機 48 GiB。 |
 | [GSQ-RCO GGUF][gsqcard] IQ3_S／IQ3_XXS／Q2_K_XL／IQ2_S | 11.43／10.61／9.79／8.98 | 真有空間壓力才先選 IQ3_S：這四檔對 Swift BF16 的 Wiki next-token KLD 依序 0.0404／0.0564／0.0807／0.1223，**不是**程式、視覺或指令遵循的通過率。 |
 | [UkisAI Apple MLX][mlxcard] 4-bit | 17.31 | 四分片，另需 config、tokenizer 和 repo 內模型程式；非專家部分為 group-64 affine 4-bit，專家仍是 NVFP4／MXFP8。發布方用 MLX-LM 0.32.2 驗載，須 Apple Silicon GPU 與 `trust_remote_code=True`，無 DSpark MTP。沒有這組分片的公開同條件成績；範例能以 library 處理圖片，不代表 OpenAI 介面已驗工具呼叫。 |
-| [原生混合精度 Safetensors][swifttree] | 19.53 + 0.64 MTP | 給支援 Inkling 的 Transformers／vLLM／SGLang；不是全 BF16。依 [vLLM][vllm]／[SGLang][sglang] 硬體 recipe 選新版或專用映像，別把卡上 262K 啟動例子當作任意顯卡配置。 |
+| [原生混合精度 Safetensors][swifttree] | 19.53 + 0.64 MTP | 給支援 Inkling 的 Transformers／vLLM／SGLang；不是全 BF16。依 [vLLM][vllm]／[SGLang][sglang] 硬體 recipe 選新版或專用映像，別把卡上 262K 啟動例子當作任意顯示卡配置。 |
 
 - **GGUF 影像與 DSpark 是不同檔案。** 圖片需加 Swift 的 `mmproj-Swift-Inkling-2-Mini-BF16.gguf`（642 MB；亦有 F16 639 MB）；GSQ 倉庫另有對應 `mmproj`。GSQ 卡要求 llama.cpp b12611+，如要 DSpark，則 b12720+ 且另取 [ISTA 的 Q8_0 draft][istacard]（約 0.40 GB）。上文 GPQA 32 題的 49.4% 直接量的是 BF16 GGUF 的草稿接受率，不代表其他量化的接受率，也不能當成 Mac 的淨加速。[GGUF 用法][ggufcard] · [GSQ 卡][gsqcard]
 - **GSQ 的比較基準是 ISTA 原版同 tier，不是任意同名量化檔。** Swift 版沿用 ISTA 的 tensor 配置，97 個更動 tensor 按 Swift imatrix 量化，另 607 個 GGUF tensor 直接取用 ISTA 的量化 bytes。ISTA 自報 IQ3_S 的 99.2% task-average recovery 是**原版 Inkling**的結果；Swift GSQ 只提供 KLD。普通 GGUF `IQ3_XXS` 13.3 GB 與 GSQ 同名 10.61 GB，兩者不可互換。[GSQ 配方][gsqrecipe] · [KLD 原始摘要][gsqkld] · [ISTA 發行卡][istacard]

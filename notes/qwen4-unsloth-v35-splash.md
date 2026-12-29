@@ -53,7 +53,7 @@ Apple M4 Pro（16 核 GPU、48 GiB），Splash 1.9.2，192K 視窗、溫度 0、
 | 峰值 GiB | 24.91 | 24.93 | 同 |
 | 冷／暖預填 ms | 12090 / 86 | 12128 / 86 | 同 |
 
-失敗項目亦相同：tech（混入簡體「环」）、quote 與 bot_news（照抄引述外的「公交車」）、context（「質量」→「重量」）。v3.5 中文五次中位數落在 62.3–65.5、Python 143.1–164.6，跨修訂差異未超出組內變異。
+失敗項目亦相同：tech（混入簡體 `环`）、quote 與 bot_news（照抄引述外的「公交車」）、context（「質量」→「重量」）。v3.5 中文五次中位數落在 62.3–65.5、Python 143.1–164.6，跨修訂差異未超出組內變異。
 
 ## 解讀與限制
 
@@ -65,4 +65,4 @@ Apple M4 Pro（16 核 GPU、48 GiB），Splash 1.9.2，192K 視窗、溫度 0、
 
 ## 量測資料
 
-[24 筆輸出與計數器](../sources/research/qwen4-unsloth-v35-20261229.json)，`models` 含新旧兩個修訂雜湊；serve 與 runner 日誌在 `~/repos/tmp/qwen4-eval/gg-v35-i.log`、`runner-v35.log`（未入 repo）。Health：thermal nominal、memory normal、24 筆請求；冷預填 12,128 tokens 無 cache，暖讀重用 10,400 tokens。
+[24 筆輸出與計數器](../sources/research/qwen4-unsloth-v35-20261229.json)，`models` 含新舊兩個修訂雜湊；serve 與 runner 日誌在 `~/repos/tmp/qwen4-eval/gg-v35-i.log`、`runner-v35.log`（未入 repo）。Health：thermal nominal、memory normal、24 筆請求；冷預填 12,128 tokens 無 cache，暖讀重用 10,400 tokens。
