@@ -43,10 +43,10 @@ related: [swift-qwen4-35b-a3b.md, qwen4-splash-192k.md, muse-glimmer-1.5.md]
 | Terminal-Bench 2.1 | 14.5 | 25.8 | 30.1 | 43.4 | −13.3 |
 | GDPval（Elo） | 651 | 878 | 943 | 987 | −44 |
 
-- **總平均幾乎打平。** 照 [NVIDIA 的算法](https://research.nvidia.com/labs/nemotron/dory2.0/)（GDPval 換算為 `(Elo−500)/20`）重算，58.6 對 58.4。拿掉 IFBench 就變成 57.1 對 58.4。
+- **總平均幾乎打平。** 照 [NVIDIA 的演算法](https://research.nvidia.com/labs/nemotron/dory2.0/)（GDPval 換算為 `(Elo−500)/20`）重算，58.6 對 58.4。拿掉 IFBench 就變成 57.1 對 58.4。
 - **AIME 的差距很小。** AIME 2025 只有 30 題，2.6 分相當於 0.8 題。94.6 不是三十分之一的整數倍，應是多次取樣平均，但卡上沒寫次數，也沒有誤差範圍。
 - **τ³-Banking 兩邊都低。** 97 題中約為 19 題對 9 題。領先明顯，但約八成任務仍失敗；3 次循環的 20.0 還略高於 4 次。
-- **訓練資料有針對性。** 模型卡列出名為「Knowledge Agent Tau3」的微調資料，長文資料的種子也標為「AALCR seed blend」。這不證明用了考題，NVIDIA 稱已對推理類訓練資料做去污染；但這兩項的領先不宜直接外推到其他客服或長文工作。
+- **訓練資料有針對性。** 模型卡列出名為「Knowledge Agent Tau3」的微調資料，長文資料的種子也標為「AALCR seed blend」。這不證明用了考題，NVIDIA 稱已對推論類訓練資料做去污染；但這兩項的領先不宜直接外推到其他客服或長文工作。
 - **沒有找到獨立評測。** 截至 12 月 23 日，查到的報導都引用 NVIDIA 的數字。[論文摘要](https://arxiv.org/abs/2610.12582)的 Artificial Analysis 估計分數屬於 Koi-4B，不是 Dory2.0。
 
 ## 循環怎麼運作，代價在哪
@@ -81,7 +81,7 @@ KV 欄由 config 推算：6 個注意力層有 3 個在循環段，8 個 KV head
 | 2 | 868 | 47 | 4.02 GB |
 | 4 | 470 | 29 | 4.85 GB |
 
-這是單一作者、不同機器的數據，不能當 M4 Pro 的預期值。作為參照，本機 [Swift-Qwen4 Q4_K_M](swift-qwen4-35b-a3b.md) 測得 42.77 tok/s（llama.cpp，無草稿）與 66.70 tok/s（Splash＋DFlash2）。小模型開滿循環，不一定比啟用 3B 的 MoE 快；它省的是記憶體。
+這是單一作者、不同機器的資料，不能當 M4 Pro 的預期值。作為參照，本機 [Swift-Qwen4 Q4_K_M](swift-qwen4-35b-a3b.md) 測得 42.77 tok/s（llama.cpp，無草稿）與 66.70 tok/s（Splash＋DFlash2）。小模型開滿循環，不一定比啟用 3B 的 MoE 快；它省的是記憶體。
 
 ## 語言與授權
 
@@ -90,6 +90,6 @@ KV 欄由 config 推算：6 個注意力層有 3 個在循環段，8 個 KV head
 
 ## 判定
 
-**值得追蹤，現在不接入 Bot。** 適合的試用場景是記憶體很緊、英文、數學或結構化推理。繁中、程式代理與知識問答，現有證據都不支持用它換掉 Qwen4 或 Glimmer。
+**值得追蹤，現在不接入 Bot。** 適合的試用場景是記憶體很緊、英文、數學或結構化推論。繁中、程式代理與知識問答，現有證據都不支持用它換掉 Qwen4 或 Glimmer。
 
 重審條件：llama.cpp 合併支援，或出現獨立評測。屆時先測 2 次循環，再用同一批繁中、工具呼叫題對比本機 Qwen4，並記錄整題耗時，不只看 tok/s。

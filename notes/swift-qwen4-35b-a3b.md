@@ -48,7 +48,7 @@ Apple M4 Pro（16 核 GPU）、Metal、macOS 27.3。兩個後端都使用同一�
 
 首 token 由本機 SSE 用戶端計時；生成速度取各伺服器回傳的 `timings.predicted_per_second`。測速是三個繁中技術說明題（資料庫選型、內容雜湊與備份、複合索引），輸入 63–69 tokens、prompt cache 命中 0、`reasoning_effort=none`，都在 192 個輸出 tokens 達上限。啟動時間各量一次，未清 OS 檔案快取；不是冷碟讀取基準。兩個後端的草稿設定不同，結果比較的是這兩套可用設定，不是純核心速度。
 
-- **正確輸出驗證：** 兩套的 `17 × 19` 都回 `323`。`low` 推理題（找 ≥100 的最小整數，除以 7 餘 3、除以 11 餘 5）都回 `115`；第一個答案 token 分別在 Splash **0.92 s**、llama.cpp **3.36 s** 收到。單題不能外推推理品質或 `xhigh` 效能。
+- **正確輸出驗證：** 兩套的 `17 × 19` 都回 `323`。`low` 推論題（找 ≥100 的最小整數，除以 7 餘 3、除以 11 餘 5）都回 `115`；第一個答案 token 分別在 Splash **0.92 s**、llama.cpp **3.36 s** 收到。單題不能外推推論品質或 `xhigh` 效能。
 - **記憶體：** Splash `/status` 記錄的 Metal 配置峰值 **23.18 GiB**，不是整機記憶體；**10.73 GiB** 的 PLE 表留在 SSD、按需讀取，列快取配置約 **199 MiB**。
 - **舊版實測失敗：** 本機原有的 llama.cpp **1.1.0**（`171527522`）對同一權重報 `unknown pre-tokenizer type: 'qwen4'`；1.1.1 用獨立解包的 Homebrew bottle 測試，未替換已安裝版本。MLX 原版與修補版只抽查檔頭，未跑生成；圖片及並行請求未測。長上下文另見下方的 Splash 補測。
 
@@ -95,7 +95,7 @@ llama-server -m "$weights" --alias local/swift-qwen4 \
 | 65,551 | 3/3 | 91.29 s | 718.05 | 23.94 GiB |
 | 122,895 | 3/3 | 176.87 s | 694.87 | 25.26 GiB |
 
-122,895-token 請求完整回應耗時 177.16 s，無截斷。這測的是精確查找與順序遵循，不代表長文理解、跨文件推理或滿 131,072 tokens 的實測。Metal 峰值不是整機 RAM。
+122,895-token 請求完整回應耗時 177.16 s，無截斷。這測的是精確查找與順序遵循，不代表長文理解、跨文件推論或滿 131,072 tokens 的實測。Metal 峰值不是整機 RAM。
 
 ### Python 程式生成
 
@@ -115,7 +115,7 @@ OpenCode 2.5.1 由官方 npm 套件 `@opencode/cli` 安裝。`splash opencode --
 
 ```bash
 splash opencode --port 8000
-# 或明確指定推理檔位：
+# 或明確指定推論檔位：
 splash opencode --port 8000 -- run --model 'splash/local/swift-qwen4#low' '請檢查目前 repo 的測試指令'
 ```
 

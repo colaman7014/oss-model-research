@@ -29,9 +29,9 @@ related: [apple-fm-cli-ab.md]
 
 ## 選哪個模型？
 
-速度與記憶體是 [Artificial Analysis 在 iPhone 17 Pro 上的實測](https://artificialanalysis.ai/hardware-inference-stack/mobile-phones)：llama.cpp、Q4_K_M、1,024 tokens 輸入，2026-12-24 從頁面資料取出。綜合分是五項英文為主的測驗平均（16K 上限、開啟推理），由頁面分項換算。繁中 12 題是本機實測。
+速度與記憶體是 [Artificial Analysis 在 iPhone 17 Pro 上的實測](https://artificialanalysis.ai/hardware-inference-stack/mobile-phones)：llama.cpp、Q4_K_M、1,024 tokens 輸入，2026-12-24 從頁面資料取出。綜合分是五項英文為主的測驗平均（16K 上限、開啟推論），由頁面分項換算。繁中 12 題是本機實測。
 
-| 模型 | 下載（GB） | 記憶體峰值（GB） | 生成（tok/s） | 綜合分 | 繁中 12 題：關推理 | 繁中 12 題：開推理 |
+| 模型 | 下載（GB） | 記憶體峰值（GB） | 生成（tok/s） | 綜合分 | 繁中 12 題：關推論 | 繁中 12 題：開推論 |
 |---|---:|---:|---:|---:|---:|---:|
 | Apple AFM 3 Core Advanced | 內建 | — | — | — | 9 | — |
 | **Gemma 4 E2B** | 3.1 | 3.6 | 36.7 | 52 | 7 | 未測 |
@@ -40,11 +40,11 @@ related: [apple-fm-cli-ab.md]
 | LFM3-1.7B | 1.1 | 1.5 | 53.3 | 69 | 3 | 7 |
 | MiniCPM5-2B | 1.6 | 1.8 | 40.1 | 63 | 4 | 5 |
 
-- **首選 Gemma 4 E2B。** 關閉推理就夠用，速度快，記憶體有餘裕；錯字修正和中英互譯都對。[授權](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF)為 Apache 2.0。
+- **首選 Gemma 4 E2B。** 關閉推論就夠用，速度快，記憶體有餘裕；錯字修正和中英互譯都對。[授權](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF)為 Apache 2.0。
 - **重品質選 Gemma 4 E4B。** 只多對一題，但記憶體多 2.1 GB、速度慢 44%。
-- **LFM3-1.7B 適合英文與工具呼叫。** 綜合分最高，但繁中要開推理才堪用：中位數 1,538 tokens，以 53 tok/s 換算約等 29 秒。它把「下禮拜二」譯成 Thursday，兩種模式都錯。年營收達 1,000 萬美元的公司[商用須另外取得授權](https://docs.liquid.ai/lfm/help/model-license)。
-- **不建議 MiniCPM5-2B 做繁中。** 會冒出「軟件」，開推理後甚至整句變簡體。
-- **Qwen3.5-4B 不要開推理。** 本機有一題寫滿 6,000 tokens 還沒結束，因此中止；Artificial Analysis 也有 31% 的回答撞到 16K 上限。
+- **LFM3-1.7B 適合英文與工具呼叫。** 綜合分最高，但繁中要開推論才堪用：中位數 1,538 tokens，以 53 tok/s 換算約等 29 秒。它把「下禮拜二」譯成 Thursday，兩種模式都錯。年營收達 1,000 萬美元的公司[商用須另外取得授權](https://docs.liquid.ai/lfm/help/model-license)。
+- **不建議 MiniCPM5-2B 做繁中。** 會冒出「軟件」，開推論後甚至整句變簡體。
+- **Qwen3.5-4B 不要開推論。** 本機有一題寫滿 6,000 tokens 還沒結束，因此中止；Artificial Analysis 也有 31% 的回答撞到 16K 上限。
 
 **Gemma 4 E2B 還有更省記憶體的跑法。** 另一組 [17 Pro 測試](https://github.com/john-rocky/apple-silicon-llm-bench/blob/main/docs/results-iphone.md)用 Google 的 LiteRT-LM，達 61.1 tok/s、497 MB；同場 llama.cpp 為 38.8 tok/s。要體驗這條路徑，裝 Google AI Edge Gallery。
 
@@ -64,7 +64,7 @@ related: [apple-fm-cli-ab.md]
 | 自己文件的問答 | 可試，要核對原文 | LM Playground 有文件檢索；「信中沒提到」這題多數模型答對 |
 | 從訊息抽出行事曆事件 | 要人工確認 | 開源模型沒有一個全對；常漏店名，也會算錯「下週三」 |
 | 判斷通知是否緊急 | 不要全自動 | E2B 漏掉信用卡盜刷警示 |
-| 比價、計算 | 不適合 | 關推理時全部算錯，Apple 也錯；改用計算機 |
+| 比價、計算 | 不適合 | 關推論時全部算錯，Apple 也錯；改用計算機 |
 | 查事實、新聞、醫療或法律結論 | 不適合 | 小模型知識少又會編造；需搭配搜尋 |
 | 長文件、寫程式、多步驟代理 | 不適合 | 受記憶體、發熱與電量限制；交給 Mac 或雲端 |
 
@@ -87,7 +87,7 @@ related: [apple-fm-cli-ab.md]
 
 ### TestFlight 實驗
 
-[LocalFrontier](https://github.com/ThinkOffApp/tensorfold-iphone) 有[公開測試版](https://testflight.apple.com/join/MCC1FrCA)，能在手機上跑 Qwen4-35B-A3B，做法是從儲存空間串流專家權重。代價是下載約 47 GB、另需約 9 GB 輔助檔，問答合計只有 4,096 tokens。作者測過 iPhone Duo、16 Pro Max 和 18 Pro，**沒有 17 Pro 數據**。
+[LocalFrontier](https://github.com/ThinkOffApp/tensorfold-iphone) 有[公開測試版](https://testflight.apple.com/join/MCC1FrCA)，能在手機上跑 Qwen4-35B-A3B，做法是從儲存空間串流專家權重。代價是下載約 47 GB、另需約 9 GB 輔助檔，問答合計只有 4,096 tokens。作者測過 iPhone Duo、16 Pro Max 和 18 Pro，**沒有 17 Pro 資料**。
 
 ### 側載 IPA（最後才考慮）
 
@@ -104,7 +104,7 @@ related: [apple-fm-cli-ab.md]
 5. 把捷徑指定給動作按鈕或「背面輕點」。
 6. 開飛航模式再跑一次，確認真的離線。
 
-**捷徑會比在 App 裡慢。** [PocketPal 的捷徑程式碼](https://github.com/a-ghorbani/pocketpal-ai/blob/main/ios/PocketPal/AppIntents/LlamaInferenceEngine.swift)固定只用 CPU、關閉推理、context 最多 4,096、預設輸出 1,024 tokens。上表的速度是 GPU 數據，不適用於捷徑；這也是首選看「關推理」成績的原因。
+**捷徑會比在 App 裡慢。** [PocketPal 的捷徑程式碼](https://github.com/a-ghorbani/pocketpal-ai/blob/main/ios/PocketPal/AppIntents/LlamaInferenceEngine.swift)固定只用 CPU、關閉推論、context 最多 4,096、預設輸出 1,024 tokens。上表的速度是 GPU 資料，不適用於捷徑；這也是首選看「關推論」成績的原因。
 
 ## 本機實測範圍
 

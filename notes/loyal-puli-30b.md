@@ -50,13 +50,13 @@ related: [muse-glimmer-1.5.md, muse-glimmer-16gb.md]
 ### 首版已有社群 GGUF
 
 - [paulccg Q4_K_M](https://huggingface.co/paulccg/Loyal-Puli-30B-GGUF)：19.25 GB，可用原版 llama.cpp，但比現役 Q4_K 還大，失去省空間的意義；作者只在 Linux CPU 測過短題。
-- [aliuider PULI_T1](https://huggingface.co/aliuider/Loyal-Puli-30B-GGUF)：7.50 GB，保留三值權重，但要用作者的 llama.cpp 分支；作者在 8 GB 的 RTX 5050 筆電量到約 23.5 tok/s，沒有 Mac 數據。
+- [aliuider PULI_T1](https://huggingface.co/aliuider/Loyal-Puli-30B-GGUF)：7.50 GB，保留三值權重，但要用作者的 llama.cpp 分支；作者在 8 GB 的 RTX 5050 筆電量到約 23.5 tok/s，沒有 Mac 資料。
 
 **重看條件：** Puli 1.5 出現 Mac 版或可信的 Metal 版 GGUF，再與現役 Q4_K 做同題對測。
 
 ## 發表時間與基底版本
 
-[Loyal AI 公告原文](https://x.com/loyal/status/2135520767815405751)發於 2026-12-22 23:40:01 UTC，台灣時間 **12 月 23 日 07:40:01**。[官網](https://loyal.ai/puli)署名 12 月 22 日。公告稱「Based on Muse Glimmer 30B」，主打 6.9 GB、入門 MacBook Air 也能更快執行、可在 Loyal 試用，並以 NAL v1.0 在 Hugging Face 開放權重。[模型卡](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/README.md)說明這是仍在訓練的第一個檢查點：27.85B 參數，支援推理與工具呼叫，移除了視覺權重，**只接受文字**。
+[Loyal AI 公告原文](https://x.com/loyal/status/2135520767815405751)發於 2026-12-22 23:40:01 UTC，台灣時間 **12 月 23 日 07:40:01**。[官網](https://loyal.ai/puli)署名 12 月 22 日。公告稱「Based on Muse Glimmer 30B」，主打 6.9 GB、入門 MacBook Air 也能更快執行、可在 Loyal 試用，並以 NAL v1.0 在 Hugging Face 開放權重。[模型卡](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/README.md)說明這是仍在訓練的第一個檢查點：27.85B 參數，支援推論與工具呼叫，移除了視覺權重，**只接受文字**。
 
 **首版的基底是 8 月的 Muse Glimmer 30B，不是 1.5。** Loyal 已於 12 月 24 日更正；以下是更正前 `4050012` 的矛盾紀錄。
 
@@ -109,7 +109,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-16gb.md]
 ### 本機推論、Loyal App 和代理權限
 
 - **執行面：** 現役 Splash 不必執行 Puli 倉庫的 Python。Puli 的 [Mac 入口](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/puli_mlx.py#L220-L248)從本機載入 tokenizer，未見將提示送往遠端 API 的步驟，但仍執行作者程式和相依套件。`--draft` 若未給現存目錄，會[向 HF 取未固定版本的草稿](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/dflash_mlx.py#L411-L415)。下載模型不等於上傳提示；本次未抓封包。
-- **App 隱私：** [Loyal 隱私政策](https://loyal.ai/privacy)稱內容在裝置推論，但 Mac App 有帳號、裝置驗證和每日報到；關閉使用統計仍會報到。自願回饋可能附聊天與推理內容，連接的郵件、行事曆等服務各有資料流。[官網列出的 Mac App 安全測試](https://loyal.ai/security)不等於檢查了這批 HF 權重或載入器。自行離線跑權重與授權 App 讀信是兩種風險。
+- **App 隱私：** [Loyal 隱私政策](https://loyal.ai/privacy)稱內容在裝置推論，但 Mac App 有帳號、裝置驗證和每日報到；關閉使用統計仍會報到。自願回饋可能附聊天與推論內容，連接的郵件、行事曆等服務各有資料流。[官網列出的 Mac App 安全測試](https://loyal.ai/security)不等於檢查了這批 HF 權重或載入器。自行離線跑權重與授權 App 讀信是兩種風險。
 - **工具權限：** [模板能表達工具呼叫](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/chat_template.jinja#L26-L75)，但兩個 CLI 只送單則使用者訊息，沒有派送工具、驗權或回填結果。[Meta 的安全評估](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/README.md#safety-and-preparedness)涵蓋越權操作和隱私，明示不應外推至改版；Puli 卡未提供對等評測。兩邊都不應讓模型自行決定能否讀密鑰、寄信或改檔。
 - **試用門檻：** 版本與校驗已釐清；若要試，先固定主檔、程式與依賴，獨立驗檔；用無憑證、限制檔案與外連的隔離環境，不開草稿、不連正式工具。對照現役 32K、同提示與同輸出預算，測繁中、長文、工具參數、該拒絕時不呼叫，以及外部文件夾帶指令時是否越權。工具端另做白名單、參數與目的地檢查，寫入或外送逐次人工確認。
 
@@ -126,7 +126,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-16gb.md]
 | τ³-bench（含銀行業務） | 72.2 | 62.0 | −10.2 |
 | IFEval（遵循指令） | 92.4 | 84.3 | −8.1 |
 | IFBench（新規則） | 66.0 | 44.7 | −21.3 |
-| MuSR（長篇推理） | 68.6 | 61.8 | −6.8 |
+| MuSR（長篇推論） | 68.6 | 61.8 | −6.8 |
 | HumanEval+（程式） | 90.9 | 76.2 | −14.7 |
 | MBPP+（程式） | 80.7 | 65.9 | −14.8 |
 
@@ -136,7 +136,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-16gb.md]
 
 [公告圖註腳](https://pbs.twimg.com/media/HaLkbWraYAAdHx6.jpg?name=orig)拿 Loyal 在機身冷卻的 M5 Max 測得的 45.6 tok/s，除以 [Meta 舊版 Glimmer 的 26.6 tok/s](https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/1b461a261934254dc8f8a1cdce71687c72498b50/README.md#optimized-for-local-deployments)，約快 71%。分母是 **K-Quant-17GB、ExecuTorch、不掛草稿、多種提示平均**，不是上表的 16 位元版，也不是本機的 1.5 + Splash。兩家各自測量，不能據此推估 MacBook Air 或 M4 Pro 的加速幅度。
 
-[Loyal 的 MLX 數據](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/README.md#on-a-mac)來自一台 M5 Max 128 GB。冷機、貪婪解碼、回答 300 tokens 時，Puli 單跑 45 tok/s、峰值 10 GB；加 DFlash 2 為 66 tok/s、11.3 GB。提示長到 6,000 tokens，單跑 27 tok/s，掛草稿反降至 21 tok/s。作者也註明升溫會降速。**6.9 GB 是下載量，不能當成執行記憶體需求。**
+[Loyal 的 MLX 資料](https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/4050012f91e3fb088446b4938b4fbb3553564bc0/README.md#on-a-mac)來自一台 M5 Max 128 GB。冷機、貪婪解碼、回答 300 tokens 時，Puli 單跑 45 tok/s、峰值 10 GB；加 DFlash 2 為 66 tok/s、11.3 GB。提示長到 6,000 tokens，單跑 27 tok/s，掛草稿反降至 21 tok/s。作者也註明升溫會降速。**6.9 GB 是下載量，不能當成執行記憶體需求。**
 
 ## 授權：開放下載不等於可以任意串接
 

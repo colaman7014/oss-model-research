@@ -11,11 +11,11 @@ related: [muse-glimmer-1.5.md, swift-qwen4-35b-a3b.md]
 
 **不取代 Qwen4 或 Muse。** 2.6-bit 版在本機跑得動,較難程式題 11/11 全對,但同題總時間是 Muse 的 4.7 倍,而且要獨占整台機器。值得留作「難題慢慢想」的選項,不適合日常。
 
-Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數、每 token 約 6.7B 啟用的 MoE,1M context,輸入文字＋圖片(模型卡無影片),reasoning 只有 low／high／max、預設 high、**不能關**。授權是 Mistral 5 Ecosystem Open-Weight(MIT 衍生):模型代管或年營收超過 10 億美元要另簽協議——是 Glimmer 1.5 與 Qwen4-35B-A3B(皆 Apache-2.0)之外唯一有附加條款的。除下一節外都是社群與原廠數據;本機現役組合見 [Muse Glimmer 1.5](muse-glimmer-1.5.md) 與 [Swift-Qwen4](swift-qwen4-35b-a3b.md)。
+Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數、每 token 約 6.7B 啟用的 MoE,1M context,輸入文字＋圖片(模型卡無影片),reasoning 只有 low／high／max、預設 high、**不能關**。授權是 Mistral 5 Ecosystem Open-Weight(MIT 衍生):模型代管或年營收超過 10 億美元要另簽協議——是 Glimmer 1.5 與 Qwen4-35B-A3B(皆 Apache-2.0)之外唯一有附加條款的。除下一節外都是社群與原廠資料;本機現役組合見 [Muse Glimmer 1.5](muse-glimmer-1.5.md) 與 [Swift-Qwen4](swift-qwen4-35b-a3b.md)。
 
 ## 本機實測:Q2.5 對現役 Qwen4 與 Muse
 
-2026-12-24,M4 Pro 16 核 GPU、48 GiB。Mistral 用 [OXIL 0.2.7](https://github.com/zach0028/oxil/releases/tag/v0.2.7) 跑 [Q2.5-FITQ-MTP](https://huggingface.co/oxil-engine/NemoChonk-Nano-95B-A7B-OXIL-Q2.5-FITQ-MTP)(專家平均 2.60 bit,34.94 GiB),TQ4 KV、內建 MTP、單請求。Qwen4(zhTW oQ4e)與 Muse(INT4 Q4_K)是現役 Splash 1.9.1 服務。三者用同一批題目與評分程式;Muse 沿用[當天早上的成績](muse-glimmer-1.5-gsq-rco.md#本機實測)。[彙整數據](../sources/mistral-5-nano-q2.5-m4pro-benchmark.json)。
+2026-12-24,M4 Pro 16 核 GPU、48 GiB。Mistral 用 [OXIL 0.2.7](https://github.com/zach0028/oxil/releases/tag/v0.2.7) 跑 [Q2.5-FITQ-MTP](https://huggingface.co/oxil-engine/NemoChonk-Nano-95B-A7B-OXIL-Q2.5-FITQ-MTP)(專家平均 2.60 bit,34.94 GiB),TQ4 KV、內建 MTP、單請求。Qwen4(zhTW oQ4e)與 Muse(INT4 Q4_K)是現役 Splash 1.9.1 服務。三者用同一批題目與評分程式;Muse 沿用[當天早上的成績](muse-glimmer-1.5-gsq-rco.md#本機實測)。[彙整資料](../sources/mistral-5-nano-q2.5-m4pro-benchmark.json)。
 
 | 品質(`low`) | Mistral 5 | Qwen4 | Muse |
 |---|---:|---:|---:|
@@ -71,7 +71,7 @@ Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數�
 
 Glimmer 與 Qwen4 的同機對測另有一篇 48 GB M5 Pro Mac mini([Halfpenny Mac](https://halfpennymac.com/muse-glimmer-15-vs-qwen4-35b-48gb-mac-mini-benchmark),2026-12-20):HumanEval Swift 146/158 對 133/158、Python 160 對 152;MMLU-Pro 開低思考 418 對 423、AIME 2025 high 26 對 25 皆打平;但 Splash 上 Glimmer 寫碼 75 tok/s 對 Qwen4 187、prefill 約 660 對約 2,680,記憶體 17–18 GB 對 29–30 GB。**結論與本機 Bot 對測一致:Glimmer 拿程式品質與記憶體,Glimmer 之外的速度與繁中靠 Qwen4。**
 
-## 纸面分數與 token 軸
+## 紙面分數與 token 軸
 
 | 指標 | Glimmer 1.5 | Qwen4-35B-A3B | Mistral 5 Nano | 來源 |
 |---|---:|---:|---:|---|
@@ -86,20 +86,20 @@ Qwen4 的 token 軸是它的暗價:同批工作輸出量是 Glimmer 的約 3 倍
 
 ## 機層建議與 X 上的單點回報
 
-[al-engr(64 GB,chip decides)](https://al-engr.com/64gb-mac-local-inference.html) 彙整他人跑數:M4 Pro 上 Glimmer prefill 113–127、Nano 345–375、Qwen4 796–839 tok/s;decode 22–46／42–52／66–75。**M4 Pro(本機機層)日常代理選 Qwen4——代理大部分時間在讀,不是寫。** M5 Max 選 Glimmer;Nano「纸面最高、速度居中、吃掉整台 Mac、還是預覽版加授權條款」。
+[al-engr(64 GB,chip decides)](https://al-engr.com/64gb-mac-local-inference.html) 彙整他人跑數:M4 Pro 上 Glimmer prefill 113–127、Nano 345–375、Qwen4 796–839 tok/s;decode 22–46／42–52／66–75。**M4 Pro(本機機層)日常代理選 Qwen4——代理大部分時間在讀,不是寫。** M5 Max 選 Glimmer;Nano「紙面最高、速度居中、吃掉整台 Mac、還是預覽版加授權條款」。
 
 單點回報方向一致:[TipOfTheSpear(M5 Max 650 題)](https://x.com/TipOfTheSpear/status/2134681373827109196) Glimmer tool-call 100% 對 97.5%、盲評寫作 8.74 對 7.33,但 Qwen4 總分 95.5 對 89.6,仍留 Qwen4 當 daily;[ChrisRackauckas](https://x.com/ChrisRackauckas/status/2134285612471779493) 說 Nano 在數值求解器 code review 上「absolutely smoked」Glimmer;[@redStapler_twit](https://x.com/redStapler_twit/status/2134288438631526744) 測 Glimmer 只用 Qwen4 約 30% 的 tokens、抓蟲強但 web／3D 弱。[mykola 的 RTX 5090 同引擎測](https://www.mykolaaleksandrov.dev/posts/2026/12/glimmer-nano-vs-qwen4-flash-next)更直接:速度排序就是「能不能整模型進卡」的排序(Qwen4 554、Glimmer 406、Nano 256 tok/s decode);Nano 800K context 冷打 112.5 s、prefix cache 命中後 4.15 s——快取比任何量化選擇都值。
 
 ## 風險與不確定
 
-- **預覽版**:Mistral 自稱後續會改;分数與行為都可能移。
+- **預覽版**:Mistral 自稱後續會改;分數與行為都可能移。
 - **thinking 不能關**:最簡問題也先想一段;aiview 300 題裡 Nano 有 32 題想到耗盡輸出額度。
 - **MTP 附屬模型看引擎**:aiview 的 llama.cpp 版上 Nano 帶 MTP 反而 72→26 tok/s;該文成績是不帶 MTP 跑的。oMLX 預設 `reasoning_effort: low` 不傳 `max` 會偷懶。
 - 繁中混簡體是 Qwen4 **官方量化**的毛病(55/60 題);本機現役的 `JJchih/…-zhTW-oQ4e` 就是補這一塊,三路表裡不代表本機配置。
 
 ## 判定
 
-社群共識不是「誰贏」,是分工:**Nano = 纸面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(写碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。本機實測支持這個分工:難題品質成立,代價是時間與整台機器的記憶體。不換掉現役任何一個。Splash 支援 Mistral 5([#1310](https://github.com/incoai/splash/issues/1310))後再重測。
+社群共識不是「誰贏」,是分工:**Nano = 紙面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(寫碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。本機實測支持這個分工:難題品質成立,代價是時間與整台機器的記憶體。不換掉現役任何一個。Splash 支援 Mistral 5([#1310](https://github.com/incoai/splash/issues/1310))後再重測。
 
 ## 來源
 

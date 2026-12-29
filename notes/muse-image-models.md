@@ -67,7 +67,7 @@ related: []
 
 ### 中文成績為何不只看一張榜
 
-[百度公開同表](https://github.com/baidu/ERNIE-Image#benchmark)中，ERNIE Turbo 取無提示改寫版本。兩個欄位衡量不同任務，不是臺灣繁體逐字命中率，也不是 Mac Q4 數據。
+[百度公開同表](https://github.com/baidu/ERNIE-Image#benchmark)中，ERNIE Turbo 取無提示改寫版本。兩個欄位衡量不同任務，不是臺灣繁體逐字命中率，也不是 Mac Q4 資料。
 
 | 模型 | OneIG-ZH Text | LongText-Bench-ZH |
 |---|---:|---:|

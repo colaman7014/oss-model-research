@@ -27,7 +27,7 @@ related: [swift-qwen4-35b-a3b.md, loyal-puli-30b.md, qwen4-muse-coexist.md]
 | 保留 98.8% 精度 | ⚠ 自測，平均掩蓋落差 | 九項平均 86.97% 對 88.01%；GPQA-Diamond 85.61% → 78.79%，IFEval 92.98% → 89.65% |
 | 平均勝 Qwen4-35B-A3B | ⚠ 自測，差距小 | 87.0% 對 86.4%；GPQA-Diamond 則是 78.8% 輸 87.1% |
 | 16 GB MacBook Air 102.1 tok/s | ⚠ 最佳情境 | M5、結構化輸出、加草稿模型；數學 80.5，不加草稿模型 44.4，純 CPU 17.3 |
-| 131K context 只要 6.3 GB | ⚠ 自測 | Fermion-KV compact 模式；6/6 needle 是檢索，不代表長文推理品質 |
+| 131K context 只要 6.3 GB | ⚠ 自測 | Fermion-KV compact 模式；6/6 needle 是檢索，不代表長文推論品質 |
 
 ## 使用限制
 

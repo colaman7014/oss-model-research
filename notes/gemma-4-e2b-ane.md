@@ -10,13 +10,13 @@ related: [iphone-17-pro-local-models.md, gemma-4-26b-splash.md, qwen4-splash192-
 
 # Gemma 4 E2B 跑在 Neural Engine：能否分擔 Qwen4 或 Muse 的工作？
 
-**可行，但只當省電的背景小模型，不取代 Qwen4 或 Muse。** 在 M4 Pro 上，Neural Engine（ANE）讀 16K 的速度是同模型 GPU 版的 3.1 倍、Qwen4 的 5.4 倍，摘要一份約 15K token 的文件只耗 GPU 版約 1/12 的電。弱點是推理、數字換算和程式：程式題 0/5。
+**可行，但只當省電的背景小模型，不取代 Qwen4 或 Muse。** 在 M4 Pro 上，Neural Engine（ANE）讀 16K 的速度是同模型 GPU 版的 3.1 倍、Qwen4 的 5.4 倍，摘要一份約 15K token 的文件只耗 GPU 版約 1/12 的電。弱點是推論、數字換算和程式：程式題 0/5。
 
-Google 發布，Apache-2.0，[LiteRT 版模型卡](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)。起點是 [@pratikg 的貼文](https://x.com/pratikg/status/2135544060802994353)（2026-12-23，[數據集](https://huggingface.co/datasets/pratikgx/gemma-4-e2b-coreai-m5-pro-mac-mini-bench)），技術來自 [Google 的 Core AI 後端](https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/)（2026-12-17）。
+Google 發布，Apache-2.0，[LiteRT 版模型卡](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)。起點是 [@pratikg 的貼文](https://x.com/pratikg/status/2135544060802994353)（2026-12-23，[資料集](https://huggingface.co/datasets/pratikgx/gemma-4-e2b-coreai-m5-pro-mac-mini-bench)），技術來自 [Google 的 Core AI 後端](https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/)（2026-12-17）。
 
 ## 速度與耗電
 
-2026-12-26，M4 Pro 16 核 GPU、48 GB、macOS 27.3，每格三次中位數。Qwen4 與 Muse 是 Splash 1.9.2 現役設定，含草稿模型；E2B 關閉 MTP。[彙整數據](../sources/gemma-4-e2b-ane-benchmark.json)。
+2026-12-26，M4 Pro 16 核 GPU、48 GB、macOS 27.3，每格三次中位數。Qwen4 與 Muse 是 Splash 1.9.2 現役設定，含草稿模型；E2B 關閉 MTP。[彙整資料](../sources/gemma-4-e2b-ane-benchmark.json)。
 
 | | E2B ANE | E2B GPU | Qwen4 35B | Muse 30B |
 |---|---:|---:|---:|---:|
@@ -28,7 +28,7 @@ Google 發布，Apache-2.0，[LiteRT 版模型卡](https://huggingface.co/litert
 | 約 15K 摘要，全程秒數 | **5.8** | 10.9 | 19.6 | 未測 |
 | 同上，耗電（J） | **25** | 312 | 440 | 未測 |
 
-- **省電屬實。** ANE 與 GPU 相差 12.5 倍，接近 Google 在同級 M4 Pro 上宣稱的 13.2 倍。這裡用 `macmon` 讀 CPU、GPU、ANE 功耗，沒有扣除閒置值，算法與 Google 不同。
+- **省電屬實。** ANE 與 GPU 相差 12.5 倍，接近 Google 在同級 M4 Pro 上宣稱的 13.2 倍。這裡用 `macmon` 讀 CPU、GPU、ANE 功耗，沒有扣除閒置值，演算法與 Google 不同。
 - **GPU 忙碌時照跑。** Qwen4 占用 GPU 時，ANE 讀 16K 為 4,565 tok/s、生成 44 tok/s，和 GPU 閒置時幾乎相同。沒有測 Qwen4 會不會因此變慢。
 - **MTP 只適合短上下文。** ANE 開 MTP 後，4K 以內生成快約三成，16K 沒差，31K 慢 22%。GPU 版從 4K 起就變慢。
 - **M4 Pro 的差距比貼文大。** 貼文用 M5 Pro，16K 時 ANE 是 GPU 的 1.47 倍，因為它的 GPU 快得多。
@@ -41,7 +41,7 @@ Google 發布，Apache-2.0，[LiteRT 版模型卡](https://huggingface.co/litert
 |---|---:|---:|---:|---:|---:|
 | 繁中長文（3） | 2 | 3 | 3 | 2 | 2 |
 | 新聞抽取與換算（2） | 0 | 0 | 0 | **2** | **2** |
-| 推理（6） | 1 | 3 | 2 | 5 | **6** |
+| 推論（6） | 1 | 3 | 2 | 5 | **6** |
 | 工具呼叫（2） | 2 | 2 | 2 | 2 | 2 |
 | 程式（5） | 0 | 0 | 0 | 2 | **5** |
 | 合計（18） | 5 | 8 | 7 | 13 | **17** |

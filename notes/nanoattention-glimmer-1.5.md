@@ -18,7 +18,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-gsq-rco.md]
 
 ## 本機實測
 
-2026-12-24，M4 Pro 16 核 GPU、48 GiB。兩邊收到完全相同的 token，溫度 0，單請求，無快取。nano 用和 Splash 相同的 BF16 草稿，載入時量化。[完整數據](../sources/nanoattention-0.3.91-benchmark.json)。
+2026-12-24，M4 Pro 16 核 GPU、48 GiB。兩邊收到完全相同的 token，溫度 0，單請求，無快取。nano 用和 Splash 相同的 BF16 草稿，載入時量化。[完整資料](../sources/nanoattention-0.3.91-benchmark.json)。
 
 | 生成 tok/s | Splash 1.9.1 | nano | 差異 |
 |---|---:|---:|---:|

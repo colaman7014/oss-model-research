@@ -16,7 +16,7 @@ Google 發布，2026-04-02，Apache-2.0。總參數 25.2B、每 token 啟用 3.8
 
 ## 本機實測
 
-2026-12-24，M4 Pro 16 核 GPU、48 GiB。Gemma 用 [Splash PR #1163](https://github.com/incoai/splash/pull/1163) 的 `bef8273f` 加本機修補，權重是 [Jundot oQ4e-mtp](https://huggingface.co/Jundot/gemma-4-26B-A4B-it-oQ4e-mtp)，單請求、128K。Qwen4 與 Muse 沿用[同日同題的成績](mistral-5-nano.md#本機實測q25-對現役-qwen4-與-muse)，沒有重跑。[彙整數據](../sources/gemma-4-26b-dflash2-benchmark.json)。
+2026-12-24，M4 Pro 16 核 GPU、48 GiB。Gemma 用 [Splash PR #1163](https://github.com/incoai/splash/pull/1163) 的 `bef8273f` 加本機修補，權重是 [Jundot oQ4e-mtp](https://huggingface.co/Jundot/gemma-4-26B-A4B-it-oQ4e-mtp)，單請求、128K。Qwen4 與 Muse 沿用[同日同題的成績](mistral-5-nano.md#本機實測q25-對現役-qwen4-與-muse)，沒有重跑。[彙整資料](../sources/gemma-4-26b-dflash2-benchmark.json)。
 
 | 答對題數（放寬格式） | Gemma 開思考 | Gemma 關思考 | Qwen4 | Muse |
 |---|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ Google 發布，2026-04-02，Apache-2.0。總參數 25.2B、每 token 啟用 3.8
 | 同上，每題平均輸出 tokens | 13,309 | 7,554 | **1,451** |
 | 1,165 列流水帳，首 token（秒） | 51 | **39** | 47 |
 
-- **思考只有開和關，沒有 `low`。** 溫度 0 時，基本程式題 3 題、客觀題 4 題、計算題 4 題都用完輸出額度仍沒作答，部分是重複同一段推理。這些題的上限是 1,024 到 4,096 tokens，三個模型相同。較難程式題上限 24,000，沒有題目被截斷，比較不受這點影響。
+- **思考只有開和關，沒有 `low`。** 溫度 0 時，基本程式題 3 題、客觀題 4 題、計算題 4 題都用完輸出額度仍沒作答，部分是重複同一段推論。這些題的上限是 1,024 到 4,096 tokens，三個模型相同。較難程式題上限 24,000，沒有題目被截斷，比較不受這點影響。
 - **不是草稿造成的。** 不掛草稿時，基本程式題同樣 0/3，也同樣重複。
 - **不守輸出格式。** 計算題嚴格計分只有 16/40（Qwen4 32、Muse 40），多半是多包一層程式碼框。
 - **長輸入與圖片不穩。** 流水帳開思考三次都沒答完，關思考答錯。看圖題開思考時陷入重複，關思考才有回答。

@@ -14,7 +14,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-ternary.md, qwen4-muse-coexist.m
 
 ## 本機實測
 
-2026-12-24，M4 Pro 16 核 GPU、48 GiB。兩邊都是 Splash 1.9.1、128K、單請求、INT8 KV、Meta INT4 視覺檔、BF16 DFlash2 草稿，開啟 Neural Engine。官方版直接用現役 `:8081`，IQ3_XXS 另開 `:8091`。[彙整數據](../sources/muse-glimmer-1.5-gsq-rco-benchmark.json)；逐題回答與評分程式在 `~/Models/Muse-Glimmer-1.5-30B-GSQ-RCO/bench/`，以 `clean.jsonl` 為準。
+2026-12-24，M4 Pro 16 核 GPU、48 GiB。兩邊都是 Splash 1.9.1、128K、單請求、INT8 KV、Meta INT4 視覺檔、BF16 DFlash2 草稿，開啟 Neural Engine。官方版直接用現役 `:8081`，IQ3_XXS 另開 `:8091`。[彙整資料](../sources/muse-glimmer-1.5-gsq-rco-benchmark.json)；逐題回答與評分程式在 `~/Models/Muse-Glimmer-1.5-30B-GSQ-RCO/bench/`，以 `clean.jsonl` 為準。
 
 | 效能 | Q4_K | IQ3_XXS | 差異 |
 |---|---:|---:|---:|
@@ -27,7 +27,7 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-ternary.md, qwen4-muse-coexist.m
 | 品質 | Q4_K | IQ3_XXS |
 |---|---:|---:|
 | [既有 68 題](muse-glimmer-1.5-ternary.md#本機實測hybrid-對現役-q4_k)（溫度 0） | 68/68 | 67/68 |
-| [五題較難程式題](muse-glimmer-1.5.md#推理強度與長上下文當-subagent-用什麼設定)各三次（`low`、預設取樣） | 13/15 | 9/15 |
+| [五題較難程式題](muse-glimmer-1.5.md#推論強度與長上下文當-subagent-用什麼設定)各三次（`low`、預設取樣） | 13/15 | 9/15 |
 | 繁中長文明顯重複（三題各三次、預設取樣） | 0/9 | 2/9 |
 
 - **慢在解碼。** Splash 啟動時量到的單步成本，驗證 8 列為 106 對 170 ms，2 列為 75 對 129 ms。預填靠 Neural Engine 分擔，所以幾乎沒差。
@@ -60,6 +60,6 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-ternary.md, qwen4-muse-coexist.m
 
 決定重測時執行 `retest_1342.py run`（在上述 `bench/` 目錄）：下載新版 Splash 到獨立目錄和 12.6 GB 權重，不升級現役服務。啟動到彙整的短流程已用 Q4_K 權重試過，完整重測尚未跑過。
 
-若改用其他方式重測，不要讓候選服務繞過 `:8080`／`:8081` 的切換前端。本次第一輪與 Qwen4 同時載入，GPU 記憶體不足，Qwen4 引擎停了兩次、兩個請求失敗。受干擾的數據已作廢重跑；`drive.py` 會在現役服務收到請求時中止候選測試並釋放權重。
+若改用其他方式重測，不要讓候選服務繞過 `:8080`／`:8081` 的切換前端。本次第一輪與 Qwen4 同時載入，GPU 記憶體不足，Qwen4 引擎停了兩次、兩個請求失敗。受干擾的資料已作廢重跑；`drive.py` 會在現役服務收到請求時中止候選測試並釋放權重。
 
 權重測後已刪除。重跑需重新下載 `910b6e2` 版，SHA-256 為 `744d7b43e7b256047920671588dc3e6ad6fb23b99f5cc68e512cfc856c620762`。

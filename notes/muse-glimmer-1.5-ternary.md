@@ -14,7 +14,7 @@ related: [muse-glimmer-1.5.md, loyal-puli-30b.md]
 
 ## 本機實測：Hybrid 對現役 Q4_K
 
-2026-12-23，M4 Pro 16 核 GPU、48 GiB，兩邊都是 Splash 1.9.1、32K、單請求、INT8 KV、官方 `mmproj` 與 DFlash2，溫度 0、`low`、無快取命中。官方版直接用現役 `:8081`，混合版另開 `:8091`，依 A-B-A-B 執行，切換前釋放另一邊權重。[彙整數據](../sources/muse-glimmer-1.5-hybrid-pq2_0-benchmark.json)；題目、逐題回答與評分程式在 `~/Models/Muse-Glimmer-1.5-30B-HCHs-hybrid/bench/`。
+2026-12-23，M4 Pro 16 核 GPU、48 GiB，兩邊都是 Splash 1.9.1、32K、單請求、INT8 KV、官方 `mmproj` 與 DFlash2，溫度 0、`low`、無快取命中。官方版直接用現役 `:8081`，混合版另開 `:8091`，依 A-B-A-B 執行，切換前釋放另一邊權重。[彙整資料](../sources/muse-glimmer-1.5-hybrid-pq2_0-benchmark.json)；題目、逐題回答與評分程式在 `~/Models/Muse-Glimmer-1.5-30B-HCHs-hybrid/bench/`。
 
 | 答對題數 | 官方 Q4_K | Hybrid PQ2_0 |
 |---|---:|---:|

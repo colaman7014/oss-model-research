@@ -19,7 +19,7 @@ related: [muse-glimmer-16gb.md, nanoattention-glimmer-1.5.md, muse-glimmer-1.5-g
 
 ### 交錯三輪，每輪 21 題
 
-每輪重啟隔離的 8095，離線、128K、單請求、溫度 0、low、串流。依序為 A B C D、D C B A、C D A B。生成速率取引擎逐題 tok/s 算術平均。短題為引述數字 2、推理 6、工具 2。時間為秒，整套為各題端到端時間加總後取三輪平均，排除啟動及外部評分。各組生成長度不同，總時間也受截斷影響。
+每輪重啟隔離的 8095，離線、128K、單請求、溫度 0、low、串流。依序為 A B C D、D C B A、C D A B。生成速率取引擎逐題 tok/s 算術平均。短題為引述數字 2、推論 6、工具 2。時間為秒，整套為各題端到端時間加總後取三輪平均，排除啟動及外部評分。各組生成長度不同，總時間也受截斷影響。
 
 | 設定 | 啟動 | 繁中 | 程式 | 短題首包／可見／完成 | 整套 | 引擎峰值 GiB | 通過 |
 |---|---:|---:|---:|---|---:|---:|---:|
@@ -28,7 +28,7 @@ related: [muse-glimmer-16gb.md, nanoattention-glimmer-1.5.md, muse-glimmer-1.5-g
 | C `--verify-rows all` | 31.0 | 19.55 | 37.07 | 2.65／7.06／7.91 | 694.71 | 19.44 | 57/63 |
 | D INT4 草稿＋純文字 | 30.3 | 23.83 | 38.57 | 2.56／7.00／7.80 | 668.17 | 17.76 | 63/63 |
 
-首包計入推理，工具只有呼叫時可見時間沿用首包。1,165 筆流水帳實際輸入 34,970 tokens。暖測同內容同 cache salt，命中 34,944 tokens。追問改了開頭，34,983 tokens 全部重算。長文件應盡量固定前綴，變動問題放最後，此排列的加速幅度尚未測。
+首包計入推論，工具只有呼叫時可見時間沿用首包。1,165 筆流水帳實際輸入 34,970 tokens。暖測同內容同 cache salt，命中 34,944 tokens。追問改了開頭，34,983 tokens 全部重算。長文件應盡量固定前綴，變動問題放最後，此排列的加速幅度尚未測。
 
 | 組別 | 冷首包／正文／完成 | 暖首包／正文／完成 | 改開頭追問首包／正文／完成 |
 |---|---|---|---|
@@ -89,7 +89,7 @@ related: [muse-glimmer-16gb.md, nanoattention-glimmer-1.5.md, muse-glimmer-1.5-g
 
 保留 Muse 權重再恢復 Qwen4，約 7.5 秒後 macOS 記憶體壓力升為警告。保護機制在 85 毫秒內釋放 Muse，Qwen4 完成回答，系統恢復正常。全程 377 次取樣，Swap 已用 2,542.19 MiB 未變，換入／換出都沒有新增。兩邊都整份載入時應按模型批次處理；要同時常駐，改讓 Qwen4 串流專家，見[同時常駐實測](qwen4-muse-coexist.md)。本次未部署路由或修改 Bot。原始事件與回答：`~/Models/Muse-Glimmer-1.5-30B/splash-1.9.0/dual-8KyTTv/`。
 
-## 推理強度與長上下文：當 subagent 用什麼設定
+## 推論強度與長上下文：當 subagent 用什麼設定
 
 2026-12-23，Splash 1.9.1，五題有隱藏測試的 Python 題（運算式求值、排程、TTL 快取、CSV、三方合併），預設取樣、輸出上限 24,000。全部測試通過才算對。[題目、測試與逐次結果](../sources/muse-glimmer-1.5-effort-long-context.json)。
 
@@ -113,7 +113,7 @@ related: [muse-glimmer-16gb.md, nanoattention-glimmer-1.5.md, muse-glimmer-1.5-g
 
 ## Splash 1.9.0 本機實測
 
-M4 Pro 16 核 GPU，32K、文字、單請求、INT8 KV、BF16 啟用值、自動 Neural Engine 預填。沿用前次題目、輸出上限、溫度 0 與 `reasoning_effort=low`。先完成 20 次請求；繁中三題有兩題重用 160 tokens，另以每題獨立 `cache_salt` 重測三題。下表新版數據均為零快取命中。舊版成績引用下方各節，非同日重跑。
+M4 Pro 16 核 GPU，32K、文字、單請求、INT8 KV、BF16 啟用值、自動 Neural Engine 預填。沿用前次題目、輸出上限、溫度 0 與 `reasoning_effort=low`。先完成 20 次請求；繁中三題有兩題重用 160 tokens，另以每題獨立 `cache_salt` 重測三題。下表新版資料均為零快取命中。舊版成績引用下方各節，非同日重跑。
 
 | 配置 | 繁中 tok/s | 首 token（秒） | Python 三題（秒） | 1,165 列流水帳（秒） |
 |---|---:|---:|---:|---:|
@@ -180,7 +180,7 @@ splash serve --model meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K \
 - Muse LoRA 排序正確，但用 `DBEAC`、`AEDBC` 代替題目指定的中文字。單題不足以推論 LoRA 普遍降低指令遵循度。
 - b13509 搭配 Meta DFlash-2，上限 15。開關草稿後原版及 LoRA **各自九題的最終文字與輸出 token 數都相同**。伺服器確認原版採用 2693/6240、LoRA 採用 2648/6885 個草稿 tokens。結果僅適用於此次確定性解碼，不代表其他取樣設定必然一致。
 - 新聞改寫另評，不算進八題。六組皆符合兩行與字數限制，保留來源、試辦範圍、12 分鐘與 9 分鐘、缺乏對照路線，未宣稱增班造成改善。GGUF 四組多了「資料限制待釐清」，不如 MLX 和 Qwen 精簡。
-- 本機 `~/Models/Muse-Glimmer-1.5-30B/quality-20261219/` 保存 `questions.json`、六份回答及兩份草稿計時摘要。這是小型工作樣本，不涵蓋實際程式開發、長上下文、拒答率或高推理強度。
+- 本機 `~/Models/Muse-Glimmer-1.5-30B/quality-20261219/` 保存 `questions.json`、六份回答及兩份草稿計時摘要。這是小型工作樣本，不涵蓋實際程式開發、長上下文、拒答率或高推論強度。
 
 ## 長上下文與 Python 開發補測
 
@@ -221,7 +221,7 @@ M4 Pro 48 GiB，oMLX 0.8.7 內建 CLI，僅本機、需 API 金鑰、不掛外�
 | [vanch007 無審查版](https://huggingface.co/vanch007/Muse-Glimmer-1.5-30B-Uncensored-oQ4e/tree/83e624e15d18f397a88a4872a3d4dd71c626eb5c) | 14.65 | 1.95 秒 | 107.96 秒 | 173.85 秒 |
 | 原版＋[Meta DFlash-2 草稿](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant/tree/f8417c127ef82fd30337acd210ea2a89c9f9f65c) | 17.02 | 1.90 秒 | 59.10 秒 | 167.80 秒 |
 
-三組客觀題均 8/8、程式隱藏案例均 321/321、流水帳三筆檢索和兩項跨段推理均正確。未測 oMLX 的 64K、視覺或拒答率。無審查版來自 OpenUncensored，不是前次的 AtomicChat LoRA。DFlash-2 使用原版，不是無審查版。草稿載入時量化為 4-bit、group 64，自適應驗證；17 次記錄合計採用 4,252/4,921 個草稿 tokens。相對未掛草稿的原版，程式三題省約 51% 時間，但答案不是逐字相同：三篇文章、新聞與兩份程式有差異。程式耗時也受答案長度影響。
+三組客觀題均 8/8、程式隱藏案例均 321/321、流水帳三筆檢索和兩項跨段推論均正確。未測 oMLX 的 64K、視覺或拒答率。無審查版來自 OpenUncensored，不是前次的 AtomicChat LoRA。DFlash-2 使用原版，不是無審查版。草稿載入時量化為 4-bit、group 64，自適應驗證；17 次記錄合計採用 4,252/4,921 個草稿 tokens。相對未掛草稿的原版，程式三題省約 51% 時間，但答案不是逐字相同：三篇文章、新聞與兩份程式有差異。程式耗時也受答案長度影響。
 
 [官方 DMG](https://github.com/jundot/omlx/releases/tag/v0.8.7) 已驗 SHA-256、Apple 簽章及公證。三倉固定 revision，11 個 Safetensors 均驗 SHA-256、資料邊界與型別，兩個主模型的 2,272 個張量名稱、形狀與型別相符。Hugging Face 原版和草稿掃描完成，無列出問題；vanch007 當時未完成，不視為掃描通過。這些檢查不保證權重沒有後門。
 
@@ -260,7 +260,7 @@ curl -fsS -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8080/v1/m
 
 ## 推論設定
 
-- **取樣與推理強度：**[Meta 建議](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/916bf4e6737f6e99751310a7d4c569f21da516aa/README.md#best-practices) `temperature=1.0`、`top_p=0.95`、`top_k=64`。`reasoning_effort` 可選 `low`、`medium`、`high`、`xhigh`，預設 `xhigh`，寫程式或代理任務建議用後兩者。想減少思考用 `low`；[llama.cpp #35191](https://github.com/ggml-org/llama.cpp/pull/35191)指出傳 `none` 反而可能回到 `xhigh`。
+- **取樣與推論強度：**[Meta 建議](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/916bf4e6737f6e99751310a7d4c569f21da516aa/README.md#best-practices) `temperature=1.0`、`top_p=0.95`、`top_k=64`。`reasoning_effort` 可選 `low`、`medium`、`high`、`xhigh`，預設 `xhigh`，寫程式或代理任務建議用後兩者。想減少思考用 `low`；[llama.cpp #35191](https://github.com/ggml-org/llama.cpp/pull/35191)指出傳 `none` 反而可能回到 `xhigh`。
 - **llama-server 起點：**建議單請求先設 `-np 1 -c 32768 --temp 1.0 --top-p 0.95 --top-k 64 --min-p 0`。32K 是起始配置，不是[模型的 1,048,576 tokens 上限](https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF)；`--min-p 0` 關掉[伺服器預設的額外篩選](https://github.com/ggml-org/llama.cpp/blob/b13509/tools/server/README.md)。
 - **按需載入：**依 [Meta 的 llama.cpp 範例](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/GETTING_STARTED.md#1-llamacpp-int4-gguf)，文字只需主檔；圖片或影片加同版 `--mmproj` 和 `--image-max-tokens 4096`，影片另需 `ffmpeg`、`ffprobe`。DFlash-2 是可選的推測解碼，另指定 `--model-draft` 及 `--spec-type draft-dflash --spec-draft-n-max 15`。先用預設 FP16 KV cache；官方範例的全域 Q4_1／滑動視窗 FP16 分層設定依賴尚未合併的 [PR #35154](https://github.com/ggml-org/llama.cpp/pull/35154)。
 
