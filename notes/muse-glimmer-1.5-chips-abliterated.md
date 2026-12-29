@@ -78,7 +78,7 @@ Glimmer 1.5 有時寫完 JSON 陣列就結束，漏掉結尾標籤。[Strata #11
 | 21 題合計（秒） | 588 | 657 |
 | 引擎峰值（GiB） | 17.83 | 19.04 |
 
-**一輪不足以定論。** 只差一題，可能是正常波動。峰值差 1.21 GiB 的原因未查，兩邊載入草稿的方式不同。這組題目沒有測拒答。逐題結果在 `~/Models/Muse-Glimmer-1.5-30B-CHiPS/bench/data/`。
+**一輪不足以定論。** 只差一題，可能是正常波動。峰值差 1.21 GiB，其中 1.16 GiB 來自 Splash 記憶體計畫裡的主模型權重：官方 14.44 GB、CHiPS 15.68 GB。兩個檔案的大小與張量格式幾乎相同，Splash 為何算得不同未查。這組題目沒有測拒答。逐題結果：[官方 Q4_K](../sources/muse-glimmer-1.5-chips-bench-official.json)、[CHiPS](../sources/muse-glimmer-1.5-chips-bench-ud-q4_k_xl.json)（家目錄路徑已改成 `~`，其餘未改）。
 
 ## 放在 M4 Pro 48 GiB 上
 
