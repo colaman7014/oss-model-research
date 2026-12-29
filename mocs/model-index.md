@@ -7,6 +7,7 @@
 - [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash＋官方 INT4 Q4_K＋DFlash2 首選；subagent 預設 `low`、難題 `high`，192K 可用但首讀約 17 分鐘（2026-12-23）
 - [Glimmer 1.5 Hermes Agent LoRA](../notes/muse-glimmer-1.5-hermes.md) — Splash 實測原版 18/18，0.625 倍省時 11.4% 但少過一題，1.0 倍兩題工具皆未呼叫；保留原版（2026-12-26）
 - [Glimmer 1.5 在 16 GB 顯示卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
+- [Glimmer 1.5 換 Ora GGUF？](../notes/muse-glimmer-1.5-ora.md) — Splash 純文字 3.1bpw 與 Q4_K 各 21/21，Ora 峰值少 2.42 GiB，35K 冷讀首 token 早約 22 秒；未測視覺（2026-12-27）
 - [Loyal Puli 30B／1.5 與本機 Glimmer 1.5](../notes/loyal-puli-30b.md) — 1.5 版分數較高、權重省 55.7%，但尚無 Mac 版且七項仍輸原模型；保留官方 Q4_K（2026-12-24）
 - [Glimmer 1.5 能否改三值量化？](../notes/muse-glimmer-1.5-ternary.md) — 轉換器可無損改封裝並在 Splash 執行；同題 68/68 掉到 35/68，保留 Q4_K（2026-12-23）
 - [Glimmer 1.5 換 GSQ-RCO IQ3_XXS？](../notes/muse-glimmer-1.5-gsq-rco.md) — 省 2.4 GiB，但繁中慢 35%、較難程式題 13/15 掉到 9/15，保留 Q4_K（2026-12-24）
