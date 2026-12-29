@@ -109,10 +109,17 @@ index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
 content_lines = [l for l in index.splitlines() if l.strip()]
 if len(content_lines) > 10:
     fails.append(f"INDEX.md 內容行 {len(content_lines)} > 10")
-moc_links = re.findall(r"\]\(mocs/[^)]+\)", index)
-moc_files = list((ROOT / "mocs").glob("*.md"))
-if len(moc_links) != len(moc_files):
-    fails.append(f"INDEX MOC 連結 {len(moc_links)} != mocs/ 檔案 {len(moc_files)}")
+moc_files = sorted((ROOT / "mocs").glob("*.md"))
+indexed = set(re.findall(r"\]\(mocs/([^)#]+)\)", index))
+# sub-MOC 不進 INDEX，但要由 INDEX 收錄的母 MOC 連到。
+sub_linked = {
+    name
+    for moc in moc_files if moc.name in indexed
+    for name in re.findall(r"\]\(([^)/#]+\.md)\)", moc.read_text(encoding="utf-8"))
+}
+for moc in moc_files:
+    if moc.name not in indexed | sub_linked:
+        fails.append(f"{moc.relative_to(ROOT)}: INDEX 與母 MOC 都沒有連到")
 
 counts = []
 for moc in moc_files:
