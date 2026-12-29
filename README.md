@@ -5,7 +5,7 @@
 ## 結構
 
 - `INDEX.md` — home note：地圖與路由規則（≤10 行）
-- `mocs/model-index.md` — 模型索引（目錄式）：一行一筆模型筆記＋判定
+- `mocs/model-index.md` — 模型索引母檔；下分 `-glimmer`、`-qwen4`、`-others` 三張子索引，一行一筆模型筆記＋判定，新筆記只掛子索引
 - `notes/` — 常青筆記：每個模型或主題一篇（發布者、日期、授權、關鍵數據、來源連結）
 - `sources/` — 原始素材：論文連結、release notes、benchmark 數據、截圖
 - `sources/research/` — 2026-11-22 至 12-08 的舊研究報告，自 `~/repos/tmp/research/` 移入；是當時的紀錄，未補 frontmatter，現況以 `notes/` 為準
