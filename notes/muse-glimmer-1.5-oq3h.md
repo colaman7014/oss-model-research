@@ -10,9 +10,9 @@ related: [muse-glimmer-1.5.md, muse-glimmer-1.5-gsq-rco.md]
 
 # Muse Glimmer 1.5 30B：oQ3h 能否取代本機 INT4？
 
-**先不換，保留官方 INT4 Q4_K。** oQ3h 省約 2.25 GiB，輸出也更接近原版，但作者自測比 4-bit 慢，而且 Splash 1.9.1 和 oMLX 0.8.9 都還不能載入。本篇只查資料，沒有下載或實測。
+**先不換，保留官方 INT4 Q4_K。** oQ3h 省約 2.25 GiB，輸出也更接近原版，但作者自測加草稿後比 4-bit 慢約 16%。Splash 1.9.3 不支援；oMLX 主線已在 2026-12-29 合併支援，但還沒有發行版收錄。本篇只查資料，沒有下載或實測（2026-12-30 更新）。
 
-bleugreen 發布，2026-12-24，Apache-2.0（另附 Meta 使用政策），MLX 格式。查核版本為 [`eefde38`](https://huggingface.co/bleugreen/Muse-Glimmer-1.5-30B-oQ3h/blob/eefde385a8fcb8a7e9a520565ec43ce2fe5ccecf/README.md)。
+bleugreen 發布，2026-12-24，Apache-2.0（另附 Meta 使用政策），MLX 格式。查核版本為 [`4acdb75`](https://huggingface.co/bleugreen/Muse-Glimmer-1.5-30B-oQ3h/blob/4acdb75b0ebbe7cb8a9381b1ac2b3bfe4fc53f72/README.md)（2026-12-25，更新速度數字）。
 
 ## 作者自測
 
@@ -24,10 +24,10 @@ M5 Ultra、作者的 oMLX 分支版，對照 QAD-INT4 的 MLX 4-bit 版：
 | 加 DFlash-2 後記憶體（GiB） | **14.09** | 16.34 |
 | 與 BF16 的 KL 散度 | **0.0204** | 0.0312 |
 | 首選字與 BF16 一致 | **96.0%** | 94.0% |
-| 單路生成（tok/s） | 54.8 | **59.0** |
-| 加 DFlash-2 生成（tok/s） | 152.0 | **228.5** |
+| 單路生成（tok/s，三次中位數） | **60.4** | 60.0 |
+| 加 DFlash-2 生成（tok/s，三次中位數） | 188.4 | **223.7** |
 
-[推薦它的貼文](https://x.com/lxd87257936/status/2136033332572172766)引用的數字都對，但只提 152 tok/s，沒說同一張表裡 4-bit 快 50%。
+[推薦它的貼文](https://x.com/lxd87257936/status/2136033332572172766)用的是[初版模型卡](https://huggingface.co/bleugreen/Muse-Glimmer-1.5-30B-oQ3h/blob/eefde385a8fcb8a7e9a520565ec43ce2fe5ccecf/README.md)的 152 tok/s，沒說當時同一張表裡 4-bit 是 228.5。作者隔天更新後，差距從慢 33% 縮小到慢 16%。
 
 - **相似不等於答對。** KL 和一致率只看輸出像不像原版。評測文本是 Rust、Python、機器學習系統和分散式系統，沒有中文，也沒有完整解題。`[INFERENCE]` 對照組若如其名經過 QAD 訓練，本來就會偏離 BF16，KL 較高不代表較差。
 - **「3-bit」是混合配方。** 各層用 3 到 6 bit，詞表 4-bit，輸出層 6-bit。
@@ -40,8 +40,8 @@ M5 Ultra、作者的 oMLX 分支版，對照 QAD-INT4 的 MLX 4-bit 版：
 
 它用 oMLX 的 oQh v2 格式（trellis 量化）。
 
-- **Splash 1.9.1：** 支援 oQh v2，但[只限 Qwen4-35B-A3B](https://github.com/incoai/splash/blob/1.9.1/docs/models.md#oqh-v2)，其他模型會被原始碼拒絕。
-- **oMLX 0.8.9：** 尚未登錄 `muse_glimmer`。作者的 [PR #6999](https://github.com/jundot/omlx/pull/6999) 在 2026-12-24 查詢時未合併。
+- **Splash 1.9.3：** 支援 oQh v2，但[文件只列 Qwen4-35B-A3B 和 Qwen3.8-Flash-Next](https://github.com/incoai/splash/blob/1.9.3/docs/models.md#oqh-v2)，沒有 Muse；2026-12-30 的 `main` 文件也一樣。
+- **oMLX：** 作者的 [PR #6999](https://github.com/jundot/omlx/pull/6999) 已於 2026-12-29 合併進主線。當時最新的 0.8.10.dev1（12-27）和 0.8.9 都不含它，要等下一版或從原始碼安裝。
 
 ## 何時再看
 

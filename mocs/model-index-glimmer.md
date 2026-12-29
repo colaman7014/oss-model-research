@@ -12,7 +12,7 @@
 
 - [Glimmer 1.5 換 Ora GGUF？](../notes/muse-glimmer-1.5-ora.md) — Splash 純文字 3.1bpw 與 Q4_K 各 21/21，Ora 峰值少 2.42 GiB，35K 冷讀首 token 早約 22 秒；未測視覺（2026-12-27）
 - [Glimmer 1.5 換 GSQ-RCO IQ3_XXS？](../notes/muse-glimmer-1.5-gsq-rco.md) — 省 2.4 GiB，但繁中慢 35%、較難程式題 13/15 掉到 9/15，保留 Q4_K（2026-12-24）
-- [Glimmer 1.5 換 oQ3h？](../notes/muse-glimmer-1.5-oq3h.md) — 省 2.25 GiB、更像原版，但作者自測加草稿後慢 33%，Splash 與 oMLX 正式版都不能載入；先追蹤（2026-12-24）
+- [Glimmer 1.5 換 oQ3h？](../notes/muse-glimmer-1.5-oq3h.md) — 省 2.25 GiB、更像原版，但作者自測加草稿後慢 16%；Splash 1.9.3 不支援，oMLX 主線已合併、待發行；先追蹤（2026-12-30）
 - [Glimmer 1.5 能否改三值量化？](../notes/muse-glimmer-1.5-ternary.md) — 轉換器可無損改封裝並在 Splash 執行；同題 68/68 掉到 35/68，保留 Q4_K（2026-12-23）
 
 ## 衍生模型
