@@ -28,5 +28,5 @@
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）
 - [舊研究報告封存](../sources/research/) — 2026-11-22 至 12-08 的 Qwen、Inkling、Strata、Orca Bots 等報告；歷史紀錄，不代表現況（2026-12-23 移入）
 - [UkisAI Swift-Qwen4-35B-A3B](../notes/swift-qwen4-35b-a3b.md) - 衍生權重、相容性與評測邊界
-- [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 本機 2.6-bit 實測:較難程式題 11/11,但時間是 Muse 的 4.7 倍且獨占記憶體;不取代 Qwen4／Glimmer(2026-12-24)
+- [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 本機 2.6-bit 實測:較難程式題 11/11,但時間是 Muse 的 4.7 倍且獨占記憶體;不取代 Qwen4／Glimmer(2026-12-24)。Splash 1.9.3 原生重測:UD-IQ3_XXS zh 42.5 tok/s・12/14・視覺✓(48G 建議)、UD-IQ2_XXS 68.8 tok/s 但中文較弱;仍是單載 specialist,與現役不共駐(2026-12-29)
 - [Uni-Merge Qwen4-35B-A3B 10in1](../notes/uni-merge-qwen4-10in1.md) — CalibFlow 把 3 全量＋7 LoRA 專家融成單一 MoE；19 項自報 14 升 5 降、All-19 僅 +2.51，大漲在專家主場，GPQA 等退步未列在模型卡；尚無第三方重現（2026-12-28）

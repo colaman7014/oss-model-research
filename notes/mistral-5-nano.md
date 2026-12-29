@@ -38,7 +38,29 @@ Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數�
 - **記憶體剛好塞下。** 載入約 20 秒,整機鎖定記憶體最高 36.9 GiB,沒有新增 swap,壓力正常。Qwen4 與 Muse 都必須先釋放權重,不能同時常駐。舊版 0.2.1 在 48 GB M5 Pro 上[曾大量 swap 後失敗](https://github.com/zach0028/oxil/issues/37),本次未遇到。
 - **範圍限制:** 使用者中途喊停,較難程式題只跑 11/15,每題 2–3 次;`high`／`max`、長上下文、視覺與抽樣長文都沒測。對手約 4-bit,所以這比的是「這台機器該用誰」,不是模型本身高下。
 
-權重、引擎與測試程式已刪除。重跑需重新下載權重 `72b3b897` 版;OXIL 發行檔另需 MLX 0.33.0,放在執行檔上層的 `lib/` 即可。
+OXIL 權重、引擎與測試程式已刪除;重跑 OXIL 路線需重新下載權重 `72b3b897` 版,發行檔另需 MLX 0.33.0(放在執行檔上層的 `lib/`)。Splash 1.9.3 原生重測(下一節)的權重則在碟上:`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` 的 UD-IQ2_XXS＋UD-IQ3_XXS、`tlwu/NemoChonk-Nano-95B-A7B-DFlash2` 草稿與 mmproj-BF16,共約 62 GiB。
+
+## Splash 1.9.3 原生重測:UD-IQ2_XXS／UD-IQ3_XXS(2026-12-29)
+
+Splash 1.9.3 原生支援 Nano 家族([#1310](https://github.com/incoai/splash/issues/1310)):GGUF 加 tlwu DFlash2 草稿自動掛載、視覺塔啟用、專家不足時 SSD 串流。停 dual 服務騰出整台 48G,用與 v3.5 相同的題組與計時程式(zh／py 各五組取中位＋14 題品質／工具／前綴快取),`--max-context 192K`、`reasoning_effort low`(Nano 的思考關不掉)、temperature 0。[原始資料](../sources/mistral-5-nano-splash-193-benchmark.json)。
+
+| | UD-IQ2_XXS(24 GiB 檔) | UD-IQ3_XXS(38 GiB 檔) |
+|---|---:|---:|
+| zh 中位 | **68.83 tok/s** | 42.51 tok/s |
+| py 中位 | **78.33 tok/s** | 59.42 tok/s |
+| draft 接受率(zh／py) | 50.9／49.9% | 38.0／62.1% |
+| 14 題品質 | 12/14 | 12/14 |
+| 失分題 | tech 缺「2007」;quote 思考耗盡 1536 tokens 沒本文(bot_news 同題通過) | tech 缺「南港」;context(「質量」→「重量」,同 Qwen4／Muse) |
+| 峰值記憶體／壓力 | 30.6 GiB／fair・normal | 34.4 GiB／nominal・**warning** |
+| 專家常駐 | **全部**(22,224 MiB) | 71%(10,268／14,336 slots)＋SSD 串流;視覺塔 3,187 MiB |
+| 4MP 視覺(東京鐵塔四格比較圖) | ✓ 正確 | ✓ 正確 |
+| 前綴快取 | warm 命中 8,800 tokens | 同 |
+
+- **比 OXIL Q2.5 路線快 2.1 倍(IQ2)／1.3 倍(IQ3)**(zh 33.3 tok/s),且附帶 OXIL 當時沒有的視覺、工具呼叫與前綴快取;短 prompt TTFT 約 0.17 秒。
+- **IQ3_XXS 是 48G 的正確選擇**(官方文件建議;不掛 `--language-only` 也有 71% 專家常駐)。品質失分與現役同型(tech／context),但繁中指令跟隨整體較好:bot_news／quote／translation 全數通過——Qwen4 v3.5 同題組掛在 quote＋bot_news(公交車),Nano 兩個都抓得住。
+- **IQ2_XXS 快但中文較弱**(文件所說 "loses most in Chinese" 在本機印證):思考冗長到 quote 題 1536 tokens 寫不完、tech 也失分;不是速度與品質兼顧時的首選。
+- 與 release notes 的 M5 Pro 數字(coding 131–139 tok/s)不同協議——那是純程式題平均、這裡是含思考中位數,不能直接相比。
+- **1.9.3 dual 回規**:8080／8081 重啟皆 ready(qwen4 權重常駐、muse idle release);Qwen4 吃 4MP 大圖總耗時 15.4 秒、答案正確,官方修的是 16G M4 的 17 秒讀圖卡頓,本機未見同級卡頓;SSD 快取加密移轉無聲完成。
 
 ## 權重包:48 GB Mac 放得下的是哪一個
 
@@ -99,7 +121,7 @@ Qwen4 的 token 軸是它的暗價:同批工作輸出量是 Glimmer 的約 3 倍
 
 ## 判定
 
-社群共識不是「誰贏」,是分工:**Nano = 紙面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(寫碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。本機實測支持這個分工:難題品質成立,代價是時間與整台機器的記憶體。不換掉現役任何一個。Splash 支援 Mistral 5([#1310](https://github.com/incoai/splash/issues/1310))後再重測。
+社群共識不是「誰贏」,是分工:**Nano = 紙面品質與長上下文天花板**(index 最高、數值 review、Three.js 滿分、非幻覺最高),但每題最慢、吃最多記憶體、預覽版加授權條款;**Glimmer = 同通過數三分之一的時間與三分之一記憶體**(寫碼與記憶的性價比);**Qwen4 = 速度、real-repo 抓蟲與本機繁中主力**。48 GB Mac 上 Nano 的正確位置是「需要高品質單題或長上下文時,單載 FITQ Q2.5(34.94 GiB、0 swap)上場」,不是常駐第三名。本機實測支持這個分工:難題品質成立,代價是時間與整台機器的記憶體。不換掉現役任何一個。Splash 1.9.3 原生已重測(2026-12-29,見上):IQ3_XXS 單載峰值 34.4 GiB、zh 42.5 tok/s(OXIL 的 1.3 倍),加視覺、工具與前綴快取——「難題單載 Specialist」的進入點從 OXIL 換成 Splash 原生;IQ2_XXS(68.8 tok/s)是速度優先選項。與 Qwen4＋Muse 仍無法共駐(峰值 30.6／34.4 GiB 對現役 23＋17 GiB),定位不變。
 
 ## 來源
 
@@ -111,3 +133,5 @@ Qwen4 的 token 軸是它的暗價:同批工作輸出量是 Glimmer 的約 3 倍
 - [ai-on-mac 記憶／速度／授權](https://ai-on-mac.com/articles/mistral-5-nano-flash-mac-en)(2026-12-18)
 - [nocmoss M1 Max 兩篇](https://www.nocmoss.com/blog/mistral-5-nano-95b-m1-max)、[OXIL 復測](https://www.nocmoss.com/blog/mistral-5-nano-95b-oxil-m1-max)
 - [oxil.dev Mistral 5 Nano 頁](https://oxil.dev/models/mistral-5-nano)(FITQ 包與機層對照)
+- [Splash 1.9.3 release notes](https://github.com/incoai/splash/releases/tag/1.9.3)(Nano 原生支援、M5 Pro／M5 Max 實測表)
+- [本機 Splash 1.9.3 重測原始資料](../sources/mistral-5-nano-splash-193-benchmark.json)(2026-12-29,UD-IQ2_XXS／UD-IQ3_XXS 兩臂量測＋視覺＋快取)
