@@ -21,6 +21,21 @@ related: [qwen4-splash192-drafts.md, qwen4-splash-192k.md]
 - 速度宣稱：RTX 5090＋Unsloth Desktop engine 400–450 tok/s（UD-Q4_K_XL）；其 vLLM benchmark server 150–250 tok/s/task。
 - UD-Q4_K_M 組成：shard1 23,664,328,800 B（權重）＋shard2 11,520,258,240 B（Engram n-gram 表）＝35.18 GB；repo 另有 `engram/` 可換表（BF16 40.96／Q8_0 21.76／Q5_1 15.36／IQ4_NL 11.52 GB）與 `set_split.py`，llama.cpp 用 `--ple` ＋`-ot per_layer_token_embd=CPU`。
 
+## 官方宣稱對照數據表（2026-12-29 查核）
+
+以下依[官方 v3.5 文件](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs.md)的表格重算，仍是廠商自測。
+
+- **「思考少 10–20%」在平均值上不成立。** 三項 agent 測試的平均思考量（FP8＝1.00x），體積相近者相比：UD-IQ2_XS 1.17x 對 GSQ-RCO IQ2_S 1.28x（少約 9%）；UD-Q2_K_XL 1.08x 對 IQ3_XXS 1.10x（少約 2%）；UD-IQ3_S 1.00x 對 Q3_K_XL 1.05x（少約 5%）。對 Exl3 反而略多：1.17x 對 2.65 版 1.09x、UD-IQ3_XXS 1.08x 對 3.65 版 1.04x。
+- **97.08% Recovery 掩蓋長任務落差。** UD-Q4_K_XL 的 TB4.1 是 19.11，FP8 是 22.58，只有約 85%。TB4.1 僅 62 題各 3 次，一次成敗約 0.54 分，小差距不宜當真。
+- **UD-Q5_K_S 的數據存疑。** 文件說它尚未更新，表中卻標為 Un3.5，且四項 reasoning 分數與 UD-Q4_K_XL 完全相同。
+- **保留思考紀錄會影響結果。** TB2.1 上 FP8 有 16% 的回合跳過思考；關閉 interleaved thinking、歷史中的思考被移除後升到 42%，連續 20 回合沒思考時，下一回合有 94% 會跳過。Qwen4 預設 `preserve_thinking=True`，多輪 agent 應維持。
+- **時間限制會扭曲分數。** 官方以 TB2.1 重算，FP8 在 50 tok/s 時 30.6%、200 tok/s 時 49.4%、不限時 83.53%；跨來源比較前要先確認限時。
+
+第三方結果：
+
+- [shardiolabs](https://github.com/shardiolabs/recipes/blob/main/comparisons/qwen4-35b-a3b-ud35/README.md) 同樣測 rev `b068eecc`，MMLU-Pro-140：UD-IQ3_S 119、UD-Q2_K_XL 115、UD-Q4_K_XL 114，對照 ggml-org Q4_K_M 115、GSQ-RCO IQ3_XXS 113。題數少，差幾題可能只是雜訊；平均 token 以 GSQ-RCO 的 1,047 最少，UD3.5 六檔為 1,053–1,491。
+- [AI Frontier Post 轉述一名使用者](https://aifrontierpost.com/articles/unsloth-dynamic-35-qwen4-35b-gguf-dec28/)的測試：新版 UD-Q4_K_XL 約 122 tok/s，舊版約 130.6，慢 7–8%。單機單一設定，未查原帖。
+
 ## 本機重測（2026-12-29）
 
 Apple M4 Pro（16 核 GPU、48 GiB），Splash 1.9.2，192K 視窗、溫度 0、關閉思考、32 GiB 預算、4 請求槽。Harness 自 12-26 session 紀錄還原（`matrix.py`／`bench.py`＋bot 提示修補），提示與計分同 [九組實測](qwen4-splash192-drafts.md)；草稿為 IncoAI DFlash2（rev `c5a91526`，同正式組合）。中文家庭預備金與 Python LRU 交錯各五次、每次 256 tokens，速度取生成中位數；接受率＝五輪接受總數÷草稿總數。測試前後 bootout／bootstrap `local.splash-qwen4-uncensored` 雙服務，峰值為服務回報值。
