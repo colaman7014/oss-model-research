@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-27",
+  "expert_slots": 5692,
+  "expert_count": 10240,
+  "store_MiB": 10073,
+  "runs": [
+    {
+      "config": "ora-9",
+      "engine": "Splash 1.9.2",
+      "prompts": {
+        "code": "用 Python 寫一個帶 TTL 的 LRUCache，支援 get、put、容量淘汰和過期清除，附三個 unittest 測試。只輸出程式碼。",
+        "zh": "用臺灣繁體中文為一般家庭寫約 350 字的備份指南，說明 3-2-1 原則，還原演練與離線備份。"
+      },
+      "rows": [
+        {
+          "model": "qwen4",
+          "task": "warm",
+          "first": 1.1765061669999994,
+          "total": 2.1242271250000044,
+          "tps": 47.52224304987195,
+          "prompt": 34,
+          "cached": 0,
+          "out": 46,
+          "finish": "stop",
+          "answer": "42"
+        },
+        {
+          "model": "muse",
+          "task": "warm",
+          "first": 1.6273999999999944,
+          "total": 3.600932041,
+          "tps": 34.17583085242117,
+          "prompt": 161,
+          "cached": 0,
+          "out": 73,
+          "finish": "stop",
+          "answer": "42"
+        },
+        {
+          "model": "qwen4",
+          "task": "code",
+          "first": 0.969214958000002,
+          "total": 18.705841375,
+          "tps": 73.24432259235509,
+          "prompt": 58,
+          "cached": 0,
+          "out": 1300,
+          "finish": "length",
+          "answer": "```python\nimport time\nimport unittest\n\n\nclass TTLCache:\n    \"\"\"LRU cac"
+        },
+        {
+          "model": "muse",
+          "task": "code",
+          "first": 1.8376874580000049,
+          "total": 19.486733625000006,
+          "tps": 42.85365045334607,
+          "prompt": 188,
+          "cached": 0,
+          "out": 763,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedD"
+        },
+        {
+          "model": "qwen4",
+          "task": "zh",
+          "first": 1.4330914159999963,
+          "total": 16.148511583,
+          "tps": 56.26995060273068,
+          "prompt": 61,
+          "cached": 0,
+          "out": 829,
+          "finish": "stop",
+          "answer": "# 家庭備份指南：3-2-1 原則\n\n## 一、什麼是 3-2-1\n\n- **3 份資料**：原始檔案 + 2 份備份。\n- **2 種媒介"
+        },
+        {
+          "model": "muse",
+          "task": "zh",
+          "first": 1.8373593749999912,
+          "total": 26.47658570899999,
+          "tps": 24.058888732039648,
+          "prompt": 189,
+          "cached": 0,
+          "out": 597,
+          "finish": "stop",
+          "answer": "家人的照片、孩子的作業、重要文件，別只存在一台電腦裡。建議用 **3-2-1 原則** 備份：\n\n**3：準備三份複本**\n一份在電腦、一份"
+        },
+        {
+          "model": "qwen4",
+          "task": "code",
+          "first": 1.2699507499999925,
+          "total": 19.524809290999983,
+          "tps": 71.16330751933201,
+          "prompt": 58,
+          "cached": 0,
+          "out": 1300,
+          "finish": "length",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedD"
+        },
+        {
+          "model": "muse",
+          "task": "code",
+          "first": 1.8352108330000192,
+          "total": 20.207086417,
+          "tps": 42.096107304328484,
+          "prompt": 188,
+          "cached": 0,
+          "out": 780,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedD"
+        },
+        {
+          "model": "qwen4",
+          "task": "zh",
+          "first": 1.460653332999982,
+          "total": 13.915836582999987,
+          "tps": 52.67243981230305,
+          "prompt": 61,
+          "cached": 0,
+          "out": 657,
+          "finish": "stop",
+          "answer": "# 家庭備份指南：3-2-1 原則\n\n## 什麼是 3-2-1？\n\n**3 份副本**：原始檔案之外，至少再留兩份。照片、孩子的成長紀錄、合"
+        },
+        {
+          "model": "muse",
+          "task": "zh",
+          "first": 1.8360100830000192,
+          "total": 26.712177208000014,
+          "tps": 18.713074665327856,
+          "prompt": 189,
+          "cached": 0,
+          "out": 469,
+          "finish": "stop",
+          "answer": "# 家庭備份指南：3-2-1 原則\n\n家裡的照片、影片、重要文件，千萬別只存一台電腦。萬一中毒、損壞或誤刪，就全沒了。建議用「3-2-1 原"
+        },
+        {
+          "model": "qwen4",
+          "task": "parallel",
+          "first": 1.3172913749999964,
+          "total": 19.195329500000014,
+          "tps": 66.7322876818294,
+          "prompt": 58,
+          "cached": 0,
+          "out": 1194,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedD"
+        },
+        {
+          "model": "muse",
+          "task": "parallel",
+          "first": 3.698129166000001,
+          "total": 31.794786500000015,
+          "tps": 26.73929086137362,
+          "prompt": 188,
+          "cached": 0,
+          "out": 763,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedD"
+        },
+        {
+          "model": "qwen4",
+          "task": "long",
+          "first": 201.35023291700003,
+          "total": 202.58226233300002,
+          "tps": 25.983326823968646,
+          "prompt": 110523,
+          "cached": 0,
+          "out": 33,
+          "finish": "stop",
+          "answer": "ZX81, KP37, DV29"
+        },
+        {
+          "model": "muse",
+          "task": "long",
+          "first": 114.78680437499997,
+          "total": 117.78972183299999,
+          "tps": 21.385392605048416,
+          "prompt": 22159,
+          "cached": 0,
+          "out": 74,
+          "finish": "stop",
+          "answer": "ZX81, KP37, DV29"
+        }
+      ],
+      "peak_GiB": 29.900344848632812,
+      "pressure": {
+        "1": 760
+      },
+      "swapout_MiB": 0.0,
+      "released": false,
+      "max_restores": 0
+    },
+    {
+      "config": "ora-9-ext",
+      "engine": "Splash 1.9.2",
+      "prompts": {
+        "code": "用 Python 寫一個帶 TTL 的 LRUCache，支援 get、put、容量淘汰和過期清除，附三個 unittest 測試。只輸出程式碼。",
+        "zh": "用臺灣繁體中文為一般家庭寫約 350 字的備份指南，說明 3-2-1 原則，還原演練與離線備份。"
+      },
+      "rows": [
+        {
+          "model": "qwen4",
+          "task": "warm",
+          "first": 1.1899890830000004,
+          "total": 2.1249945409999995,
+          "tps": 48.160895921093186,
+          "prompt": 34,
+          "cached": 0,
+          "out": 46,
+          "finish": "stop",
+          "answer": "42"
+        },
+        {
+          "model": "muse",
+          "task": "warm",
+          "first": 1.630808082999998,
+          "total": 3.6124235830000018,
+          "tps": 34.03601956314769,
+          "prompt": 161,
+          "cached": 0,
+          "out": 73,
+          "finish": "stop",
+          "answer": "42"
+        },
+        {
+          "model": "qwen4",
+          "task": "parallel",
+          "first": 1.0431905000000015,
+          "total": 27.638851875,
+          "tps": 58.73469081411997,
+          "prompt": 58,
+          "cached": 0,
+          "out": 1563,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedDict\n\n_MISSING = object()\n\n\nclass TTLCache:\n    \"\"\"LRU cache with per-entry TTL.\"\"\"\n\n    def __init__(self, capacity=128, ttl=None, time_func=time.monotonic):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity = capacity\n        self.ttl = ttl\n        self._time = time_func\n        self._data = OrderedDict()  # key -> (value, expire_at)\n\n    def _expired(self, expire_at):\n        return expire_at is not None and self._time() >= expire_at\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        value, expire_at = self._data[key]\n        if self._expired(expire_at):\n            del self._data[key]\n            return default\n        self._data.move_to_end(key)  # mark as most recently used\n        return value\n\n    def put(self, key, value, ttl=None):\n        if key in self._data:\n            del self._data[key]\n        elif len(self._data) >= self.capacity:\n            self._data.popitem(last=False)  # evict least recently used\n        effective_ttl = self.ttl if ttl is None else ttl\n        expire_at = None if effective_ttl is None else self._time() + effective_ttl\n        self._data[key] = (value, expire_at)\n\n    def evict_expired(self):\n        expired = [k for k, (_, e) in self._data.items() if self._expired(e)]\n        for k in expired:\n            del self._data[k]\n        return len(expired)\n\n    def __contains__(self, key):\n        return self.get(key, _MISSING) is not _MISSING\n\n    def __len__(self):\n        return len(self._data)\n\n\nclass TestTTLCache(unittest.TestCase):\n    def test_capacity_eviction_follows_lru_order(self):\n        cache = TTLCache(capacity=2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.get(\"a\")      # \"a\" becomes most recently used\n        cache.put(\"c\", 3)   # evicts \"b\"\n        self.assertIsNone(cache.get(\"b\"))\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertEqual(cache.get(\"c\"), 3)\n\n    def test_ttl_expiry(self):\n        clock = [0.0]\n        cache = TTLCache(ttl=10, time_func=lambda: clock[0])\n        cache.put(\"k\", \"v\")\n        clock[0] = 5\n        self.assertEqual(cache.get(\"k\"), \"v\")\n        clock[0] = 11\n        self.assertIsNone(cache.get(\"k\"))\n        self.assertNotIn(\"k\", cache)\n\n    def test_evict_expired_and_per_key_ttl(self):\n        clock = [0.0]\n        cache = TTLCache(time_func=lambda: clock[0])\n        cache.put(\"short\", 1, ttl=5)\n        cache.put(\"long\", 2, ttl=100)\n        clock[0] = 6\n        self.assertEqual(cache.evict_expired(), 1)\n        self.assertEqual(len(cache), 1)\n        self.assertEqual(cache.get(\"long\"), 2)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+        },
+        {
+          "model": "muse",
+          "task": "parallel",
+          "first": 4.360397333000002,
+          "total": 37.46153375,
+          "tps": 22.75520296073261,
+          "prompt": 188,
+          "cached": 0,
+          "out": 763,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int, ttl: float):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        if ttl <= 0:\n            raise ValueError(\"ttl must be positive\")\n        self.capacity = capacity\n        self.ttl = ttl\n        self._cache = OrderedDict()  # key -> (value, expire_at)\n\n    def _is_expired(self, expire_at: float) -> bool:\n        return time.monotonic() >= expire_at\n\n    def _remove_expired(self) -> None:\n        now = time.monotonic()\n        expired_keys = [\n            key for key, (_, expire_at) in self._cache.items()\n            if now >= expire_at\n        ]\n        for key in expired_keys:\n            del self._cache[key]\n\n    def get(self, key):\n        self._remove_expired()\n        if key not in self._cache:\n            return None\n        value, expire_at = self._cache.pop(key)\n        self._cache[key] = (value, expire_at)\n        return value\n\n    def put(self, key, value) -> None:\n        self._remove_expired()\n        if key in self._cache:\n            del self._cache[key]\n        self._cache[key] = (value, time.monotonic() + self.ttl)\n        while len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n\n    def __len__(self) -> int:\n        self._remove_expired()\n        return len(self._cache)\n\n    def __contains__(self, key) -> bool:\n        self._remove_expired()\n        return key in self._cache\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_put_and_get(self):\n        cache = LRUCache(capacity=2, ttl=10)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertEqual(cache.get(\"b\"), 2)\n        self.assertIsNone(cache.get(\"missing\"))\n\n    def test_capacity_eviction(self):\n        cache = LRUCache(capacity=2, ttl=10)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.get(\"a\")  # a becomes most recently used\n        cache.put(\"c\", 3)  # evicts b\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertIsNone(cache.get(\"b\"))\n        self.assertEqual(cache.get(\"c\"), 3)\n\n    def test_ttl_expiration(self):\n        cache = LRUCache(capacity=2, ttl=0.1)\n        cache.put(\"a\", 1)\n        self.assertEqual(cache.get(\"a\"), 1)\n        time.sleep(0.15)\n        self.assertIsNone(cache.get(\"a\"))\n        self.assertEqual(len(cache), 0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+        },
+        {
+          "model": "qwen4",
+          "task": "parallel",
+          "first": 1.2820821669999987,
+          "total": 28.641210125,
+          "tps": 59.104752701986385,
+          "prompt": 58,
+          "cached": 0,
+          "out": 1618,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedDict\n\n\nclass TTLCache:\n    \"\"\"LRU cache with per-entry TTL.\n\n    capacity: max entries; oldest (least recently used) entry is evicted.\n    ttl: default lifetime in seconds; None means no expiry.\n    time_func: injectable clock for testing.\n    \"\"\"\n\n    def __init__(self, capacity=128, ttl=None, time_func=time.monotonic):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity = capacity\n        self.ttl = ttl\n        self._time = time_func\n        self._data = OrderedDict()  # key -> (value, expire_at)\n\n    def _expired(self, expire_at):\n        return expire_at is not None and self._time() >= expire_at\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        value, expire_at = self._data[key]\n        if self._expired(expire_at):\n            del self._data[key]\n            return default\n        self._data.move_to_end(key)  # mark as recently used\n        return value\n\n    def put(self, key, value, ttl=None):\n        if key in self._data:\n            del self._data[key]\n        elif len(self._data) >= self.capacity:\n            self._data.popitem(last=False)  # evict LRU\n        effective_ttl = self.ttl if ttl is None else ttl\n        expire_at = None if effective_ttl is None else self._time() + effective_ttl\n        self._data[key] = (value, expire_at)\n\n    def evict_expired(self):\n        \"\"\"Drop all expired entries; return how many were removed.\"\"\"\n        expired = [k for k, (_, e) in self._data.items() if self._expired(e)]\n        for k in expired:\n            del self._data[k]\n        return len(expired)\n\n    def __contains__(self, key):\n        return key in self._data and not self._expired(self._data[key][1])\n\n    def __len__(self):\n        return len(self._data)\n\n\nclass TestTTLCache(unittest.TestCase):\n    def test_capacity_eviction_follows_lru_order(self):\n        cache = TTLCache(capacity=2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.get(\"a\")      # \"a\" becomes most recently used\n        cache.put(\"c\", 3)   # evicts \"b\"\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertIsNone(cache.get(\"b\"))\n        self.assertEqual(cache.get(\"c\"), 3)\n        self.assertEqual(len(cache), 2)\n\n    def test_ttl_expiry_and_refresh(self):\n        clock = [100.0]\n        cache = TTLCache(ttl=10, time_func=lambda: clock[0])\n        cache.put(\"k\", \"v\")\n        self.assertEqual(cache.get(\"k\"), \"v\")\n        clock[0] += 11\n        self.assertIsNone(cache.get(\"k\"))\n        self.assertNotIn(\"k\", cache)\n        self.assertEqual(len(cache), 0)\n\n    def test_evict_expired_with_per_key_ttl(self):\n        clock = [0.0]\n        cache = TTLCache(time_func=lambda: clock[0])\n        cache.put(\"short\", 1, ttl=5)\n        cache.put(\"long\", 2, ttl=100)\n        clock[0] += 6\n        self.assertEqual(cache.evict_expired(), 1)\n        self.assertIsNone(cache.get(\"short\"))\n        self.assertEqual(cache.get(\"long\"), 2)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+        },
+        {
+          "model": "muse",
+          "task": "parallel",
+          "first": 3.8162782500000105,
+          "total": 38.97566337500001,
+          "tps": 21.898308416113064,
+          "prompt": 188,
+          "cached": 0,
+          "out": 780,
+          "finish": "stop",
+          "answer": "```python\nimport time\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int, ttl: float):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        if ttl <= 0:\n            raise ValueError(\"ttl must be positive\")\n        self.capacity = capacity\n        self.ttl = ttl\n        self._cache = OrderedDict()  # key -> (value, expire_at)\n\n    def _is_expired(self, expire_at: float) -> bool:\n        return time.monotonic() >= expire_at\n\n    def _remove_expired(self) -> None:\n        now = time.monotonic()\n        expired_keys = [\n            key for key, (_, expire_at) in self._cache.items()\n            if now >= expire_at\n        ]\n        for key in expired_keys:\n            del self._cache[key]\n\n    def get(self, key):\n        self._remove_expired()\n        if key not in self._cache:\n            return None\n        value, expire_at = self._cache.pop(key)\n        self._cache[key] = (value, expire_at)\n        return value\n\n    def put(self, key, value) -> None:\n        self._remove_expired()\n        if key in self._cache:\n            del self._cache[key]\n        self._cache[key] = (value, time.monotonic() + self.ttl)\n        while len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n\n    def clear_expired(self) -> None:\n        self._remove_expired()\n\n    def __len__(self) -> int:\n        self._remove_expired()\n        return len(self._cache)\n\n    def __contains__(self, key) -> bool:\n        self._remove_expired()\n        return key in self._cache\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_put_and_get(self):\n        cache = LRUCache(capacity=2, ttl=10)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertEqual(cache.get(\"b\"), 2)\n        self.assertIsNone(cache.get(\"missing\"))\n\n    def test_capacity_eviction(self):\n        cache = LRUCache(capacity=2, ttl=10)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.get(\"a\")  # a becomes most recently used\n        cache.put(\"c\", 3)  # evicts b\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertIsNone(cache.get(\"b\"))\n        self.assertEqual(cache.get(\"c\"), 3)\n\n    def test_ttl_expiration(self):\n        cache = LRUCache(capacity=2, ttl=0.1)\n        cache.put(\"a\", 1)\n        self.assertEqual(cache.get(\"a\"), 1)\n        time.sleep(0.15)\n        self.assertIsNone(cache.get(\"a\"))\n        self.assertEqual(len(cache), 0)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```"
+        }
+      ],
+      "peak_GiB": 28.195510864257812,
+      "pressure": {
+        "1": 156
+      },
+      "swapout_MiB": 0.0,
+      "released": false,
+      "max_restores": 0
+    }
+  ]
+}

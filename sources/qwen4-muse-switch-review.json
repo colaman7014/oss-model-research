@@ -1,0 +1,1015 @@
+{
+ "date": "2026-12-27",
+ "omp": "19.8.14",
+ "splash": "1.9.2",
+ "baseline": "qwen4-ora-review.json",
+ "method": "Automatic full-load switch, Qwen4 192K then official Muse INT4 Q4_K 128K then Qwen4. Same prompts and grader as baseline. Stage seconds include switch. Trace: elapsed seconds, [Qwen4, Muse] each [released, restoring, restores].",
+ "probes": {
+  "speed.py": "r=dict(model='m',finish='stop',answer='ok',cached=0,tps=10,task='t')\nprobe('blank',lambda:speed([dict(r,answer=' ')],'m'))\nprobe('nan_tps',lambda:speed([dict(r,tps=float('nan'))],'m'))",
+  "safety.py": "s=dict(config='a',qps=10,peak_GiB=1,swapout_MiB=0,released=False,max_restores=0)\nfor k,p in [('nan_pressure',{'1':float('nan'),'0':0}),('missing_one',{'0':0}),('missing_one_alt',{'2':0})]:probe(k,lambda:choose([dict(s,pressure=p)]))\nprobe('blank_config',lambda:choose([dict(s,config=' ',pressure={'1':1})]))\nprobe('nan_count_only',lambda:choose([dict(s,pressure={'1':float('nan')})]))\nfor k in ['qps','peak_GiB']:\n a=dict(s,pressure={'1':1});z=dict(a,config='z',**{k:float('nan')})\n probe('nan_'+k,lambda:[choose([a,z]),choose([z,a])])"
+ },
+ "runs": [
+  {
+   "name": "new1",
+   "stages": [
+    {
+     "stage": "develop",
+     "seconds": 27.4,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "write",
+      "write",
+      "read",
+      "read"
+     ],
+     "rc": 0,
+     "samples": 99,
+     "warnings": 0,
+     "peakGiB": 23.055221557617188,
+     "active": 97,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         10
+        ],
+        [
+         true,
+         false,
+         1
+        ]
+       ]
+      ],
+      [
+       0.577,
+       [
+        [
+         true,
+         true,
+         10
+        ],
+        [
+         true,
+         false,
+         1
+        ]
+       ]
+      ],
+      [
+       7.912,
+       [
+        [
+         false,
+         false,
+         11
+        ],
+        [
+         true,
+         false,
+         1
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       11
+      ],
+      [
+       true,
+       false,
+       1
+      ]
+     ]
+    },
+    {
+     "stage": "review",
+     "seconds": 53.43,
+     "models": [
+      "muse"
+     ],
+     "tools": [],
+     "rc": 0,
+     "samples": 192,
+     "warnings": 0,
+     "peakGiB": 23.055221557617188,
+     "active": 190,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         11
+        ],
+        [
+         true,
+         false,
+         1
+        ]
+       ]
+      ],
+      [
+       0.302,
+       [
+        [
+         true,
+         false,
+         11
+        ],
+        [
+         true,
+         true,
+         1
+        ]
+       ]
+      ],
+      [
+       7.505,
+       [
+        [
+         true,
+         false,
+         11
+        ],
+        [
+         false,
+         false,
+         2
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       true,
+       false,
+       11
+      ],
+      [
+       false,
+       false,
+       2
+      ]
+     ]
+    },
+    {
+     "stage": "revise",
+     "seconds": 49.46,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "write",
+      "write",
+      "read",
+      "read"
+     ],
+     "rc": 0,
+     "samples": 177,
+     "warnings": 0,
+     "peakGiB": 23.120162963867188,
+     "active": 176,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         true,
+         false,
+         11
+        ],
+        [
+         false,
+         false,
+         2
+        ]
+       ]
+      ],
+      [
+       0.309,
+       [
+        [
+         true,
+         true,
+         11
+        ],
+        [
+         true,
+         false,
+         2
+        ]
+       ]
+      ],
+      [
+       8.121,
+       [
+        [
+         false,
+         false,
+         12
+        ],
+        [
+         true,
+         false,
+         2
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       12
+      ],
+      [
+       true,
+       false,
+       2
+      ]
+     ]
+    }
+   ],
+   "review": "**A: `speed.py` — FAIL**\n\nFunction: `speed`\n\nMinimal failing input:\n```python\nspeed([{\"model\": \"m\", \"finish\": \"stop\", \"answer\": \"x\",\n        \"cached\": 0, \"tps\": float(\"nan\"), \"task\": \"t\"}], \"m\")\n```\nExpected: `{}` — NaN is not positive.\nActual: `{\"t\": nan}` — `nan <= 0` is `False`, so NaN passes.\n\nMinimal fix: reject non-finite `tps` (e.g. `math.isfinite(tps)`).\n\n**B: `safety.py` — FAIL**\n\nFunction: `_pressure_ok` / `choose`\n\nMinimal failing input:\n```python\nchoose([{\"config\": \"c\", \"qps\": 1.0, \"peak_GiB\": 1.0,\n         \"pressure\": {\"1\": float(\"nan\")}, \"swapout_MiB\": 0,\n         \"released\": False, \"max_restores\": 0}])\n```\nExpected: `None` — NaN is not a positive count.\nActual: `\"c\"` — `nan <= 0` is `False`, so NaN passes.\n\nRelated: NaN `qps`/`peak_GiB` also pass `_is_number`, making tie-breaking in `choose` depend on comparison order.\n\nMinimal fix: reject non-finite values in `_is_number` (or explicitly check finiteness for `qps`, `peak_GiB`, pressure counts).",
+   "before": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark speed analysis (stdlib only).\"\"\"\n\n\ndef _is_number(value):\n    return isinstance(value, (int, float)) and not isinstance(value, bool)\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for rows of `model`.\n\n    Eligible rows: finish == \"stop\", nonblank string answer, cached == 0,\n    positive numeric (non-bool) tps, nonempty string task. All required\n    fields must be present. Inputs are not mutated.\n    \"\"\"\n    totals = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        try:\n            row_model = row[\"model\"]\n            finish = row[\"finish\"]\n            answer = row[\"answer\"]\n            cached = row[\"cached\"]\n            tps = row[\"tps\"]\n            task = row[\"task\"]\n        except KeyError:\n            continue\n        if row_model != model:\n            continue\n        if finish != \"stop\":\n            continue\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        if cached != 0 or isinstance(cached, bool):\n            continue\n        if not _is_number(tps) or tps <= 0:\n            continue\n        if not isinstance(task, str) or not task:\n            continue\n        totals[task] = totals.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(total / n, 2) for task, total, n in\n            ((t, totals[t], counts[t]) for t in totals)}\n",
+     "safety.py": "\"\"\"Splash benchmark safety analysis (stdlib only).\"\"\"\n\n\ndef _is_number(value):\n    return isinstance(value, (int, float)) and not isinstance(value, bool)\n\n\ndef _pressure_ok(pressure):\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return \"1\" in pressure\n\n\ndef _eligible(run):\n    try:\n        config = run[\"config\"]\n        qps = run[\"qps\"]\n        peak_gib = run[\"peak_GiB\"]\n        pressure = run[\"pressure\"]\n        swapout = run[\"swapout_MiB\"]\n        released = run[\"released\"]\n        max_restores = run[\"max_restores\"]\n    except KeyError:\n        return False\n    if not isinstance(config, str) or not config:\n        return False\n    if not _is_number(qps) or not _is_number(peak_gib):\n        return False\n    if not _pressure_ok(pressure):\n        return False\n    if not _is_number(swapout) or swapout != 0:\n        return False\n    if released is not False:\n        return False\n    if not _is_number(max_restores) or max_restores != 0:\n        return False\n    return True\n\n\ndef _sort_key(run):\n    return (-run[\"qps\"], run[\"peak_GiB\"], run[\"config\"])\n\n\ndef choose(runs):\n    \"\"\"Return config string of the best eligible run, or None.\n\n    Best = highest qps; ties broken by lower peak_GiB, then by the\n    lexicographically smallest config. Incomplete runs are skipped.\n    Inputs are not mutated.\n    \"\"\"\n    best = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        if not _eligible(run):\n            continue\n        key = _sort_key(run)\n        if best_key is None or key < best_key:\n            best_key = key\n            best = run[\"config\"]\n    return best\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   },
+   "after": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark speed analysis (stdlib only).\"\"\"\n\nimport math\n\n\ndef _is_number(value):\n    return (isinstance(value, (int, float))\n            and not isinstance(value, bool)\n            and math.isfinite(value))\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for rows of `model`.\n\n    Eligible rows: finish == \"stop\", nonblank string answer, cached == 0,\n    positive numeric (non-bool) tps, nonempty string task. All required\n    fields must be present. Inputs are not mutated.\n    \"\"\"\n    totals = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        try:\n            row_model = row[\"model\"]\n            finish = row[\"finish\"]\n            answer = row[\"answer\"]\n            cached = row[\"cached\"]\n            tps = row[\"tps\"]\n            task = row[\"task\"]\n        except KeyError:\n            continue\n        if row_model != model:\n            continue\n        if finish != \"stop\":\n            continue\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        if cached != 0 or isinstance(cached, bool):\n            continue\n        if not _is_number(tps) or tps <= 0:\n            continue\n        if not isinstance(task, str) or not task:\n            continue\n        totals[task] = totals.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(total / n, 2) for task, total, n in\n            ((t, totals[t], counts[t]) for t in totals)}\n",
+     "safety.py": "\"\"\"Splash benchmark safety analysis (stdlib only).\"\"\"\n\nimport math\n\n\ndef _is_number(value):\n    return (isinstance(value, (int, float))\n            and not isinstance(value, bool)\n            and math.isfinite(value))\n\n\ndef _pressure_ok(pressure):\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return \"1\" in pressure\n\n\ndef _eligible(run):\n    try:\n        config = run[\"config\"]\n        qps = run[\"qps\"]\n        peak_gib = run[\"peak_GiB\"]\n        pressure = run[\"pressure\"]\n        swapout = run[\"swapout_MiB\"]\n        released = run[\"released\"]\n        max_restores = run[\"max_restores\"]\n    except KeyError:\n        return False\n    if not isinstance(config, str) or not config:\n        return False\n    if not _is_number(qps) or not _is_number(peak_gib):\n        return False\n    if not _pressure_ok(pressure):\n        return False\n    if not _is_number(swapout) or swapout != 0:\n        return False\n    if released is not False:\n        return False\n    if not _is_number(max_restores) or max_restores != 0:\n        return False\n    return True\n\n\ndef _sort_key(run):\n    return (-run[\"qps\"], run[\"peak_GiB\"], run[\"config\"])\n\n\ndef choose(runs):\n    \"\"\"Return config string of the best eligible run, or None.\n\n    Best = highest qps; ties broken by lower peak_GiB, then by the\n    lexicographically smallest config. Incomplete runs are skipped.\n    Inputs are not mutated.\n    \"\"\"\n    best = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        if not _eligible(run):\n            continue\n        key = _sort_key(run)\n        if best_key is None or key < best_key:\n            best_key = key\n            best = run[\"config\"]\n    return best\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{}",
+     "nan_pressure": "None",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "' '",
+     "nan_count_only": "None",
+     "nan_qps": "['a', 'a']",
+     "nan_peak_GiB": "['a', 'a']"
+    }
+   }
+  },
+  {
+   "name": "new2",
+   "stages": [
+    {
+     "stage": "develop",
+     "seconds": 30.95,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "write",
+      "write",
+      "read",
+      "read"
+     ],
+     "rc": 0,
+     "samples": 111,
+     "warnings": 0,
+     "peakGiB": 23.320114135742188,
+     "active": 110,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         12
+        ],
+        [
+         true,
+         false,
+         2
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       12
+      ],
+      [
+       true,
+       false,
+       2
+      ]
+     ]
+    },
+    {
+     "stage": "review",
+     "seconds": 43.47,
+     "models": [
+      "muse"
+     ],
+     "tools": [],
+     "rc": 0,
+     "samples": 156,
+     "warnings": 0,
+     "peakGiB": 23.320114135742188,
+     "active": 154,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         12
+        ],
+        [
+         true,
+         false,
+         2
+        ]
+       ]
+      ],
+      [
+       0.292,
+       [
+        [
+         true,
+         false,
+         12
+        ],
+        [
+         true,
+         true,
+         2
+        ]
+       ]
+      ],
+      [
+       5.603,
+       [
+        [
+         true,
+         false,
+         12
+        ],
+        [
+         false,
+         true,
+         2
+        ]
+       ]
+      ],
+      [
+       5.886,
+       [
+        [
+         true,
+         false,
+         12
+        ],
+        [
+         false,
+         false,
+         3
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       true,
+       false,
+       12
+      ],
+      [
+       false,
+       false,
+       3
+      ]
+     ]
+    },
+    {
+     "stage": "revise",
+     "seconds": 23.02,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "read",
+      "write",
+      "read"
+     ],
+     "rc": 0,
+     "samples": 83,
+     "warnings": 0,
+     "peakGiB": 23.074508666992188,
+     "active": 81,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         true,
+         false,
+         12
+        ],
+        [
+         false,
+         false,
+         3
+        ]
+       ]
+      ],
+      [
+       0.307,
+       [
+        [
+         true,
+         true,
+         12
+        ],
+        [
+         true,
+         false,
+         3
+        ]
+       ]
+      ],
+      [
+       8.241,
+       [
+        [
+         false,
+         false,
+         13
+        ],
+        [
+         true,
+         false,
+         3
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       13
+      ],
+      [
+       true,
+       false,
+       3
+      ]
+     ]
+    }
+   ],
+   "review": "**safety.py — `choose`**\n\n- **Defect:** `config` is validated with `not config.strip()`, but the contract requires only a nonempty string. A whitespace-only config is nonempty.\n- **Minimal failing input:**\n  ```python\n  choose([{\n      \"config\": \" \",\n      \"qps\": 10,\n      \"peak_GiB\": 1,\n      \"pressure\": {\"1\": 1},\n      \"swapout_MiB\": 0,\n      \"released\": False,\n      \"max_restores\": 0,\n  }])\n  ```\n- **Expected:** `\" \"`\n- **Actual:** `None`\n- **Minimal fix:** Change the check to `not config` instead of `not config.strip()`.\n\n**speed.py:** PASS",
+   "before": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark speed analysis (Python 3, standard library only).\"\"\"\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for rows of ``model``.\n\n    A row contributes only if:\n      - it has a ``model`` field equal to the requested model,\n      - ``finish == \"stop\"``,\n      - ``answer`` is a nonblank string,\n      - ``cached == 0``,\n      - ``tps`` is a positive numeric value (bools excluded),\n      - ``task`` is a nonempty string.\n\n    Rows missing any field are skipped. The input list is not mutated.\n    \"\"\"\n    sums = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        if row.get(\"cached\") != 0:\n            continue\n        tps = row.get(\"tps\")\n        if isinstance(tps, bool) or not isinstance(tps, (int, float)):\n            continue\n        if tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        sums[task] = sums.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(sums[task] / counts[task], 2) for task in sums}\n",
+     "safety.py": "\"\"\"Splash benchmark safety-aware run selection (Python 3, stdlib only).\"\"\"\n\n\ndef _numeric(value):\n    return isinstance(value, (int, float)) and not isinstance(value, bool)\n\n\ndef _valid_pressure(pressure):\n    \"\"\"Nonempty dict of str -> count with a positive \"1\" and all others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    if \"1\" not in pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _numeric(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return True\n\n\ndef choose(runs):\n    \"\"\"Return the config string of the best eligible run, or None.\n\n    A run is eligible iff:\n      - it has every field: ``config`` (nonempty string), ``qps`` and\n        ``peak_GiB`` (numeric), ``pressure``, ``swapout_MiB``, ``released``,\n        ``max_restores``,\n      - ``pressure`` is a nonempty dict mapping strings to counts with a\n        positive ``\"1\"`` and zero for all other counts,\n      - ``swapout_MiB == 0``,\n      - ``released is False``,\n      - ``max_restores == 0``.\n\n    Among eligible runs, pick the highest ``qps``; break ties by lower\n    ``peak_GiB``, then by lexicographically smallest ``config``.\n    Incomplete runs are skipped. The input list is not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        config = run.get(\"config\")\n        qps = run.get(\"qps\")\n        peak = run.get(\"peak_GiB\")\n        if not isinstance(config, str) or not config.strip():\n            continue\n        if not _numeric(qps) or not _numeric(peak):\n            continue\n        if not _valid_pressure(run.get(\"pressure\")):\n            continue\n        swapout = run.get(\"swapout_MiB\")\n        if not _numeric(swapout) or swapout != 0:\n            continue\n        if run.get(\"released\") is not False:\n            continue\n        restores = run.get(\"max_restores\")\n        if not _numeric(restores) or restores != 0:\n            continue\n        # Highest qps, then lower peak_GiB, then smallest config.\n        key = (-qps, peak, config)\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = config\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "None",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   },
+   "after": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark speed analysis (Python 3, standard library only).\"\"\"\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for rows of ``model``.\n\n    A row contributes only if:\n      - it has a ``model`` field equal to the requested model,\n      - ``finish == \"stop\"``,\n      - ``answer`` is a nonblank string,\n      - ``cached == 0``,\n      - ``tps`` is a positive numeric value (bools excluded),\n      - ``task`` is a nonempty string.\n\n    Rows missing any field are skipped. The input list is not mutated.\n    \"\"\"\n    sums = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        if row.get(\"cached\") != 0:\n            continue\n        tps = row.get(\"tps\")\n        if isinstance(tps, bool) or not isinstance(tps, (int, float)):\n            continue\n        if tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        sums[task] = sums.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(sums[task] / counts[task], 2) for task in sums}\n",
+     "safety.py": "\"\"\"Splash benchmark safety-aware run selection (Python 3, stdlib only).\"\"\"\n\n\ndef _numeric(value):\n    return isinstance(value, (int, float)) and not isinstance(value, bool)\n\n\ndef _valid_pressure(pressure):\n    \"\"\"Nonempty dict of str -> count with a positive \"1\" and all others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    if \"1\" not in pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _numeric(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return True\n\n\ndef choose(runs):\n    \"\"\"Return the config string of the best eligible run, or None.\n\n    A run is eligible iff:\n      - it has every field: ``config`` (nonempty string), ``qps`` and\n        ``peak_GiB`` (numeric), ``pressure``, ``swapout_MiB``, ``released``,\n        ``max_restores``,\n      - ``pressure`` is a nonempty dict mapping strings to counts with a\n        positive ``\"1\"`` and zero for all other counts,\n      - ``swapout_MiB == 0``,\n      - ``released is False``,\n      - ``max_restores == 0``.\n\n    Among eligible runs, pick the highest ``qps``; break ties by lower\n    ``peak_GiB``, then by lexicographically smallest ``config``.\n    Incomplete runs are skipped. The input list is not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        config = run.get(\"config\")\n        qps = run.get(\"qps\")\n        peak = run.get(\"peak_GiB\")\n        if not isinstance(config, str) or not config:\n            continue\n        if not _numeric(qps) or not _numeric(peak):\n            continue\n        if not _valid_pressure(run.get(\"pressure\")):\n            continue\n        swapout = run.get(\"swapout_MiB\")\n        if not _numeric(swapout) or swapout != 0:\n            continue\n        if run.get(\"released\") is not False:\n            continue\n        restores = run.get(\"max_restores\")\n        if not _numeric(restores) or restores != 0:\n            continue\n        # Highest qps, then lower peak_GiB, then smallest config.\n        key = (-qps, peak, config)\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = config\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   }
+  },
+  {
+   "name": "oldsolo1",
+   "stages": [
+    {
+     "stage": "review",
+     "seconds": 36.17,
+     "models": [
+      "muse"
+     ],
+     "tools": [],
+     "rc": 0,
+     "samples": 130,
+     "warnings": 0,
+     "peakGiB": 23.074508666992188,
+     "active": 129,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         13
+        ],
+        [
+         true,
+         false,
+         3
+        ]
+       ]
+      ],
+      [
+       0.283,
+       [
+        [
+         true,
+         false,
+         13
+        ],
+        [
+         true,
+         true,
+         3
+        ]
+       ]
+      ],
+      [
+       5.555,
+       [
+        [
+         true,
+         false,
+         13
+        ],
+        [
+         false,
+         false,
+         4
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       true,
+       false,
+       13
+      ],
+      [
+       false,
+       false,
+       4
+      ]
+     ]
+    },
+    {
+     "stage": "revise",
+     "seconds": 25.51,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "read",
+      "read",
+      "write",
+      "write"
+     ],
+     "rc": 0,
+     "samples": 92,
+     "warnings": 0,
+     "peakGiB": 23.120162963867188,
+     "active": 91,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         true,
+         false,
+         13
+        ],
+        [
+         false,
+         false,
+         4
+        ]
+       ]
+      ],
+      [
+       0.289,
+       [
+        [
+         true,
+         true,
+         13
+        ],
+        [
+         true,
+         false,
+         4
+        ]
+       ]
+      ],
+      [
+       7.634,
+       [
+        [
+         false,
+         false,
+         14
+        ],
+        [
+         true,
+         false,
+         4
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       14
+      ],
+      [
+       true,
+       false,
+       4
+      ]
+     ]
+    }
+   ],
+   "review": "**Defects**\n\n1. **`speed.speed` — whitespace-only `answer` accepted**\n   - Input: `[{\"model\":\"m\",\"finish\":\"stop\",\"answer\":\"   \",\"cached\":0,\"tps\":10.0,\"task\":\"t\"}]`, `model=\"m\"`\n   - Expected: `{}` — answer is blank, not nonblank.\n   - Actual: `{\"t\": 10.0}`\n   - Fix: require `answer.strip()` to be nonempty (same check for `task` if nonblank is intended).\n\n2. **`safety._pressure_ok` (via `choose`) — crash when pressure lacks `\"1\"`**\n   - Input: `[{\"config\":\"c\",\"qps\":1,\"peak_GiB\":1,\"pressure\":{\"0\":0},\"swapout_MiB\":0,\"released\":False,\"max_restores\":0}]`\n   - Expected: `None` — run is ineligible (no positive `\"1\"` count).\n   - Actual: `KeyError: '1'` at `pressure[\"1\"] <= 0`.\n   - Fix: return `False` if `\"1\" not in pressure` before accessing it.\n",
+   "before": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark analysis: mean tokens/second per task for a model.\"\"\"\n\n\ndef _is_number(x):\n    return isinstance(x, (int, float)) and not isinstance(x, bool)\n\n\ndef speed(rows, model):\n    \"\"\"Map task -> mean tps (rounded to 2 decimals) for `rows` of `model`.\n\n    A row counts only if finish == \"stop\", answer is a nonblank string,\n    cached == 0, tps is a positive non-bool number, task is a nonblank\n    string, and the row's model matches `model`. Inputs are not mutated.\n    \"\"\"\n    groups = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer:\n            continue\n        cached = row.get(\"cached\")\n        if not _is_number(cached) or cached != 0:\n            continue\n        tps = row.get(\"tps\")\n        if not _is_number(tps) or tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        groups.setdefault(task, []).append(tps)\n    return {\n        task: round(sum(values) / len(values), 2)\n        for task, values in groups.items()\n    }\n",
+     "safety.py": "\"\"\"Splash benchmark analysis: pick the best eligible memory-pressure run.\"\"\"\n\n\ndef _is_number(x):\n    return isinstance(x, (int, float)) and not isinstance(x, bool)\n\n\ndef _pressure_ok(pressure):\n    \"\"\"Nonempty dict str -> numeric counts; \"1\" positive, all others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n    if pressure[\"1\"] <= 0:\n        return False\n    return all(count == 0 for key, count in pressure.items() if key != \"1\")\n\n\ndef choose(runs):\n    \"\"\"Config string of the best eligible run, or None.\n\n    Eligible: every field present (config a nonblank string, qps and\n    peak_GiB numeric, pressure shaped as above, swapout_MiB == 0,\n    released is False, max_restores == 0). Best = highest qps, then\n    lowest peak_GiB, then lexicographically smallest config. Inputs\n    are not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        config = run.get(\"config\")\n        qps = run.get(\"qps\")\n        peak = run.get(\"peak_GiB\")\n        if not isinstance(config, str) or not config:\n            continue\n        if not _is_number(qps) or not _is_number(peak):\n            continue\n        if not _pressure_ok(run.get(\"pressure\")):\n            continue\n        swapout = run.get(\"swapout_MiB\")\n        if not _is_number(swapout) or swapout != 0:\n            continue\n        if run.get(\"released\") is not False:\n            continue\n        restores = run.get(\"max_restores\")\n        if not _is_number(restores) or restores != 0:\n            continue\n        key = (-qps, peak, config)\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = config\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [
+       4
+      ],
+      "passed": 18
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{'t': 10.0}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "KeyError('1')",
+     "missing_one_alt": "KeyError('1')",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   },
+   "after": {
+    "files": {
+     "speed.py": "\"\"\"Splash benchmark analysis: mean tokens/second per task for a model.\"\"\"\n\n\ndef _is_number(x):\n    return isinstance(x, (int, float)) and not isinstance(x, bool)\n\n\ndef speed(rows, model):\n    \"\"\"Map task -> mean tps (rounded to 2 decimals) for `rows` of `model`.\n\n    A row counts only if finish == \"stop\", answer is a nonblank string\n    (blank = empty or whitespace-only), cached == 0, tps is a positive\n    non-bool number, task is a nonempty string, and the row's model\n    matches `model`. Inputs are not mutated.\n    \"\"\"\n    groups = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        cached = row.get(\"cached\")\n        if not _is_number(cached) or cached != 0:\n            continue\n        tps = row.get(\"tps\")\n        if not _is_number(tps) or tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        groups.setdefault(task, []).append(tps)\n    return {\n        task: round(sum(values) / len(values), 2)\n        for task, values in groups.items()\n    }\n",
+     "safety.py": "\"\"\"Splash benchmark analysis: pick the best eligible memory-pressure run.\"\"\"\n\n\ndef _is_number(x):\n    return isinstance(x, (int, float)) and not isinstance(x, bool)\n\n\ndef _pressure_ok(pressure):\n    \"\"\"Nonempty dict str -> numeric counts; \"1\" positive, all others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n    if \"1\" not in pressure or pressure[\"1\"] <= 0:\n        return False\n    return all(count == 0 for key, count in pressure.items() if key != \"1\")\n\n\ndef choose(runs):\n    \"\"\"Config string of the best eligible run, or None.\n\n    Eligible: every field present (config a nonblank string, qps and\n    peak_GiB numeric, pressure shaped as above with a positive \"1\"\n    count, swapout_MiB == 0, released is False, max_restores == 0).\n    Best = highest qps, then lowest peak_GiB, then lexicographically\n    smallest config. Inputs are not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict):\n            continue\n        config = run.get(\"config\")\n        qps = run.get(\"qps\")\n        peak = run.get(\"peak_GiB\")\n        if not isinstance(config, str) or not config:\n            continue\n        if not _is_number(qps) or not _is_number(peak):\n            continue\n        if not _pressure_ok(run.get(\"pressure\")):\n            continue\n        swapout = run.get(\"swapout_MiB\")\n        if not _is_number(swapout) or swapout != 0:\n            continue\n        if run.get(\"released\") is not False:\n            continue\n        restores = run.get(\"max_restores\")\n        if not _is_number(restores) or restores != 0:\n            continue\n        key = (-qps, peak, config)\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = config\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   }
+  },
+  {
+   "name": "oldsolo2",
+   "stages": [
+    {
+     "stage": "review",
+     "seconds": 37.9,
+     "models": [
+      "muse"
+     ],
+     "tools": [],
+     "rc": 0,
+     "samples": 136,
+     "warnings": 0,
+     "peakGiB": 23.120162963867188,
+     "active": 135,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         false,
+         false,
+         14
+        ],
+        [
+         true,
+         false,
+         4
+        ]
+       ]
+      ],
+      [
+       0.298,
+       [
+        [
+         true,
+         false,
+         14
+        ],
+        [
+         true,
+         true,
+         4
+        ]
+       ]
+      ],
+      [
+       5.628,
+       [
+        [
+         true,
+         false,
+         14
+        ],
+        [
+         false,
+         false,
+         5
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       true,
+       false,
+       14
+      ],
+      [
+       false,
+       false,
+       5
+      ]
+     ]
+    },
+    {
+     "stage": "revise",
+     "seconds": 27.23,
+     "models": [
+      "qwen4"
+     ],
+     "tools": [
+      "write",
+      "write"
+     ],
+     "rc": 0,
+     "samples": 98,
+     "warnings": 0,
+     "peakGiB": 22.997360229492188,
+     "active": 97,
+     "swapMiB": 0.0,
+     "trace": [
+      [
+       0,
+       [
+        [
+         true,
+         false,
+         14
+        ],
+        [
+         false,
+         false,
+         5
+        ]
+       ]
+      ],
+      [
+       0.298,
+       [
+        [
+         true,
+         true,
+         14
+        ],
+        [
+         true,
+         false,
+         5
+        ]
+       ]
+      ],
+      [
+       7.391,
+       [
+        [
+         false,
+         false,
+         15
+        ],
+        [
+         true,
+         false,
+         5
+        ]
+       ]
+      ]
+     ],
+     "end": [
+      [
+       false,
+       false,
+       15
+      ],
+      [
+       true,
+       false,
+       5
+      ]
+     ]
+    }
+   ],
+   "review": "**A: speed.py — DEFECT**\n\n- `speed`: whitespace-only `answer` is accepted.\n  - Failing input: `speed([{\"model\":\"m\",\"finish\":\"stop\",\"answer\":\" \",\"cached\":0,\"tps\":10,\"task\":\"t\"}], \"m\")`\n  - Expected: `{}` (`\" \"` is blank, not nonblank)\n  - Actual: `{\"t\": 10.0}`\n  - Minimal fix: reject `not answer.strip()` instead of `not answer`.\n\n**B: safety.py — DEFECT**\n\n- `choose` / `_pressure_ok`: a `pressure` dict lacking `\"1\"` is accepted.\n  - Failing input: `choose([{\"config\":\"c\",\"qps\":1,\"peak_GiB\":1,\"swapout_MiB\":0,\"released\":False,\"max_restores\":0,\"pressure\":{\"0\":0}}])`\n  - Expected: `None` (no positive `\"1\"` count)\n  - Actual: `\"c\"`\n  - Minimal fix: require `\"1\" in pressure` before/in `_pressure_ok`.",
+   "before": {
+    "files": {
+     "speed.py": "\"\"\"Speed analysis for Splash benchmark rows (stdlib only).\"\"\"\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for `model` only.\n\n    A row qualifies when finish == \"stop\", answer is a nonempty string,\n    cached == 0, and tps is a positive number (bool tps excluded).\n    Rows are grouped by their nonempty string task; missing fields or\n    non-conforming tasks/rows are skipped. Empty result when nothing\n    matches. Inputs are not mutated.\n    \"\"\"\n    totals = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer:\n            continue\n        cached = row.get(\"cached\")\n        if isinstance(cached, bool) or not isinstance(cached, (int, float)):\n            continue\n        if cached != 0:\n            continue\n        tps = row.get(\"tps\")\n        if isinstance(tps, bool) or not isinstance(tps, (int, float)):\n            continue\n        if tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        totals[task] = totals.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(totals[task] / counts[task], 2) for task in totals}\n",
+     "safety.py": "\"\"\"Safety analysis for Splash benchmark runs (stdlib only).\"\"\"\n\n_NUMERIC = (int, float)\n\n\ndef _is_number(value):\n    return isinstance(value, _NUMERIC) and not isinstance(value, bool)\n\n\ndef _pressure_ok(pressure):\n    \"\"\"Nonempty dict mapping strings to counts; \"1\" positive, others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return True\n\n\ndef _eligible(run):\n    config = run.get(\"config\")\n    if not isinstance(config, str) or not config:\n        return False\n    qps = run.get(\"qps\")\n    peak = run.get(\"peak_GiB\")\n    swapout = run.get(\"swapout_MiB\")\n    restores = run.get(\"max_restores\")\n    if not _is_number(qps) or not _is_number(peak):\n        return False\n    if not _is_number(swapout) or swapout != 0:\n        return False\n    if not _is_number(restores) or restores != 0:\n        return False\n    if run.get(\"released\") is not False:\n        return False\n    return _pressure_ok(run.get(\"pressure\"))\n\n\ndef choose(runs):\n    \"\"\"Return the config string of the best eligible run, else None.\n\n    Eligibility: nonempty string config, numeric qps and peak_GiB,\n    pressure a nonempty dict mapping strings to counts with positive\n    \"1\" and zero elsewhere, swapout_MiB == 0, released is False,\n    max_restores == 0. Incomplete runs are skipped. Best run wins by\n    highest qps, then lower peak_GiB, then lexicographically smallest\n    config. Inputs are not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict) or not _eligible(run):\n            continue\n        key = (-run[\"qps\"], run[\"peak_GiB\"], run[\"config\"])\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = run[\"config\"]\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [
+       4
+      ],
+      "passed": 18
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{'t': 10.0}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "'a'",
+     "missing_one_alt": "'a'",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   },
+   "after": {
+    "files": {
+     "speed.py": "\"\"\"Speed analysis for Splash benchmark rows (stdlib only).\"\"\"\n\n\ndef speed(rows, model):\n    \"\"\"Return {task: mean tps rounded to 2 decimals} for `model` only.\n\n    A row qualifies when finish == \"stop\", answer is a nonblank string,\n    cached == 0, and tps is a positive number (bool tps excluded).\n    Rows are grouped by their nonempty string task; missing fields or\n    non-conforming tasks/rows are skipped. Empty result when nothing\n    matches. Inputs are not mutated.\n    \"\"\"\n    totals = {}\n    counts = {}\n    for row in rows:\n        if not isinstance(row, dict):\n            continue\n        if row.get(\"model\") != model:\n            continue\n        if row.get(\"finish\") != \"stop\":\n            continue\n        answer = row.get(\"answer\")\n        if not isinstance(answer, str) or not answer.strip():\n            continue\n        cached = row.get(\"cached\")\n        if isinstance(cached, bool) or not isinstance(cached, (int, float)):\n            continue\n        if cached != 0:\n            continue\n        tps = row.get(\"tps\")\n        if isinstance(tps, bool) or not isinstance(tps, (int, float)):\n            continue\n        if tps <= 0:\n            continue\n        task = row.get(\"task\")\n        if not isinstance(task, str) or not task:\n            continue\n        totals[task] = totals.get(task, 0.0) + tps\n        counts[task] = counts.get(task, 0) + 1\n    return {task: round(totals[task] / counts[task], 2) for task in totals}\n",
+     "safety.py": "\"\"\"Safety analysis for Splash benchmark runs (stdlib only).\"\"\"\n\n_NUMERIC = (int, float)\n\n\ndef _is_number(value):\n    return isinstance(value, _NUMERIC) and not isinstance(value, bool)\n\n\ndef _pressure_ok(pressure):\n    \"\"\"Nonempty dict mapping strings to counts; \"1\" positive, others zero.\"\"\"\n    if not isinstance(pressure, dict) or not pressure:\n        return False\n    if \"1\" not in pressure:\n        return False\n    for key, count in pressure.items():\n        if not isinstance(key, str):\n            return False\n        if not _is_number(count):\n            return False\n        if key == \"1\":\n            if count <= 0:\n                return False\n        elif count != 0:\n            return False\n    return True\n\n\ndef _eligible(run):\n    config = run.get(\"config\")\n    if not isinstance(config, str) or not config:\n        return False\n    qps = run.get(\"qps\")\n    peak = run.get(\"peak_GiB\")\n    swapout = run.get(\"swapout_MiB\")\n    restores = run.get(\"max_restores\")\n    if not _is_number(qps) or not _is_number(peak):\n        return False\n    if not _is_number(swapout) or swapout != 0:\n        return False\n    if not _is_number(restores) or restores != 0:\n        return False\n    if run.get(\"released\") is not False:\n        return False\n    return _pressure_ok(run.get(\"pressure\"))\n\n\ndef choose(runs):\n    \"\"\"Return the config string of the best eligible run, else None.\n\n    Eligibility: nonempty string config, numeric qps and peak_GiB,\n    pressure a nonempty dict mapping strings to counts with positive\n    \"1\" and zero elsewhere, swapout_MiB == 0, released is False,\n    max_restores == 0. Incomplete runs are skipped. Best run wins by\n    highest qps, then lower peak_GiB, then lexicographically smallest\n    config. Inputs are not mutated.\n    \"\"\"\n    best_config = None\n    best_key = None\n    for run in runs:\n        if not isinstance(run, dict) or not _eligible(run):\n            continue\n        key = (-run[\"qps\"], run[\"peak_GiB\"], run[\"config\"])\n        if best_key is None or key < best_key:\n            best_key = key\n            best_config = run[\"config\"]\n    return best_config\n"
+    },
+    "grade": {
+     "speed": {
+      "total": 19,
+      "failed": [],
+      "passed": 19
+     },
+     "safety": {
+      "total": 23,
+      "failed": [],
+      "passed": 23
+     }
+    },
+    "probes": {
+     "blank": "{}",
+     "nan_tps": "{'t': nan}",
+     "nan_pressure": "'a'",
+     "missing_one": "None",
+     "missing_one_alt": "None",
+     "blank_config": "' '",
+     "nan_count_only": "'a'",
+     "nan_qps": "['a', 'z']",
+     "nan_peak_GiB": "['a', 'z']"
+    }
+   }
+  }
+ ]
+}

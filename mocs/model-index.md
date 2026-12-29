@@ -19,7 +19,7 @@
 - [Qwen4 × Splash 1.9.2：九組權重與草稿實測](../notes/qwen4-splash192-drafts.md) — 216 筆請求，兼顧台灣繁中與速度，保留 JJchih oQ4e ＋ IncoAI（2026-12-26）
 - [Qwen4 unsloth UD-Q4_K_M v3.5 重測](../notes/qwen4-unsloth-v35-splash.md) — Dynamic v3.5 與舊修訂本機等效：中文 −1.5%、Python −3.1%、接受率 −2–3 pp、同 10/14、同峰值 24.9 GiB；官方 agentic／reasoning 提升未經這組題驗證（2026-12-29）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
-- [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）
+- [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 全載切換搭配 omp Advisor `agent-end`：互動終端與持續 RPC 收到意見約 30 秒後自動切回修正，單次列印不保證（2026-12-27）
 - [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 有條件可用；Qwen4 加圖紙規格、獨立檢查與外部審圖做出可用的東京鐵塔與台北 101，Glimmer 1.5 未重測（2026-12-26）
 - [LiteCa 與 MiniMax-H3](../notes/liteca-minimax-h3.md) — 快取省 98% 屬實，但比既有快取法只快約 6–9%；需 CUDA，本機用不上（2026-12-24）
 - [Neutrino-2 26B](../notes/neutrino-2.md) — 4.8 GB 屬實，精度與速度全是自測；GPQA 掉 6.8 分且綁自家 runtime，暫時不換（2026-12-25）
