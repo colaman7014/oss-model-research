@@ -31,9 +31,9 @@
     "prompt_tokens": 3103
    },
    "cache": {
-    "cold_prompt_tokens": 17548,
-    "warm_prompt_tokens": 118,
-    "warm_cache_n": 8800
+    "warm_cache_n": 8800,
+    "cold_prompt_ms": 17548,
+    "warm_prompt_ms": 118
    },
    "rows": [
     {
@@ -378,7 +378,9 @@
      "accepted": 16,
      "ok": true
     }
-   ]
+   ],
+   "zh_essay_stop": "1/5",
+   "zh_essay_empty": "4/5"
   },
   "nano-iq3": {
    "weights": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ3_XXS @230bd636",
@@ -403,9 +405,9 @@
     "prompt_tokens": 3103
    },
    "cache": {
-    "cold_prompt_tokens": 18551,
-    "warm_prompt_tokens": 126,
-    "warm_cache_n": 8800
+    "warm_cache_n": 8800,
+    "cold_prompt_ms": 18551,
+    "warm_prompt_ms": 126
    },
    "rows": [
     {
@@ -747,7 +749,9 @@
      "accepted": 16,
      "ok": true
     }
-   ]
+   ],
+   "zh_essay_stop": "3/5",
+   "zh_essay_empty": "0/5"
   }
  },
  "baseline": "mistral-5-nano-q2.5-m4pro-benchmark.json (OXIL 0.2.7 Q2.5-FITQ-MTP: zh 33.3 tok/s, hard-11 total 2213 s)",

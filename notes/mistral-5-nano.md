@@ -38,7 +38,7 @@ Mistral 與 NVIDIA  jointly pretrain,2026-12-17 發布預覽版:95.2B 總參數�
 - **記憶體剛好塞下。** 載入約 20 秒,整機鎖定記憶體最高 36.9 GiB,沒有新增 swap,壓力正常。Qwen4 與 Muse 都必須先釋放權重,不能同時常駐。舊版 0.2.1 在 48 GB M5 Pro 上[曾大量 swap 後失敗](https://github.com/zach0028/oxil/issues/37),本次未遇到。
 - **範圍限制:** 使用者中途喊停,較難程式題只跑 11/15,每題 2–3 次;`high`／`max`、長上下文、視覺與抽樣長文都沒測。對手約 4-bit,所以這比的是「這台機器該用誰」,不是模型本身高下。
 
-OXIL 權重、引擎與測試程式已刪除;重跑 OXIL 路線需重新下載權重 `72b3b897` 版,發行檔另需 MLX 0.33.0(放在執行檔上層的 `lib/`)。Splash 1.9.3 原生重測(下一節)的權重則在碟上:`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` 的 UD-IQ2_XXS＋UD-IQ3_XXS、`tlwu/NemoChonk-Nano-95B-A7B-DFlash2` 草稿與 mmproj-BF16,共約 62 GiB。
+OXIL 權重、引擎與測試程式已刪除;重跑 OXIL 路線需重新下載權重 `72b3b897` 版,發行檔另需 MLX 0.33.0(放在執行檔上層的 `lib/`)。Splash 1.9.3 原生重測(下一節)的權重則在碟上:`unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` 的 UD-IQ3_XXS、`tlwu/NemoChonk-Nano-95B-A7B-DFlash2` 草稿與 mmproj-BF16;UD-IQ2_XXS 已於 2026-12-30 刪除。
 
 ## Splash 1.9.3 原生重測:UD-IQ2_XXS／UD-IQ3_XXS(2026-12-29)
 
@@ -54,10 +54,11 @@ Splash 1.9.3 原生支援 Nano 家族([#1310](https://github.com/incoai/splash/i
 | 峰值記憶體／壓力 | 30.6 GiB／fair・normal | 34.4 GiB／nominal・**warning** |
 | 專家常駐 | **全部**(22,224 MiB) | 71%(10,268／14,336 slots)＋SSD 串流;視覺塔 3,187 MiB |
 | 4MP 視覺(東京鐵塔四格比較圖) | ✓ 正確 | ✓ 正確 |
-| 前綴快取 | warm 命中 8,800 tokens | 同 |
+| 前綴快取,冷／熱 prompt 處理時間 | 17.5 秒／118 毫秒 | 18.6 秒／126 毫秒 |
+| 千字繁中文章,2,048 tokens 內寫完 | 1/5(另 4 次沒有本文) | 3/5 |
 
-- **比 OXIL Q2.5 路線快 2.1 倍(IQ2)／1.3 倍(IQ3)**(zh 33.3 tok/s),且附帶 OXIL 當時沒有的視覺、工具呼叫與前綴快取;短 prompt TTFT 約 0.17 秒。
-- **IQ3_XXS 是 48G 的正確選擇**(官方文件建議;不掛 `--language-only` 也有 71% 專家常駐)。品質失分與現役同型(tech／context),但繁中指令跟隨整體較好:bot_news／quote／translation 全數通過——Qwen4 v3.5 同題組掛在 quote＋bot_news(公交車),Nano 兩個都抓得住。
+- **繁中生成數字比 OXIL Q2.5 高:2.1 倍(IQ2)／1.3 倍(IQ3)**(OXIL 為 33.3 tok/s;題目不同,只能粗比),並多了視覺。短 prompt 處理時間約 0.17 秒(IQ2)／0.4–0.6 秒(IQ3)。
+- **IQ3_XXS 是兩者中較適合本機的,但不足以取代現役。** 官方文件對 48 GB 建議的是 ISTA-DASLab 的 GSQ-RCO IQ3_XXS,不是這裡測的 unsloth UD-IQ3_XXS。quote／bot_news 通過、Qwen4 v3.5 沒過,但 Nano 開 `low` 思考且輸出上限較高,Qwen4 關思考,兩者分數不能直接比。較難程式題也沒有用 IQ3_XXS 跑過。
 - **IQ2_XXS 快但中文較弱**(文件所說 "loses most in Chinese" 在本機印證):思考冗長到 quote 題 1536 tokens 寫不完、tech 也失分;不是速度與品質兼顧時的首選。
 - 與 release notes 的 M5 Pro 數字(coding 131–139 tok/s)不同協議——那是純程式題平均、這裡是含思考中位數,不能直接相比。
 - **1.9.3 dual 回規**:8080／8081 重啟皆 ready(qwen4 權重常駐、muse idle release);Qwen4 吃 4MP 大圖總耗時 15.4 秒、答案正確,官方修的是 16G M4 的 17 秒讀圖卡頓,本機未見同級卡頓;SSD 快取加密移轉無聲完成。
