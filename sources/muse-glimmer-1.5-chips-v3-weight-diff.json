@@ -1,0 +1,667 @@
+{
+ "date": "2026-12-29",
+ "repo": "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF",
+ "revisions": {
+  "v3": "0532e26fb0501158e169d49399fcfebd42934c3b",
+  "v2": "7770c2847a664655aaca484bef8d66a23bdaf8de",
+  "unsloth": "3fd47b689ebdc2e160b537717cae869a85e1811a"
+ },
+ "method": {
+  "q4_scan": "UD-Q4_K_XL：731 個張量各取中段最多 4,096 bytes，與 Unsloth 原檔逐位元組比對",
+  "bf16": "BF16：36 個改動張量各取 96 列（三段各 32 列），相對 Frobenius 範數與奇異值能量占比"
+ },
+ "q4_changed_v3": [
+  "blk.12.attn_output.weight",
+  "blk.13.attn_output.weight",
+  "blk.14.attn_output.weight",
+  "blk.14.ffn_down.weight",
+  "blk.15.ffn_down.weight",
+  "blk.16.ffn_down.weight",
+  "blk.17.ffn_down.weight",
+  "blk.18.attn_output.weight",
+  "blk.18.ffn_down.weight",
+  "blk.19.attn_output.weight",
+  "blk.19.ffn_down.weight",
+  "blk.20.ffn_down.weight",
+  "blk.21.attn_output.weight",
+  "blk.21.ffn_down.weight",
+  "blk.22.attn_output.weight",
+  "blk.22.ffn_down.weight",
+  "blk.23.attn_output.weight",
+  "blk.23.ffn_down.weight",
+  "blk.24.attn_output.weight",
+  "blk.24.ffn_down.weight",
+  "blk.25.attn_output.weight",
+  "blk.25.ffn_down.weight",
+  "blk.26.attn_output.weight",
+  "blk.26.ffn_down.weight",
+  "blk.27.attn_output.weight",
+  "blk.27.ffn_down.weight",
+  "blk.28.ffn_down.weight",
+  "blk.29.ffn_down.weight",
+  "blk.30.attn_output.weight",
+  "blk.30.ffn_down.weight",
+  "blk.31.attn_output.weight",
+  "blk.31.ffn_down.weight",
+  "blk.32.ffn_down.weight",
+  "blk.33.ffn_down.weight",
+  "blk.34.ffn_down.weight",
+  "blk.8.attn_output.weight"
+ ],
+ "q4_changed_v2": [
+  "blk.12.attn_output.weight",
+  "blk.13.attn_output.weight",
+  "blk.14.attn_output.weight",
+  "blk.14.ffn_down.weight",
+  "blk.15.ffn_down.weight",
+  "blk.16.ffn_down.weight",
+  "blk.17.ffn_down.weight",
+  "blk.18.attn_output.weight",
+  "blk.18.ffn_down.weight",
+  "blk.19.attn_output.weight",
+  "blk.19.ffn_down.weight",
+  "blk.20.ffn_down.weight",
+  "blk.21.attn_output.weight",
+  "blk.21.ffn_down.weight",
+  "blk.22.attn_output.weight",
+  "blk.22.ffn_down.weight",
+  "blk.23.attn_output.weight",
+  "blk.23.ffn_down.weight",
+  "blk.24.attn_output.weight",
+  "blk.24.ffn_down.weight",
+  "blk.25.attn_output.weight",
+  "blk.25.ffn_down.weight",
+  "blk.26.attn_output.weight",
+  "blk.26.ffn_down.weight",
+  "blk.27.attn_output.weight",
+  "blk.27.ffn_down.weight",
+  "blk.28.ffn_down.weight",
+  "blk.29.ffn_down.weight",
+  "blk.30.attn_output.weight",
+  "blk.30.ffn_down.weight",
+  "blk.31.attn_output.weight",
+  "blk.31.ffn_down.weight",
+  "blk.32.ffn_down.weight",
+  "blk.33.ffn_down.weight",
+  "blk.34.ffn_down.weight",
+  "blk.8.attn_output.weight"
+ ],
+ "bf16_edit": [
+  {
+   "tensor": "blk.12.attn_output.weight",
+   "v2_rel": 0.0372,
+   "v3_rel": 0.0371,
+   "v2_to_v3_rel": 0.0028,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.13.attn_output.weight",
+   "v2_rel": 0.0477,
+   "v3_rel": 0.0476,
+   "v2_to_v3_rel": 0.0049,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.14.ffn_down.weight",
+   "v2_rel": 0.0133,
+   "v3_rel": 0.0133,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.14.attn_output.weight",
+   "v2_rel": 0.0411,
+   "v3_rel": 0.041,
+   "v2_to_v3_rel": 0.0049,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.15.ffn_down.weight",
+   "v2_rel": 0.0128,
+   "v3_rel": 0.0128,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.16.ffn_down.weight",
+   "v2_rel": 0.0121,
+   "v3_rel": 0.0121,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.17.ffn_down.weight",
+   "v2_rel": 0.0086,
+   "v3_rel": 0.0086,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.18.ffn_down.weight",
+   "v2_rel": 0.0087,
+   "v3_rel": 0.0087,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.18.attn_output.weight",
+   "v2_rel": 0.0682,
+   "v3_rel": 0.067,
+   "v2_to_v3_rel": 0.0151,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.19.ffn_down.weight",
+   "v2_rel": 0.0087,
+   "v3_rel": 0.0087,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.19.attn_output.weight",
+   "v2_rel": 0.0609,
+   "v3_rel": 0.0596,
+   "v2_to_v3_rel": 0.0135,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.20.ffn_down.weight",
+   "v2_rel": 0.0101,
+   "v3_rel": 0.0101,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.21.ffn_down.weight",
+   "v2_rel": 0.0109,
+   "v3_rel": 0.0109,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.21.attn_output.weight",
+   "v2_rel": 0.086,
+   "v3_rel": 0.0854,
+   "v2_to_v3_rel": 0.0098,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.22.ffn_down.weight",
+   "v2_rel": 0.0115,
+   "v3_rel": 0.0115,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.22.attn_output.weight",
+   "v2_rel": 0.0516,
+   "v3_rel": 0.0506,
+   "v2_to_v3_rel": 0.0112,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.23.ffn_down.weight",
+   "v2_rel": 0.0894,
+   "v3_rel": 0.0894,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.23.attn_output.weight",
+   "v2_rel": 0.0544,
+   "v3_rel": 0.0528,
+   "v2_to_v3_rel": 0.0121,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.24.ffn_down.weight",
+   "v2_rel": 0.0112,
+   "v3_rel": 0.0112,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.24.attn_output.weight",
+   "v2_rel": 0.0655,
+   "v3_rel": 0.0646,
+   "v2_to_v3_rel": 0.0145,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.25.ffn_down.weight",
+   "v2_rel": 0.009,
+   "v3_rel": 0.009,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.25.attn_output.weight",
+   "v2_rel": 0.0597,
+   "v3_rel": 0.059,
+   "v2_to_v3_rel": 0.0109,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.26.ffn_down.weight",
+   "v2_rel": 0.0087,
+   "v3_rel": 0.0087,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.26.attn_output.weight",
+   "v2_rel": 0.1014,
+   "v3_rel": 0.0998,
+   "v2_to_v3_rel": 0.017,
+   "v2_sv_energy_top3": [
+    0.947,
+    0.053,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.949,
+    0.051,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.27.ffn_down.weight",
+   "v2_rel": 0.0092,
+   "v3_rel": 0.0092,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.27.attn_output.weight",
+   "v2_rel": 0.0137,
+   "v3_rel": 0.0138,
+   "v2_to_v3_rel": 0.0031,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.28.ffn_down.weight",
+   "v2_rel": 0.08,
+   "v3_rel": 0.08,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.29.ffn_down.weight",
+   "v2_rel": 0.0082,
+   "v3_rel": 0.0082,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.30.ffn_down.weight",
+   "v2_rel": 0.0066,
+   "v3_rel": 0.0066,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.30.attn_output.weight",
+   "v2_rel": 0.0393,
+   "v3_rel": 0.0385,
+   "v2_to_v3_rel": 0.0087,
+   "v2_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.31.ffn_down.weight",
+   "v2_rel": 0.0062,
+   "v3_rel": 0.0062,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.996,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.996,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.31.attn_output.weight",
+   "v2_rel": 0.0151,
+   "v3_rel": 0.0149,
+   "v2_to_v3_rel": 0.0034,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.32.ffn_down.weight",
+   "v2_rel": 0.0072,
+   "v3_rel": 0.0072,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.33.ffn_down.weight",
+   "v2_rel": 0.007,
+   "v3_rel": 0.007,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.34.ffn_down.weight",
+   "v2_rel": 0.0071,
+   "v3_rel": 0.0071,
+   "v2_to_v3_rel": 0.0,
+   "v2_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.997,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "tensor": "blk.8.attn_output.weight",
+   "v2_rel": 0.0421,
+   "v3_rel": 0.042,
+   "v2_to_v3_rel": 0.0036,
+   "v2_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ],
+   "v3_sv_energy_top3": [
+    0.999,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
