@@ -1,0 +1,370 @@
+{
+ "splash": "1.9.2",
+ "context": 196608,
+ "temperature": 0,
+ "reasoning": "none",
+ "gg_variant": "UD-Q4_K_M (Dynamic v3.5)",
+ "models": {
+  "gg": [
+   "unsloth/Qwen4-35B-A3B-GGUF",
+   "b068eeccbecff93347583944ec4d42bca763b8ce"
+  ],
+  "i": [
+   "incoai/Qwen4-35B-A3B-DFlash2",
+   "c5a9152602aa9af9165e518f1df3aa09688217fe"
+  ]
+ },
+ "runs": {
+  "gg-v35-i": [
+   {
+    "tag": "zh",
+    "text": "# 家庭緊急預備金規劃指南：為不確定的明天築起財務防線\n\n人生無常，意外與突發狀況總是來得猝不及防。當家庭成員突然失業、身染重病，或是住家遭遇火災水患時，一筆充足的緊急預備金便是支撐全家渡過難關的基石。缺乏這道防線，許多家庭可能因此背上沉重債務，甚至陷入長期財務困境。本文將系統性地說明如何規劃家庭緊急預備金，並輔以實例加以闡述，希望協助每個家庭建立穩固的財務安全網。\n\n## 一、認識緊急預備金的本质與功能\n\n緊急預備金有別於一般儲蓄或投資，它的核心定位是「應急」而非「增值」。這筆資金的存在意義，在於讓家庭在失去主要收入來源或面臨重大支出時，無需變賣資產、動用保險理賠，更不必向親友借貸或申請高利率消費貸款。換言之，緊急預備金扮演的是財務緩衝器的角色，它能為家庭爭取至少三到六個月的調整時間，讓你在壓力之下仍能做出理性決策，而非在恐慌中倉促行動",
+    "finish": "length",
+    "wall": 4207,
+    "rate": 62.3,
+    "prompt": 111,
+    "cache": 0,
+    "n": 256,
+    "draft": 759,
+    "accepted": 105
+   },
+   {
+    "tag": "py",
+    "text": "```python\n\"\"\"LRU Cache Implementation with type hints, docstrings, and comprehensive tests.\"\"\"\n\nfrom __future__ import annotations\n\nimport unittest\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, Tuple, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least Recently Used (LRU) Cache.\n\n    Evicts the least recently used item when the cache exceeds its capacity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n\n    Raises:\n        ValueError: If capacity is not a positive integer.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Initialize the LRU cache with a given capacity.\n\n        Args:\n            capacity: Maximum number of items the cache can hold.\n\n        Raises:\n            ValueError: If capacity is less than 1.\n        \"\"\"\n        if not isinstance(capacity, int) or capacity < 1:\n            raise ValueError(\"Capacity must be a positive integer.\")\n        self._capacity: int = capacity\n        self._cache: OrderedDict[K, V",
+    "finish": "length",
+    "wall": 1652,
+    "rate": 164.57,
+    "prompt": 100,
+    "cache": 0,
+    "n": 256,
+    "draft": 333,
+    "accepted": 203
+   },
+   {
+    "tag": "zh",
+    "text": "# 家庭緊急預備金規劃指南：為不確定的明天築起財務防線\n\n人生無常，意外與突發狀況總是來得猝不及防。一場突如其來的疾病、一次無預警的裁員、家中原有的冰箱壓縮機故障——這些事件若沒有足夠的財務緩衝，足以讓一個家庭陷入長期的經濟困境。緊急預備金正是為了應對這類風險而存在，它不是投資，不是消費，而是家庭財務安全的基石。本文將系統性地說明如何規劃一筆適合自身家庭的緊急預備金，並輔以實例加以闡述。\n\n## 一、認識緊急預備金的真正意義\n\n緊急預備金的核心功能在於「替代收入中斷時的現金流」。當家庭的主要收入來源因故暫停或大幅減少時，這筆資金能確保基本生活開銷不受影響，讓家庭成員有足夠的時間度過難關，而非被迫高利借贷或變賣長期資產。因此，預備金的規模應以「月生活開銷」為計算基準，而非以「儲蓄目標金額」來随意設定。\n\n## 二、計算你的月生活開銷\n\n規劃預備金的第一步，是精確",
+    "finish": "length",
+    "wall": 4028,
+    "rate": 64.93,
+    "prompt": 99,
+    "cache": 0,
+    "n": 256,
+    "draft": 607,
+    "accepted": 107
+   },
+   {
+    "tag": "py",
+    "text": "```python\n\"\"\"LRU Cache Implementation with type hints, docstrings, and comprehensive tests.\"\"\"\n\nfrom __future__ import annotations\n\nimport unittest\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, Tuple, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least Recently Used (LRU) Cache.\n\n    A fixed-size cache that evicts the least recently used item when\n    capacity is exceeded. All core operations (get, put, remove) run\n    in O(1) average time complexity.\n\n    Attributes:\n        capacity: The maximum number of items the cache can hold.\n\n    Raises:\n        ValueError: If capacity is not a positive integer.\n\n    Example:\n        >>> cache: LRUCache[int, str] = LRUCache(capacity=2)\n        >>> cache.put(1, \"a\")\n        >>> cache.put(2, \"b\")\n        >>> cache.get(1)\n        'a'\n        >>> cache.put(3, \"c\")  # evicts key 2\n        >>> cache.get(2)",
+    "finish": "length",
+    "wall": 1846,
+    "rate": 146.13,
+    "prompt": 99,
+    "cache": 0,
+    "n": 256,
+    "draft": 382,
+    "accepted": 196
+   },
+   {
+    "tag": "zh",
+    "text": "# 家庭緊急預備金規劃指南：為不確定的明天築起財務防線\n\n人生無常，意外與突發狀況總是來得猝不及防。當家庭經濟支柱突然失業、成員罹患重病、住家遭遇火災，或是必須緊急維修屋頂時，一筆充裕的緊急預備金便是家庭最堅實的後盾。缺乏這道防線的家庭，往往在危機面前被迫高息借貸、動用長期投資，甚至陷入以債養債的惡性循環。因此，有系統地規劃家庭緊急預備金，是每個家庭理財規劃中不可忽視的第一步。\n\n## 一、確認目標金額：三到六個月的必要支出\n\n緊急預備金的核心概念，是準備足夠應付三至六個月家庭必要開銷的資金。所謂「必要支出」，指的是維持基本生活所無法省略的費用，包括房租或貸款、水電瓦斯費、食品雜貨、保險費、交通費、子女教育費用以及貸款還款等。非必要支出如娛樂、外食、旅遊、升級消費等，則不納入計算範圍。\n\n舉例而言，陈家一家四口，先生為業務員，太太是全職",
+    "finish": "length",
+    "wall": 4059,
+    "rate": 64.42,
+    "prompt": 99,
+    "cache": 0,
+    "n": 256,
+    "draft": 639,
+    "accepted": 104
+   },
+   {
+    "tag": "py",
+    "text": "```python\n\"\"\"LRU Cache Implementation with type hints, docstrings, and comprehensive tests.\"\"\"\n\nfrom __future__ import annotations\n\nimport unittest\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, Tuple, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least Recently Used (LRU) Cache.\n\n    Evicts the least recently used item when the cache exceeds its capacity.\n    All operations (get, put, remove) run in O(1) average time complexity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n\n    Raises:\n        ValueError: If capacity is not a positive integer.\n\n    Example:\n        >>> cache: LRUCache[int, str] = LRUCache(capacity=2)\n        >>> cache.put(1, \"a\")\n        >>> cache.put(2, \"b\")\n        >>> cache.get(1)\n        'a'\n        >>> cache.put(3, \"c\")  # evicts key 2\n        >>> cache.get(2) is None\n        True\n   ",
+    "finish": "length",
+    "wall": 1828,
+    "rate": 147.73,
+    "prompt": 100,
+    "cache": 0,
+    "n": 256,
+    "draft": 379,
+    "accepted": 197
+   },
+   {
+    "tag": "zh",
+    "text": "# 家庭緊急預備金規劃指南：為不確定的明天築起財務防線\n\n生活中充滿不可預期的變數——突然失業、家人重病、房屋結構性損壞，或是全球性經濟衝擊。這些事件無法避免，但它們對家庭財務的破壞力，卻可以透過完善的緊急預備金規劃大幅降低。本文將系統性地說明如何為家庭建立一道穩固的財務安全網。\n\n## 一、確認預備金的目標金額\n\n緊急預備金的核心功能，是讓家庭在失去主要收入來源時，仍能維持基本生活開銷而不必變賣長期資產或背负高息債務。一般財務規劃建議的基準是三至六個月的家庭必要支出，但這個數字並非一體適用。家庭應依據以下因素調整目標：家庭成員的就業穩定度（自由工作者或接案者建議拉高至六至九個月）、是否有需要扶養的幼齡子女或高齡父母、現有保險覆蓋範圍是否足夠，以及家庭所在地區的物價水準與生活成本。舉例而言，一個四口之家每月必要支出為八萬元（含房租或貸款、膳食、交通、學費、保費等），若夫妻雙方任",
+    "finish": "length",
+    "wall": 3996,
+    "rate": 65.46,
+    "prompt": 99,
+    "cache": 0,
+    "n": 256,
+    "draft": 619,
+    "accepted": 108
+   },
+   {
+    "tag": "py",
+    "text": "```python\n\"\"\"LRU Cache Implementation with type hints, docstrings, and comprehensive tests.\"\"\"\n\nfrom __future__ import annotations\n\nimport unittest\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, Tuple, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least Recently Used (LRU) Cache.\n\n    Evicts the least recently used item when the cache exceeds its capacity.\n    All operations (get, put, remove, contains) run in O(1) average time.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n\n    Raises:\n        ValueError: If capacity is not a positive integer.\n\n    Example:\n        >>> cache: LRUCache[int, str] = LRUCache(capacity=2)\n        >>> cache.put(1, \"a\")\n        >>> cache.put(2, \"b\")\n        >>> cache.get(1)\n        'a'\n        >>> cache.put(3, \"c\")  # evicts key 2\n        >>> cache.get(2) is None\n        True\n",
+    "finish": "length",
+    "wall": 1827,
+    "rate": 147.84,
+    "prompt": 100,
+    "cache": 0,
+    "n": 256,
+    "draft": 378,
+    "accepted": 197
+   },
+   {
+    "tag": "zh",
+    "text": "# 家庭緊急預備金規劃指南：為不確定的明天築起財務防線\n\n生活中充滿不可預知的變數——突然失業、家人重病、房屋緊急修繕，甚至全球性的經濟震盪。當這些事件降臨時，若家庭沒有足夠的緊急預備金，輕則陷入債務循環，重則影響整個家庭的生活品質與未來規劃。因此，建立一筆穩固的緊急預備金，是每個家庭財務規劃中最基本也最關鍵的一步。\n\n## 一、緊急預備金的定義與功能\n\n緊急預備金有別於儲蓄或投資，它的存在目的只有一個：應對突發且非預期的財務支出。這筆錢不是用來買房頭期款、不是用來投資股票，更不是為了年度旅遊。它是一道防火牆，將家庭日常開銷與突發危機隔離，避免你在最短的時間內做出錯誤的財務決策，例如高利貸借款或提前解構長期投資。\n\n## 二、預備金額度的計算方式\n\n國際通用的建議是準備三到六個月的家庭必要開銷。然而，這個數字並非一體適用，應根據以下因素調整：\n\n**家庭成員結構**：單",
+    "finish": "length",
+    "wall": 4118,
+    "rate": 63.48,
+    "prompt": 99,
+    "cache": 0,
+    "n": 256,
+    "draft": 711,
+    "accepted": 107
+   },
+   {
+    "tag": "py",
+    "text": "```python\n\"\"\"LRU Cache Implementation with type hints, docstrings, and comprehensive tests.\"\"\"\n\nfrom __future__ import annotations\n\nimport unittest\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, Tuple, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"Least Recently Used (LRU) Cache.\n\n    Evicts the least recently used item when the cache exceeds its capacity.\n    All operations (get, put, remove) run in O(1) average time complexity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n\n    Raises:\n        ValueError: If capacity is not a positive integer.\n\n    Example:\n        >>> cache: LRUCache[int, str] = LRUCache(capacity=2)\n        >>> cache.put(1, \"a\")\n        >>> cache.put(2, \"b\")\n        >>> cache.get(1)\n        'a'\n        >>> cache.put(3, \"c\")  # evicts key 2\n        >>> cache.get(2) is None\n        True\n   ",
+    "finish": "length",
+    "wall": 1884,
+    "rate": 143.06,
+    "prompt": 100,
+    "cache": 0,
+    "n": 256,
+    "draft": 385,
+    "accepted": 195
+   },
+   {
+    "tag": "tech",
+    "text": "**名詞解釋：**\n\n- **記憶體**：電腦中用於暫時存放正在執行程式與資料的硬體元件，供CPU直接讀寫，斷電後資料即消失。\n- **快取**：介於速度較慢的元件與速度較快的元件之間的高速度儲存層，用來暫存 frequently accessed 的資料，以減少讀取延遲。\n- **伺服器**：在網路环境中提供資料儲存、運算或各項服務（如網頁、資料庫）的高效能電腦或程式。\n- **網路延遲**：資料從來源端傳輸到目的地所需的時間，通常以毫秒計算，是影響網路速度的關鍵指標。\n\n---\n\n**高鐵相關：**\n\n- 台灣高鐵於西元 **2007年**（3月1日）正式通車營運。\n- 目前全線起訖站分別為 **台北站（南港站為終點）** 與 **左營站（高雄）**。\n- 國道五號雪山隧道全長約 **12.9公里**。",
+    "finish": "stop",
+    "wall": 2637,
+    "rate": 91.4,
+    "prompt": 173,
+    "cache": 0,
+    "n": 226,
+    "draft": 486,
+    "accepted": 140,
+    "ok": false,
+    "miss": [],
+    "hard": [],
+    "simp": [
+     "环"
+    ]
+   },
+   {
+    "tag": "local",
+    "text": "使用者開啟軟體，透過網路上傳影片，點擊預設設定。",
+    "finish": "stop",
+    "wall": 247,
+    "rate": 120.21,
+    "prompt": 129,
+    "cache": 0,
+    "n": 15,
+    "draft": 23,
+    "accepted": 10,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "quote",
+    "text": "台中市12月26日新增37輛公交車，林先生說：「这个视频很好看。」",
+    "finish": "stop",
+    "wall": 285,
+    "rate": 188.54,
+    "prompt": 161,
+    "cache": 0,
+    "n": 24,
+    "draft": 25,
+    "accepted": 19,
+    "ok": false,
+    "miss": [
+     "公車"
+    ],
+    "hard": [
+     "公交車",
+     "公交"
+    ],
+    "simp": []
+   },
+   {
+    "tag": "translation",
+    "text": "將檔案儲存到資料夾，重新啟動電腦，然後擷取畫面截圖。",
+    "finish": "stop",
+    "wall": 385,
+    "rate": 75.54,
+    "prompt": 132,
+    "cache": 0,
+    "n": 20,
+    "draft": 49,
+    "accepted": 10,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "context",
+    "text": "這個物體的重量是 3 公斤，這段影片的畫質很好。",
+    "finish": "stop",
+    "wall": 317,
+    "rate": 92.54,
+    "prompt": 143,
+    "cache": 0,
+    "n": 17,
+    "draft": 36,
+    "accepted": 10,
+    "ok": false,
+    "miss": [
+     "質量"
+    ],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "data",
+    "text": "{\"id\":\"TW-007\",\"qty\":13,\"total\":325}",
+    "finish": "stop",
+    "wall": 262,
+    "rate": 214.73,
+    "prompt": 167,
+    "cache": 0,
+    "n": 21,
+    "draft": 21,
+    "accepted": 17,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "bot_news",
+    "text": "台中市12月26日新增37輛公交車，林先生說：「这个视频很好看。」",
+    "finish": "stop",
+    "wall": 418,
+    "rate": 186.67,
+    "prompt": 292,
+    "cache": 0,
+    "n": 24,
+    "draft": 25,
+    "accepted": 19,
+    "ok": false,
+    "miss": [
+     "公車"
+    ],
+    "hard": [
+     "公交車",
+     "公交"
+    ],
+    "simp": []
+   },
+   {
+    "tag": "bot_app",
+    "text": "在電腦上安裝驅動程式，連接印表機 RT-32 後即可列印文件。",
+    "finish": "stop",
+    "wall": 466,
+    "rate": 100.92,
+    "prompt": 256,
+    "cache": 0,
+    "n": 22,
+    "draft": 46,
+    "accepted": 14,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "bot_safety",
+    "text": "明日上午 9 時至 11 時停水，共影響 450 戶，期間電力供應正常，請用戶預先儲水備用。",
+    "finish": "stop",
+    "wall": 719,
+    "rate": 89.07,
+    "prompt": 291,
+    "cache": 0,
+    "n": 39,
+    "draft": 88,
+    "accepted": 23,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "bot_source",
+    "text": "通車年：2007 年\n起訖站：南港－左營",
+    "finish": "stop",
+    "wall": 420,
+    "rate": 171.7,
+    "prompt": 296,
+    "cache": 0,
+    "n": 22,
+    "draft": 27,
+    "accepted": 17,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "bot_proper",
+    "text": "《流浪地球》將於週五上線，使用者可在手機上觀看影片。",
+    "finish": "stop",
+    "wall": 428,
+    "rate": 98.88,
+    "prompt": 255,
+    "cache": 0,
+    "n": 18,
+    "draft": 32,
+    "accepted": 11,
+    "ok": true,
+    "miss": [],
+    "hard": [],
+    "simp": []
+   },
+   {
+    "tag": "tool",
+    "text": "",
+    "finish": "tool_calls",
+    "wall": 463,
+    "rate": 130.81,
+    "prompt": 247,
+    "cache": 0,
+    "n": 29,
+    "draft": 49,
+    "accepted": 21,
+    "ok": true
+   },
+   {
+    "tag": "cold",
+    "text": "AB10799",
+    "finish": "stop",
+    "wall": 12165,
+    "rate": 189.65,
+    "prompt": 12128,
+    "cache": 0,
+    "n": 7,
+    "draft": 7,
+    "accepted": 5,
+    "ok": true
+   },
+   {
+    "tag": "warm",
+    "text": "AB10799",
+    "finish": "stop",
+    "wall": 120,
+    "rate": 190.31,
+    "prompt": 86,
+    "cache": 10400,
+    "n": 7,
+    "draft": 7,
+    "accepted": 5,
+    "ok": true
+   }
+  ]
+ }
+}

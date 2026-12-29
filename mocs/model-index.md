@@ -16,6 +16,7 @@
 - [Gemma 4 E2B 跑在 Neural Engine](../notes/gemma-4-e2b-ane.md) — 讀 16K 是 GPU 版 3.1 倍、摘要耗電約 1/12，但程式 0/5；只適合背景摘要與分類，不取代 Qwen4／Muse（2026-12-26）
 - [Muse Bot 怎麼選圖像模型](../notes/muse-image-models.md) — FLUX.2 畫底圖、Qwen-Image 畫短字；四格漫畫試 ERNIE（2026-12-22）
 - [Qwen4 × Splash 1.9.2：九組權重與草稿實測](../notes/qwen4-splash192-drafts.md) — 216 筆請求，兼顧台灣繁中與速度，保留 JJchih oQ4e ＋ IncoAI（2026-12-26）
+- [Qwen4 unsloth UD-Q4_K_M v3.5 重測](../notes/qwen4-unsloth-v35-splash.md) — Dynamic v3.5 與舊修訂本機等效：中文 −1.5%、Python −3.1%、接受率 −2–3 pp、同 10/14、同峰值 24.9 GiB；官方 agentic／reasoning 提升未經這組題驗證（2026-12-29）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 48 GB 可行：Qwen4 專家串流 8 GiB＋Muse 純文字，合計 32.3 GiB；Qwen4 程式 148→55 tok/s（2026-12-23）
 - [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 有條件可用；Qwen4 加圖紙規格、獨立檢查與外部審圖做出可用的東京鐵塔與台北 101，Glimmer 1.5 未重測（2026-12-26）
