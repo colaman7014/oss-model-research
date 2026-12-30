@@ -11,6 +11,7 @@
 
 ## 應用與協作
 
+- [Qwen4 工具決策分流到 Neural Engine](../notes/qwen4-ane-tool-routing.md) — 可加在 Splash 前的代理層，但工具回合思考中位數僅 206 token，預期收益有限；先測限制思考，尚未實作（2026-12-31）
 - [Qwen4 與 Glimmer 1.5 同時常駐](../notes/qwen4-muse-coexist.md) — 全載切換搭配 omp Advisor `agent-end`：互動終端與持續 RPC 收到意見約 30 秒後自動切回修正，單次列印不保證（2026-12-27）
 - [Sculta＋本機模型做 3D 建築](../notes/sculta-local-3d-landmarks.md) — 有條件可用；Qwen4 加圖紙規格、獨立檢查與外部審圖做出可用的東京鐵塔與台北 101，Glimmer 1.5 未重測（2026-12-26）
 

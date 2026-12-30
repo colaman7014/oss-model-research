@@ -5,7 +5,7 @@ type: evergreen-note
 status: active
 tags: [gemma, neural-engine, litert-lm, core-ai, apple-silicon]
 review-by: 2027-02
-related: [iphone-17-pro-local-models.md, gemma-4-26b-splash.md, qwen4-splash192-drafts.md, muse-glimmer-1.5.md]
+related: [iphone-17-pro-local-models.md, gemma-4-26b-splash.md, qwen4-splash192-drafts.md, muse-glimmer-1.5.md, qwen4-ane-tool-routing.md]
 ---
 
 # Gemma 4 E2B 跑在 Neural Engine：能否分擔 Qwen4 或 Muse 的工作？
