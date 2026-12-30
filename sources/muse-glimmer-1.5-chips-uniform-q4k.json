@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-30",
+  "splash": "1.9.2",
+  "rule": "quant_uniform_q4k（runtime/metal/abi/QuantFormat.h）：每塊子區塊係數全為 1、最小值相同",
+  "method": "418 個 Q4_K 張量各從中段取連續 2048 個區塊（每塊 144 bytes），逐塊套用規則",
+  "files": {
+    "official": "meta-models/Muse-Glimmer-1.5-30B-GGUF@916bf4e6737f INT4-Q4_K",
+    "unsloth": "unsloth/Muse-Glimmer-1.5-30B-GGUF@3fd47b689ebdc2e160b537717cae869a85e1811a UD-Q4_K_XL",
+    "chips": "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-V2-GGUF@9c0bbd09f5a4d2d5baca2af7220283a78ba0f01f UD-Q4_K_XL"
+  },
+  "sampled_blocks": 856064,
+  "nonuniform_blocks": {
+    "official": 0,
+    "chips": 140366,
+    "unsloth": 72947
+  },
+  "nonuniform_tensors": {
+    "official": 0,
+    "chips": 418,
+    "unsloth": 418
+  },
+  "unsloth_vs_official": {
+    "blocks_with_different_codes": 0,
+    "max_relative_scale_difference": 0.0019926127527216176,
+    "max_relative_min_difference": 0.001985497237569061
+  },
+  "chips_equals_unsloth_tensors": 382,
+  "size": {
+    "projection_and_head_blocks": 103549056,
+    "saved_bytes_per_block": 12,
+    "predicted_bytes": 1242588672,
+    "observed_bytes": 1242169344
+  }
+}
