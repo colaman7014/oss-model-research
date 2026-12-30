@@ -30,5 +30,20 @@
     "saved_bytes_per_block": 12,
     "predicted_bytes": 1242588672,
     "observed_bytes": 1242169344
+  },
+  "splash_1.9.3": {
+    "date": "2026-12-30",
+    "live_official_target_weights_bytes": 14441709568,
+    "method": "serve-native，context 8192、含視覺塔、記憶體上限 8 GiB：引擎在載入前拒絕並印出需求量。官方檔的副本各只改一個區塊的標頭，4-bit 碼不變",
+    "required_bytes": {
+      "official": 19303698432,
+      "one_sampled_block_with_unsloth_header": 20545867776,
+      "one_unsampled_block_with_scale_2": 19303698432
+    },
+    "patched_tensor": "blk.3.attn_gate.weight",
+    "sampled_block": "列 0、區塊 0",
+    "unsampled_block": "列 0、區塊 1",
+    "difference_bytes": 1242169344,
+    "not_run": "未抽樣位置的壞塊在實際載入時觸發的重新規劃"
   }
 }
