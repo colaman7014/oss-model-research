@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-30",
+  "machine": "Apple M4 Pro, 48 GB",
+  "tinyasr": {
+    "commit": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+    "pack": "zh.tzf",
+    "lang": "zh-Hant",
+    "mode": "file, default beam",
+    "threads": 4
+  },
+  "whisper": {
+    "model": "mlx-community/whisper-large-v3-turbo",
+    "language": "zh",
+    "initial_prompt": "以下是台灣華語，請以繁體中文轉錄。",
+    "temperature": 0,
+    "note": "本次以 API 帶 CLI 預設參數執行；課程 B 另以原 CLI 重跑，文字完全相同"
+  },
+  "data": {
+    "cv": "OpenFormosa/common_voice_25_zh-TW test, random.Random seed 20261230, 300/5119, 1105.3 s",
+    "lecture_a": "andybi7676/ntuml2021_long shard 00000, ML2021_ASR_ST-0..68",
+    "lecture_b": "andybi7676/ntuml2021_long shard 00008, ML2021_ASR_ST-552..620",
+    "lecture_total_sec": 3954.7
+  },
+  "scoring": "Levenshtein over CJK chars + latin words after NFKC, lowercase, punctuation removal, OpenCC t2s, digits to Chinese numerals",
+  "results": {
+    "cv": {
+      "tinyasr": {
+        "err": 0.1066,
+        "exact": "181/300"
+      },
+      "whisper": {
+        "err": 0.0989,
+        "exact": "182/300"
+      }
+    },
+    "lecture_a": {
+      "tinyasr": {
+        "err": 0.1373,
+        "en_hit": "452/671"
+      },
+      "whisper": {
+        "err": 0.1035,
+        "en_hit": "501/671"
+      },
+      "whisper_no_condition": {
+        "err": 0.0689,
+        "en_hit": "554/671"
+      }
+    },
+    "lecture_b": {
+      "tinyasr": {
+        "err": 0.1583,
+        "en_hit": "262/480"
+      },
+      "whisper": {
+        "err": 0.6017,
+        "en_hit": "176/480",
+        "loops": [
+          "420-1410 s",
+          "1971-1999 s"
+        ]
+      },
+      "whisper_no_condition": {
+        "err": 0.072,
+        "en_hit": "325/480"
+      }
+    },
+    "lecture_total": {
+      "tokens": 17443,
+      "tinyasr": 0.1479,
+      "whisper": 0.354,
+      "whisper_no_condition": 0.0705
+    },
+    "synthetic_terms_8": {
+      "tinyasr": {
+        "err": 0.1732,
+        "en_hit": "18/32"
+      },
+      "tinyasr_context": {
+        "err": 0.1181,
+        "en_hit": "23/32"
+      },
+      "whisper": {
+        "err": 0.1417,
+        "en_hit": "19/32"
+      }
+    },
+    "silence_60s_and_noise_60s": {
+      "tinyasr": "皆為空白",
+      "whisper": "皆有幻覺文字",
+      "whisper_no_condition": "皆有幻覺文字"
+    }
+  },
+  "seconds": {
+    "lecture": {
+      "tinyasr_1_thread": 194.23,
+      "tinyasr_4_threads": 96.87,
+      "tinyasr_8_threads": 97.73,
+      "whisper": 124.05,
+      "whisper_no_condition": 108.79
+    },
+    "cv": {
+      "tinyasr": 16.23,
+      "whisper": 150.65
+    }
+  },
+  "peak_memory_footprint_bytes": {
+    "tinyasr_lecture": 476807864,
+    "tinyasr_lecture_note": "含測試程式讀入的音檔緩衝約 127 MB",
+    "tinyasr_short": 116654464,
+    "whisper_lecture": 7197887080,
+    "whisper_cv": 3311979016
+  }
+}

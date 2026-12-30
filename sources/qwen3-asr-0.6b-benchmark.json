@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-30",
+  "machine": "Apple M4 Pro, 48 GB",
+  "models": {
+    "whisper": "mlx-community/whisper-large-v3-turbo, temperature 0, condition_on_previous_text False, zh initial_prompt",
+    "qwen": "Qwen/Qwen3-ASR-0.6B@5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "qwen_zhtw": "Maxkuo/Qwen3-ASR-0.6B-zh-TW@f2010f0040ef59ccf7f1523f390ff44c70e18381",
+    "runtime": "mlx-qwen3-asr 0.4.4, float16"
+  },
+  "data": {
+    "cv": "OpenFormosa/common_voice_25_zh-TW test, seed 20261230, 300 clips, 1105.3 s",
+    "formosa": "MediaTek-Research/formosaspeech test shard 00000, seed 20261230, 80 clips, 3180.8 s",
+    "lecture": "andybi7676/ntuml2021_long shards 00000+00008, 3954.7 s",
+    "ted": "distil-whisper/tedlium-long-form validation, first 4 talks, 1964.3 s"
+  },
+  "scoring": "zh: CJK chars + latin words, NFKC, lowercase, no punctuation, t2s, digits to Chinese; en: whisper-normalizer EnglishTextNormalizer WER",
+  "results": {
+    "cv": {
+      "whisper": {
+        "err": 0.0989,
+        "sec": 152.0
+      },
+      "qwen": {
+        "err": 0.0656,
+        "sec": 26.8
+      },
+      "qwen_zhtw": {
+        "err": 0.0524,
+        "sec": 27.0
+      }
+    },
+    "formosa": {
+      "whisper": {
+        "err": 0.1736,
+        "sec": 103.3
+      },
+      "qwen": {
+        "err": 0.1386,
+        "sec": 86.5
+      },
+      "qwen_zhtw": {
+        "err": 0.1419,
+        "sec": 88.4
+      }
+    },
+    "lecture_a": {
+      "whisper": {
+        "err": 0.0689,
+        "sec": 54.6,
+        "en_hit": "554/671"
+      },
+      "qwen": {
+        "err": 0.0777,
+        "sec": 60.8,
+        "en_hit": "553/671"
+      },
+      "qwen_zhtw": {
+        "err": 0.0519,
+        "sec": 64.0,
+        "en_hit": "599/671"
+      }
+    },
+    "lecture_b": {
+      "whisper": {
+        "err": 0.072,
+        "sec": 55.4,
+        "en_hit": "325/480"
+      },
+      "qwen": {
+        "err": 0.0786,
+        "sec": 59.2,
+        "en_hit": "360/480"
+      },
+      "qwen_zhtw": {
+        "err": 0.0644,
+        "sec": 62.0,
+        "en_hit": "400/480"
+      }
+    },
+    "lecture_total": {
+      "whisper": {
+        "err": 0.0705,
+        "sec": 110.0,
+        "en_hit": "879/1151"
+      },
+      "qwen": {
+        "err": 0.0781,
+        "sec": 120.0,
+        "en_hit": "913/1151"
+      },
+      "qwen_zhtw": {
+        "err": 0.0582,
+        "sec": 126.0,
+        "en_hit": "999/1151"
+      }
+    },
+    "ted": {
+      "whisper": {
+        "err": 0.0372,
+        "sec": 51.1
+      },
+      "qwen": {
+        "err": 0.0306,
+        "sec": 66.3
+      },
+      "qwen_zhtw": {
+        "err": 0.0267,
+        "sec": 63.5
+      }
+    },
+    "synthetic_terms_8": {
+      "whisper": {
+        "err": 0.1417,
+        "sec": 4.3,
+        "en_hit": "19/32"
+      },
+      "qwen": {
+        "err": 0.126,
+        "sec": 1.3,
+        "en_hit": "21/32"
+      },
+      "qwen_context": {
+        "err": 0.063,
+        "sec": 1.4,
+        "en_hit": "28/32"
+      },
+      "qwen_zhtw": {
+        "err": 0.0945,
+        "sec": 1.3,
+        "en_hit": "23/32"
+      },
+      "qwen_zhtw_context": {
+        "err": 0.0394,
+        "sec": 1.4,
+        "en_hit": "30/32"
+      }
+    }
+  },
+  "ci95_vs_whisper_bootstrap_2000": {
+    "cv": {
+      "qwen": [
+        -0.0496,
+        -0.0173
+      ],
+      "qwen_zhtw": [
+        -0.0631,
+        -0.0306
+      ]
+    },
+    "formosa": {
+      "qwen": [
+        -0.0507,
+        -0.0202
+      ],
+      "qwen_zhtw": [
+        -0.0476,
+        -0.0182
+      ]
+    }
+  },
+  "simplified_only_chars": {
+    "whisper": "4537/36968",
+    "qwen": "7362/40927",
+    "qwen_zhtw": "3821/40320"
+  },
+  "training_overlap_qwen_zhtw": {
+    "cv_sentences": "11/300",
+    "lecture_segments_sharing_20_chars": "4/138"
+  },
+  "cli_peak_memory_footprint_bytes": {
+    "qwen_zhtw_txt_2_lectures": 4282862640,
+    "qwen_zhtw_all_formats_2_lectures_1_clip": 7861506944,
+    "whisper_all_formats_1_lecture": 4419045992
+  },
+  "opencc_s2tw_on_traditional_reference": "27500 字中改動 15 字"
+}

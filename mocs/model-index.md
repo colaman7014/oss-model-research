@@ -6,7 +6,7 @@
 
 - [① Muse Glimmer 1.5](model-index-glimmer.md) — 推論引擎、量化版本、衍生模型
 - [② Qwen4](model-index-qwen4.md) — 部署實測、與 Muse 協作、衍生模型
-- [③ 其他模型與主題](model-index-others.md) — Gemma、Mistral、Neutrino、Nemotron、Apple 裝置、圖像與影片、舊報告封存
+- [③ 其他模型與主題](model-index-others.md) — Gemma、Mistral、Neutrino、Nemotron、語音辨識、Apple 裝置、圖像與影片、舊報告封存
 
 ## 首選
 

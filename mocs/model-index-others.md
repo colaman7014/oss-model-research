@@ -10,6 +10,11 @@
 - [Neutrino-2 26B](../notes/neutrino-2.md) — 4.8 GB 屬實，精度與速度全是自測；GPQA 掉 6.8 分且綁自家 runtime，暫時不換（2026-12-25）
 - [Nemotron-Labs Dory2.0-4B](../notes/nemotron-dory2-4b.md) — 循環 4 次對 Qwen3.6-35B-A3B 為 6 勝 7 敗；僅英文、llama.cpp 未合併，先追蹤（2026-12-23）
 
+## 語音辨識
+
+- [Qwen3-ASR 0.6B 能否取代本機 Whisper？](../notes/qwen3-asr-0.6b.md) — 轉文字稿可以，用台灣華語微調版：四組錯誤率都低於 Whisper turbo；字幕斷句差；決定先不換（2026-12-30）
+- [Telegram TinyASR 能否取代本機 Whisper？](../notes/tinyasr.md) — 不取代：台灣課程錯誤率 14.8%，Whisper turbo 關前文條件後 7.1%；原 Whisper 指令長錄音會卡重複迴圈，已修正（2026-12-30）
+
 ## Apple 裝置
 
 - [iPhone 17 Pro 本機模型](../notes/iphone-17-pro-local-models.md) — PocketPal＋Gemma 4 E2B 走捷徑，免 Xcode；繁中 12 題 7 對、Apple 內建 9 對，換的理由是自訂而非品質（2026-12-24）
