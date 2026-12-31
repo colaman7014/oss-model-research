@@ -8,6 +8,7 @@
 - [Gemma 4 E2B 跑在 Neural Engine](../notes/gemma-4-e2b-ane.md) — 讀 16K 是 GPU 版 3.1 倍、摘要耗電約 1/12，但程式 0/5；只適合背景摘要與分類，不取代 Qwen4／Muse（2026-12-26）
 - [Mistral 5 Nano 95B](../notes/mistral-5-nano.md) - 本機 2.6-bit 實測:較難程式題 11/11,但時間是 Muse 的 4.7 倍且獨占記憶體;不取代 Qwen4／Glimmer(2026-12-24)。Splash 1.9.3 重測 UD-IQ3_XXS:較難程式題 10/10,只比 Muse 多對 1 題,時間 4.2 倍,客觀題 8/10 輸 Muse 的 10/10;不留,權重已刪(2026-12-30)
 - [Neutrino-2 26B](../notes/neutrino-2.md) — 4.8 GB 屬實，精度與速度全是自測；GPQA 掉 6.8 分且綁自家 runtime，暫時不換（2026-12-25）
+- [Nemotron-Labs Cascade-3 30B-A3B](../notes/nemotron-cascade-3.md) — Splash 1.9.3 拒絕載入，PR #1343 未合併；自報六項有五項輸 Qwen4，先不換，合併後 Slack 通知（2026-12-31）
 - [Nemotron-Labs Dory2.0-4B](../notes/nemotron-dory2-4b.md) — 循環 4 次對 Qwen3.6-35B-A3B 為 6 勝 7 敗；僅英文、llama.cpp 未合併，先追蹤（2026-12-23）
 
 ## 語音辨識

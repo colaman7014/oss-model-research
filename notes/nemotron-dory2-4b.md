@@ -5,7 +5,7 @@ type: evergreen-note
 status: active
 tags: [nvidia, dory, looped-model, benchmark, apple-silicon]
 review-by: 2027-01
-related: [swift-qwen4-35b-a3b.md, qwen4-splash-192k.md, muse-glimmer-1.5.md]
+related: [nemotron-cascade-3.md, swift-qwen4-35b-a3b.md, qwen4-splash-192k.md, muse-glimmer-1.5.md]
 ---
 
 # Nemotron-Labs Dory2.0-4B：循環 4 次，真的贏過 Qwen3.6-35B？
