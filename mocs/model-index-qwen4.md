@@ -4,6 +4,7 @@
 
 ## 部署與實測
 
+- [Qwen4 × EnvDraft：M3 Max 的 378 tok/s 測了什麼？](../notes/qwen4-envdraft-m3-max.md) — 單筆長編輯解碼省 43%；完整 Pi 任務只測修改版，九次過六次，不能推論整題加速（2027-01-01）
 - [Qwen4 × Splash 1.9.2：九組權重與草稿實測](../notes/qwen4-splash192-drafts.md) — 216 筆請求，兼顧台灣繁中與速度，保留 JJchih oQ4e ＋ IncoAI（2026-12-26）
 - [Qwen4-35B-A3B zhTW oQ4e：192K 視窗與 32K 輸出](../notes/qwen4-splash-192k.md) — Splash 1.9.1 單筆跑滿 160K＋32K，長文檢索 3/3（2026-12-23）
 - [Qwen4 unsloth UD-Q4_K_M v3.5 重測](../notes/qwen4-unsloth-v35-splash.md) — Dynamic v3.5 與舊修訂本機等效：中文 −1.5%、Python −3.1%、接受率 −2–3 pp、同 10/14、同峰值 24.9 GiB；官方 agentic／reasoning 提升未經這組題驗證（2026-12-29）
