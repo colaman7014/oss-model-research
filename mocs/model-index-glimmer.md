@@ -6,6 +6,7 @@
 
 - [Muse Glimmer 1.5 30B：推論引擎怎麼選](../notes/muse-glimmer-1.5.md) — Splash＋官方 INT4 Q4_K＋DFlash2 首選；subagent 預設 `low`、難題 `high`，192K 可用但首讀約 17 分鐘（2026-12-23）
 - [Glimmer 1.5 在 16 GB 顯示卡](../notes/muse-glimmer-16gb.md) — 留現役官方 INT4 Q4_K；不照抄 0.75 GB（2026-12-21）
+- [mlx-serve 27.1.1 內建 Splash](../notes/mlx-serve-splash-api-limits.md) — 不換：它會拒絕 JSON schema 與強制工具呼叫，原生 Splash 1.9.3 都支援；依文件比對，未實測（2026-12-31）
 - [nanoattention 跑 Glimmer 1.5？](../notes/nanoattention-glimmer-1.5.md) — 短題生成快約一成，但 16K 預填慢一倍以上且沒有 API 服務，保留 Splash（2026-12-24）
 
 ## 量化與封裝
