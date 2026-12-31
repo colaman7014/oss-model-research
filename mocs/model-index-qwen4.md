@@ -17,6 +17,7 @@
 
 ## 衍生模型
 
+- [Agent-Venus-35BA3B 能否取代現役 Qwen4？](../notes/agent-venus-35b.md) — 不換：一般 agent 任務 14/21 對 20/21、耗時約 3 倍、簡體字較多；但現役 Qwen4 會照做檔案裡的惡意指示，加一句系統提示後 16/16 擋住（2027-01-01）
 - [UkisAI Swift-Qwen4-35B-A3B](../notes/swift-qwen4-35b-a3b.md) - 衍生權重、相容性與評測邊界
 - [Uni-Merge Qwen4-35B-A3B 10in1](../notes/uni-merge-qwen4-10in1.md) — CalibFlow 把 3 全量＋7 LoRA 專家融成單一 MoE；19 項自報 14 升 5 降、All-19 僅 +2.51，大漲在專家主場，GPQA 等退步未列在模型卡；尚無第三方重現（2026-12-28）
 - [Qwen4 Fable 5 Coding Distill](../notes/qwen4-fable-5-coding-distill.md) — 權重是真的；「取代訂閱」未證實（2026-12-14）

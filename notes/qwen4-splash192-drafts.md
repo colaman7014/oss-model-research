@@ -5,7 +5,7 @@ type: reference-data
 status: active
 tags: [qwen4, splash, dflash2, apple-silicon, zh-tw]
 review-by: 2027-01
-related: [qwen4-splash-192k.md, swift-qwen4-35b-a3b.md]
+related: [qwen4-splash-192k.md, swift-qwen4-35b-a3b.md, agent-venus-35b.md]
 ---
 
 # Qwen4 × Splash 1.9.2：三款權重與三款 DFlash2 實測
